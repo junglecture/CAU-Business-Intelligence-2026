@@ -115,3 +115,16 @@ so the staff in charge can look at them first.
 ## Open questions
 
 - Long-delay label: top 10% per type, or the city's time limit?
+
+## Implementation update 2026-11-30
+
+- Added four model families and a fixed LightGBM history-feature ablation.
+- Added validation scores and weekly budget comparisons (10 / 50 / 10 percent).
+- Dashboard separates department/type lists and supports monthly/weekly viewing.
+- Added native LightGBM prediction contributions and local review notes.
+- Existing proposal baselines, top-50 target and success threshold remain proposal
+  assumptions for team review; the new historical-delay baseline is exploratory.
+- Current demo ranks individual new requests, with no case deduplication. Grouping
+  is a same-100m-cell chain with gaps at most seven days, not exact incident identity.
+- Final model, review budget, evaluation unit and 2024 H2 test scoring are pending.
+- No operational improvement or fairness claim is established by the validation scores.
