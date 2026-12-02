@@ -16,3 +16,7 @@ __pycache__/
 
 # lecture materials: local only, not allowed in the public repo
 course_materials/
+
+# Model outputs, local notes and IDE settings
+outputs/
+.idea/
