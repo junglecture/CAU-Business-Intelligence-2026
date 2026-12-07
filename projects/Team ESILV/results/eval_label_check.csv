@@ -1,0 +1,9 @@
+,agreement,cohen_kappa
+noise,1.0,1.0
+cleanliness,0.98,0.898
+staff,0.96,0.901
+room,0.92,0.836
+food,0.96,0.865
+price,0.98,0.912
+facilities,0.9,0.795
+location,1.0,1.0

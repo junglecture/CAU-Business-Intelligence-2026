@@ -1,0 +1,9 @@
+,precision@3,hotels
+popularity (global top 3),0.55,393.0
+keyword frequency,0.634,390.0
+model frequency (no impact),0.638,390.0
+"frequency x impact, lambda=0.0",0.67,390.0
+"frequency x impact, lambda=0.25",0.674,390.0
+"frequency x impact, lambda=0.5",0.674,390.0
+"frequency x impact, lambda=0.75",0.673,390.0
+"frequency x impact, lambda=1.0",0.672,390.0
