@@ -1,5 +1,0 @@
-,keywords,model
-macro precision,0.785,0.769
-macro recall,0.763,0.812
-macro F1,0.767,0.784
-micro F1,0.75,0.774
