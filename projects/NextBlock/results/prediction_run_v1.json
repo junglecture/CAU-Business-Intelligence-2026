@@ -1,0 +1,62 @@
+{
+  "history_sha256": "adff17bba4767617072cee9356016ec87c9eefc278f5ad279e9a414dd388e8ba",
+  "flags_sha256": "e30d82a07c52051f0764413d57e885b4445bc9f2dbd4d6157ce92b3aaaaaa655",
+  "history_rows": 21516,
+  "predictions": 17112,
+  "features": [
+    "sales_yoy",
+    "per_store_yoy",
+    "stores_yoy",
+    "log_sales",
+    "log_per_store",
+    "log_stores",
+    "sales_qoq",
+    "stores_qoq",
+    "per_store_qoq",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "methods": [
+    "sales_growth_only",
+    "per_store_yoy_trend",
+    "LogisticRegression",
+    "HistGradientBoosting"
+  ],
+  "package_versions": {
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5"
+  },
+  "quarters": {
+    "2025Q1": {
+      "training_rows": 8491,
+      "max_training_outcome_quarter": "2024Q4",
+      "eligible": 781,
+      "growing": 246,
+      "labelable": 781
+    },
+    "2025Q2": {
+      "training_rows": 9270,
+      "max_training_outcome_quarter": "2025Q1",
+      "eligible": 780,
+      "growing": 243,
+      "labelable": 777
+    },
+    "2025Q3": {
+      "training_rows": 10051,
+      "max_training_outcome_quarter": "2025Q2",
+      "eligible": 780,
+      "growing": 364,
+      "labelable": 775
+    },
+    "2025Q4": {
+      "training_rows": 10828,
+      "max_training_outcome_quarter": "2025Q3",
+      "eligible": 776,
+      "growing": 308,
+      "labelable": 0
+    }
+  }
+}

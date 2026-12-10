@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#245547"
+backgroundColor = "#F7F5EE"
+secondaryBackgroundColor = "#FFFEFA"
+textColor = "#24312B"
+borderColor = "#DCDDD2"
+baseRadius = "0.5rem"
+showWidgetBorder = true
+font = "sans-serif"
+headingFont = "serif"
+headingFontSizes = ["3rem", "2rem", "1.4rem", "1.15rem", "1rem", "0.9rem"]
+baseFontSize = 16
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 600
+chartCategoricalColors = ["#245547"]
