@@ -1,0 +1,124 @@
+{
+  "completed_at": "2026-12-07T12:18:39.259254+00:00",
+  "status": "passed",
+  "commands": [
+    {
+      "command": "python -m scripts.verify_results --dataset uci",
+      "exit_code": 0,
+      "runtime_seconds": 14.493193399976008,
+      "completed_at": "2026-12-07T12:14:52.940929+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_dashboard_artifacts --dataset uci",
+      "exit_code": 0,
+      "runtime_seconds": 23.5396779999719,
+      "completed_at": "2026-12-07T12:15:16.481596+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.verify_results --dataset thelook",
+      "exit_code": 0,
+      "runtime_seconds": 3.8082542000338435,
+      "completed_at": "2026-12-07T12:15:20.291278+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_dashboard_artifacts --dataset thelook",
+      "exit_code": 0,
+      "runtime_seconds": 16.62362349999603,
+      "completed_at": "2026-12-07T12:15:36.917263+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.check_project",
+      "exit_code": 0,
+      "runtime_seconds": 67.9172143000178,
+      "completed_at": "2026-12-07T12:16:44.836365+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.reproducibility_summary",
+      "exit_code": 0,
+      "runtime_seconds": 5.9452413999824785,
+      "completed_at": "2026-12-07T12:16:50.783087+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_dashboard_artifacts --dataset uci",
+      "exit_code": 0,
+      "runtime_seconds": 11.192605499993078,
+      "completed_at": "2026-12-07T12:17:01.975906+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_dashboard_artifacts --dataset thelook",
+      "exit_code": 0,
+      "runtime_seconds": 8.852614300034475,
+      "completed_at": "2026-12-07T12:17:10.829620+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_report --dataset uci",
+      "exit_code": 0,
+      "runtime_seconds": 27.037296700000297,
+      "completed_at": "2026-12-07T12:17:37.867843+00:00",
+      "jupyter_cleanup_warnings": 4
+    },
+    {
+      "command": "python -m scripts.build_report --dataset thelook",
+      "exit_code": 0,
+      "runtime_seconds": 21.435613900015596,
+      "completed_at": "2026-12-07T12:17:59.303573+00:00",
+      "jupyter_cleanup_warnings": 4
+    },
+    {
+      "command": "python -m scripts.render_demo --dataset uci",
+      "exit_code": 0,
+      "runtime_seconds": 3.817557299975306,
+      "completed_at": "2026-12-07T12:18:03.122303+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.render_demo --dataset thelook",
+      "exit_code": 0,
+      "runtime_seconds": 3.830171399982646,
+      "completed_at": "2026-12-07T12:18:06.953338+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_report --dataset uci --no-notebooks",
+      "exit_code": 0,
+      "runtime_seconds": 10.213120400032494,
+      "completed_at": "2026-12-07T12:18:17.168030+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_report --dataset thelook --no-notebooks",
+      "exit_code": 0,
+      "runtime_seconds": 8.235821100010071,
+      "completed_at": "2026-12-07T12:18:25.405635+00:00",
+      "jupyter_cleanup_warnings": 0
+    },
+    {
+      "command": "python -m scripts.build_revision_report",
+      "exit_code": 0,
+      "runtime_seconds": 5.914738400024362,
+      "completed_at": "2026-12-07T12:18:31.320291+00:00",
+      "jupyter_cleanup_warnings": 0
+    }
+  ],
+  "all_manifests_valid": true,
+  "all_frozen_analytical_inputs_match": true,
+  "executed_notebooks": 8,
+  "both_videos_match_current_captures": true,
+  "report_and_slides_receipt_matches": true,
+  "output_sha256": {
+    "report/report.md": "556598614d0294db35bd0732218071ccd94f25d5dac9f58dd4c3bd48bd17a599",
+    "report/evaluation_audit.md": "ccd91bf5eaf987a86ffa74307d9323250c023a74f3b792ede09c01bfd59f677b",
+    "report/technical_appendix.md": "2ebae2d09d40ec3d26252918d259b4593d1c98c7732dc5ceccf8b24ab9704f95",
+    "report/thelook/report.md": "0fbf8ece52e7c679ef89f6598346476bf6f1a1559bd532cc3941e863b9b4707b",
+    "report/thelook/technical_appendix.md": "8cda38b61014dd2cdf22b53bfd0a91c26ead8336a7e9339c4c596f5100564dee",
+    "report/results_presentation.pptx": "a5572bc814f02af6ff8e0106d0870cf46cfde5c9671baf5e279d73222f67b9cd"
+  }
+}

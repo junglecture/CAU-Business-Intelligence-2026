@@ -1,0 +1,526 @@
+{
+  "distribution_centers": {
+    "rows": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0,
+    "columns": [
+      "id",
+      "latitude",
+      "longitude",
+      "name"
+    ],
+    "missing": {
+      "id": 0,
+      "name": 0,
+      "latitude": 0,
+      "longitude": 0
+    },
+    "dtypes": {
+      "id": [
+        "int64"
+      ],
+      "name": [
+        "object"
+      ],
+      "latitude": [
+        "float64"
+      ],
+      "longitude": [
+        "float64"
+      ]
+    },
+    "date_ranges": {},
+    "sha256": "1e3eeb56d5ea9ca1f350899b58017f34e5f63152198d5669d57aa478dcf30ca7",
+    "bytes": 369,
+    "exact_duplicate_rows": 0
+  },
+  "events": {
+    "rows": 2431963,
+    "unique_ids": 2431963,
+    "duplicate_ids": 0,
+    "columns": [
+      "browser",
+      "city",
+      "created_at",
+      "event_type",
+      "id",
+      "ip_address",
+      "postal_code",
+      "sequence_number",
+      "session_id",
+      "state",
+      "traffic_source",
+      "uri",
+      "user_id"
+    ],
+    "missing": {
+      "id": 0,
+      "user_id": 1125671,
+      "sequence_number": 0,
+      "session_id": 0,
+      "created_at": 0,
+      "ip_address": 0,
+      "city": 23080,
+      "state": 0,
+      "postal_code": 0,
+      "browser": 0,
+      "traffic_source": 0,
+      "uri": 0,
+      "event_type": 0
+    },
+    "dtypes": {
+      "id": [
+        "int64"
+      ],
+      "user_id": [
+        "float64"
+      ],
+      "sequence_number": [
+        "int64"
+      ],
+      "session_id": [
+        "object"
+      ],
+      "created_at": [
+        "object"
+      ],
+      "ip_address": [
+        "object"
+      ],
+      "city": [
+        "object"
+      ],
+      "state": [
+        "object"
+      ],
+      "postal_code": [
+        "object"
+      ],
+      "browser": [
+        "object"
+      ],
+      "traffic_source": [
+        "object"
+      ],
+      "uri": [
+        "object"
+      ],
+      "event_type": [
+        "object"
+      ]
+    },
+    "date_ranges": {
+      "created_at": [
+        "2019-01-02 00:05:00+00:00",
+        "2024-01-21 18:02:23.533893+00:00"
+      ]
+    },
+    "sha256": "8ac24f7be54edeefe0f212dab1d33c1e94ee6b0a315e310e2973aa8e4e837547",
+    "bytes": 393722500,
+    "usage": "Validation only; no event, IP, session or personal attributes used.",
+    "unknown_nonnull_user_ids": 0
+  },
+  "inventory_items": {
+    "rows": 490705,
+    "unique_ids": 490705,
+    "duplicate_ids": 0,
+    "columns": [
+      "cost",
+      "created_at",
+      "id",
+      "product_brand",
+      "product_category",
+      "product_department",
+      "product_distribution_center_id",
+      "product_id",
+      "product_name",
+      "product_retail_price",
+      "product_sku",
+      "sold_at"
+    ],
+    "missing": {
+      "id": 0,
+      "product_id": 0,
+      "created_at": 0,
+      "sold_at": 308946,
+      "cost": 0,
+      "product_category": 0,
+      "product_name": 29,
+      "product_brand": 401,
+      "product_retail_price": 0,
+      "product_department": 0,
+      "product_sku": 0,
+      "product_distribution_center_id": 0
+    },
+    "dtypes": {
+      "id": [
+        "int64"
+      ],
+      "product_id": [
+        "int64"
+      ],
+      "created_at": [
+        "object"
+      ],
+      "sold_at": [
+        "object"
+      ],
+      "cost": [
+        "float64"
+      ],
+      "product_category": [
+        "object"
+      ],
+      "product_name": [
+        "object"
+      ],
+      "product_brand": [
+        "object"
+      ],
+      "product_retail_price": [
+        "float64"
+      ],
+      "product_department": [
+        "object"
+      ],
+      "product_sku": [
+        "object"
+      ],
+      "product_distribution_center_id": [
+        "int64"
+      ]
+    },
+    "date_ranges": {
+      "created_at": [
+        "2018-11-08 04:14:18+00:00",
+        "2024-01-21 03:29:15.939041+00:00"
+      ],
+      "sold_at": [
+        "2019-01-06 02:25:41+00:00",
+        "2024-01-21 18:02:23.533893+00:00"
+      ]
+    },
+    "sha256": "4a6b48f147e069714096bb8fe14b5b233270c42f9da4b466e57e26aa195cef9b",
+    "bytes": 93935926,
+    "exact_duplicate_rows": 0
+  },
+  "order_items": {
+    "rows": 181759,
+    "unique_ids": 181759,
+    "duplicate_ids": 0,
+    "columns": [
+      "created_at",
+      "delivered_at",
+      "id",
+      "inventory_item_id",
+      "order_id",
+      "product_id",
+      "returned_at",
+      "sale_price",
+      "shipped_at",
+      "status",
+      "user_id"
+    ],
+    "missing": {
+      "id": 0,
+      "order_id": 0,
+      "user_id": 0,
+      "product_id": 0,
+      "inventory_item_id": 0,
+      "status": 0,
+      "created_at": 0,
+      "shipped_at": 63478,
+      "delivered_at": 117918,
+      "returned_at": 163527,
+      "sale_price": 0
+    },
+    "dtypes": {
+      "id": [
+        "int64"
+      ],
+      "order_id": [
+        "int64"
+      ],
+      "user_id": [
+        "int64"
+      ],
+      "product_id": [
+        "int64"
+      ],
+      "inventory_item_id": [
+        "int64"
+      ],
+      "status": [
+        "object"
+      ],
+      "created_at": [
+        "object"
+      ],
+      "shipped_at": [
+        "object"
+      ],
+      "delivered_at": [
+        "object"
+      ],
+      "returned_at": [
+        "object"
+      ],
+      "sale_price": [
+        "float64"
+      ]
+    },
+    "date_ranges": {
+      "created_at": [
+        "2019-01-06 02:25:41+00:00",
+        "2024-01-21 18:02:23.533893+00:00"
+      ],
+      "shipped_at": [
+        "2019-01-09 04:36:00+00:00",
+        "2024-01-20 17:57:00+00:00"
+      ],
+      "delivered_at": [
+        "2019-01-18 04:47:00+00:00",
+        "2024-01-24 22:14:42.220676+00:00"
+      ],
+      "returned_at": [
+        "2019-01-21 03:46:00+00:00",
+        "2024-01-27 05:16:19.046968+00:00"
+      ]
+    },
+    "sha256": "fe86c46cb0b947cbcedc8abc066c4458b0b577de8d72e116d965476d3b143355",
+    "bytes": 19856490,
+    "exact_duplicate_rows": 0
+  },
+  "orders": {
+    "rows": 125226,
+    "unique_ids": 125226,
+    "duplicate_ids": 0,
+    "columns": [
+      "created_at",
+      "delivered_at",
+      "gender",
+      "num_of_item",
+      "order_id",
+      "returned_at",
+      "shipped_at",
+      "status",
+      "user_id"
+    ],
+    "missing": {
+      "order_id": 0,
+      "user_id": 0,
+      "status": 0,
+      "gender": 0,
+      "created_at": 0,
+      "returned_at": 112696,
+      "shipped_at": 43765,
+      "delivered_at": 81342,
+      "num_of_item": 0
+    },
+    "dtypes": {
+      "order_id": [
+        "int64"
+      ],
+      "user_id": [
+        "int64"
+      ],
+      "status": [
+        "object"
+      ],
+      "gender": [
+        "object"
+      ],
+      "created_at": [
+        "object"
+      ],
+      "returned_at": [
+        "object"
+      ],
+      "shipped_at": [
+        "object"
+      ],
+      "delivered_at": [
+        "object"
+      ],
+      "num_of_item": [
+        "int64"
+      ]
+    },
+    "date_ranges": {
+      "created_at": [
+        "2019-01-06 05:30:00+00:00",
+        "2024-01-17 19:46:14.316147+00:00"
+      ],
+      "returned_at": [
+        "2019-01-21 03:46:00+00:00",
+        "2024-01-27 05:16:19.046968+00:00"
+      ],
+      "shipped_at": [
+        "2019-01-09 04:36:00+00:00",
+        "2024-01-20 17:57:00+00:00"
+      ],
+      "delivered_at": [
+        "2019-01-18 04:47:00+00:00",
+        "2024-01-24 22:14:42.220676+00:00"
+      ]
+    },
+    "sha256": "6b710889a08cfad310e7b5939618715fb238280659c4e210fc23d925ca86175b",
+    "bytes": 10285920,
+    "exact_duplicate_rows": 0
+  },
+  "products": {
+    "rows": 29120,
+    "unique_ids": 29120,
+    "duplicate_ids": 0,
+    "columns": [
+      "brand",
+      "category",
+      "cost",
+      "department",
+      "distribution_center_id",
+      "id",
+      "name",
+      "retail_price",
+      "sku"
+    ],
+    "missing": {
+      "id": 0,
+      "cost": 0,
+      "category": 0,
+      "name": 2,
+      "brand": 24,
+      "retail_price": 0,
+      "department": 0,
+      "sku": 0,
+      "distribution_center_id": 0
+    },
+    "dtypes": {
+      "id": [
+        "int64"
+      ],
+      "cost": [
+        "float64"
+      ],
+      "category": [
+        "object"
+      ],
+      "name": [
+        "object"
+      ],
+      "brand": [
+        "object"
+      ],
+      "retail_price": [
+        "float64"
+      ],
+      "department": [
+        "object"
+      ],
+      "sku": [
+        "object"
+      ],
+      "distribution_center_id": [
+        "int64"
+      ]
+    },
+    "date_ranges": {},
+    "sha256": "66b85a3483bc2c90e1a0229817a700164a83b80b9525c76b330fadfcb1c800e6",
+    "bytes": 4323029,
+    "exact_duplicate_rows": 0
+  },
+  "users": {
+    "rows": 100000,
+    "unique_ids": 100000,
+    "duplicate_ids": 0,
+    "columns": [
+      "age",
+      "city",
+      "country",
+      "created_at",
+      "email",
+      "first_name",
+      "gender",
+      "id",
+      "last_name",
+      "latitude",
+      "longitude",
+      "postal_code",
+      "state",
+      "street_address",
+      "traffic_source"
+    ],
+    "missing": {
+      "id": 0,
+      "first_name": 0,
+      "last_name": 0,
+      "email": 0,
+      "age": 0,
+      "gender": 0,
+      "state": 0,
+      "street_address": 0,
+      "postal_code": 0,
+      "city": 958,
+      "country": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "traffic_source": 0,
+      "created_at": 0
+    },
+    "dtypes": {
+      "id": [
+        "int64"
+      ],
+      "first_name": [
+        "object"
+      ],
+      "last_name": [
+        "object"
+      ],
+      "email": [
+        "object"
+      ],
+      "age": [
+        "int64"
+      ],
+      "gender": [
+        "object"
+      ],
+      "state": [
+        "object"
+      ],
+      "street_address": [
+        "object"
+      ],
+      "postal_code": [
+        "object"
+      ],
+      "city": [
+        "object"
+      ],
+      "country": [
+        "object"
+      ],
+      "latitude": [
+        "float64"
+      ],
+      "longitude": [
+        "float64"
+      ],
+      "traffic_source": [
+        "object"
+      ],
+      "created_at": [
+        "object"
+      ]
+    },
+    "date_ranges": {
+      "created_at": [
+        "2019-01-02 00:06:00+00:00",
+        "2024-01-16 19:46:14.316147+00:00"
+      ]
+    },
+    "sha256": "7f03c981482f8ebabc88a47f9151d4591d0068325e5207d35e37aebb1d4e471f",
+    "bytes": 16761963,
+    "exact_duplicate_rows": 0
+  }
+}

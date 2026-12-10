@@ -1,0 +1,435 @@
+{
+  "dataset_id": "thelook",
+  "generated_at": "2026-12-07T12:16:50.614008+00:00",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "tests": {
+    "tests": 180,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 64.854
+  },
+  "test_report_sha256": "13b5f7f70d146dcca0b38694e5e8308af339f4fd76bac6b62f43f7ba45ef469e",
+  "quality_checks": [
+    {
+      "check": "tests",
+      "command": "python -m pytest -q --junitxml=results/private/final-tests.xml --basetemp=results/private/final-pytest",
+      "exit_code": 0,
+      "runtime_seconds": 66.06906369997887,
+      "completed_at": "2026-12-07T12:16:43.599766+00:00",
+      "warning_count": 14,
+      "warning_categories": [
+        "PyparsingDeprecationWarning"
+      ]
+    },
+    {
+      "check": "lint",
+      "command": "python -m ruff check src scripts dashboard tests",
+      "exit_code": 0,
+      "runtime_seconds": 0.14529399998718873,
+      "completed_at": "2026-12-07T12:16:43.745304+00:00"
+    },
+    {
+      "check": "compile",
+      "command": "python -m compileall -q src scripts dashboard",
+      "exit_code": 0,
+      "runtime_seconds": 0.14658880000934005,
+      "completed_at": "2026-12-07T12:16:43.891264+00:00"
+    },
+    {
+      "check": "dependencies",
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "runtime_seconds": 0.8964642999926582,
+      "completed_at": "2026-12-07T12:16:44.788225+00:00"
+    }
+  ],
+  "real_data_phases": {
+    "prepare": {
+      "command": "python -m scripts.prepare_data --dataset thelook --local-source <local-source>",
+      "started_at_utc": "2026-12-07T05:38:08.666161+00:00",
+      "dataset_id": "thelook",
+      "exit_code": 0,
+      "outcome": "available",
+      "runtime_seconds": 49.34130099997856,
+      "finished_at_utc": "2026-12-07T05:38:58.007556+00:00"
+    },
+    "analysis": {
+      "command": "python -m scripts.run_analysis --dataset thelook",
+      "started_at_utc": "2026-12-07T05:42:17.701606+00:00",
+      "dataset_id": "thelook",
+      "exit_code": 0,
+      "outcome": "generated",
+      "runtime_seconds": 3.526507800037507,
+      "finished_at_utc": "2026-12-07T05:42:21.227538+00:00"
+    },
+    "validate": {
+      "command": "python -m scripts.run_evaluation --dataset thelook --phase validate",
+      "exit_code": 0,
+      "runtime_seconds": 48.81966129998909,
+      "completed_at": "2026-12-07T05:43:11.967809+00:00",
+      "origins": [
+        {
+          "origin_id": "THELOOK-1",
+          "start": "2022-01-01",
+          "validation_start": "2023-01-01",
+          "test_start": "2023-03-01",
+          "end": "2023-05-01"
+        },
+        {
+          "origin_id": "THELOOK-2",
+          "start": "2022-01-01",
+          "validation_start": "2023-05-01",
+          "test_start": "2023-07-01",
+          "end": "2023-09-01"
+        },
+        {
+          "origin_id": "THELOOK-3",
+          "start": "2022-01-01",
+          "validation_start": "2023-09-01",
+          "test_start": "2023-11-01",
+          "end": "2024-01-01"
+        }
+      ]
+    },
+    "freeze": {
+      "command": "python -m scripts.run_evaluation --dataset thelook --phase freeze",
+      "exit_code": 0,
+      "runtime_seconds": 0.08043909998377785,
+      "completed_at": "2026-12-07T05:57:00.607559+00:00",
+      "origins": [
+        {
+          "origin_id": "THELOOK-1",
+          "start": "2022-01-01",
+          "validation_start": "2023-01-01",
+          "test_start": "2023-03-01",
+          "end": "2023-05-01"
+        },
+        {
+          "origin_id": "THELOOK-2",
+          "start": "2022-01-01",
+          "validation_start": "2023-05-01",
+          "test_start": "2023-07-01",
+          "end": "2023-09-01"
+        },
+        {
+          "origin_id": "THELOOK-3",
+          "start": "2022-01-01",
+          "validation_start": "2023-09-01",
+          "test_start": "2023-11-01",
+          "end": "2024-01-01"
+        }
+      ]
+    },
+    "test": {
+      "command": "python -m scripts.run_evaluation --dataset thelook --phase test",
+      "exit_code": 0,
+      "runtime_seconds": 644.3355532999849,
+      "completed_at": "2026-12-07T06:07:47.187717+00:00",
+      "origins": [
+        {
+          "origin_id": "THELOOK-1",
+          "start": "2022-01-01",
+          "validation_start": "2023-01-01",
+          "test_start": "2023-03-01",
+          "end": "2023-05-01"
+        },
+        {
+          "origin_id": "THELOOK-2",
+          "start": "2022-01-01",
+          "validation_start": "2023-05-01",
+          "test_start": "2023-07-01",
+          "end": "2023-09-01"
+        },
+        {
+          "origin_id": "THELOOK-3",
+          "start": "2022-01-01",
+          "validation_start": "2023-09-01",
+          "test_start": "2023-11-01",
+          "end": "2024-01-01"
+        }
+      ]
+    },
+    "revision": {
+      "dataset_id": "thelook",
+      "command": "python -m scripts.run_revision --dataset thelook",
+      "started_at": "2026-12-07T08:29:47.405604+00:00",
+      "implementation_sha256": "48d62ab896eb89f88d0f348c38e5deacb7f75ea79205eb5cf4b7034ac261f94a",
+      "exit_code": 0,
+      "completed_at": "2026-12-07T08:41:27.836297+00:00",
+      "runtime_seconds": 700.4304863999714
+    },
+    "robustness": {
+      "command": "python -m scripts.run_evaluation --dataset thelook --phase robustness",
+      "dataset_id": "thelook",
+      "started_at": "2026-12-07T06:18:26.985387+00:00",
+      "origins": [
+        {
+          "origin_id": "THELOOK-1",
+          "start": "2022-01-01",
+          "validation_start": "2023-01-01",
+          "test_start": "2023-03-01",
+          "end": "2023-05-01"
+        },
+        {
+          "origin_id": "THELOOK-2",
+          "start": "2022-01-01",
+          "validation_start": "2023-05-01",
+          "test_start": "2023-07-01",
+          "end": "2023-09-01"
+        },
+        {
+          "origin_id": "THELOOK-3",
+          "start": "2022-01-01",
+          "validation_start": "2023-09-01",
+          "test_start": "2023-11-01",
+          "end": "2024-01-01"
+        }
+      ],
+      "exit_code": 0,
+      "runtime_seconds": 2576.8671546000405,
+      "completed_at": "2026-12-07T07:01:23.816004+00:00"
+    },
+    "local-history": {
+      "command": "python -m scripts.run_evaluation --dataset thelook --phase local-history --workers 5",
+      "dataset_id": "thelook",
+      "started_at": "2026-12-07T09:55:44.175376+00:00",
+      "origins": [
+        {
+          "origin_id": "THELOOK-1",
+          "start": "2022-01-01",
+          "validation_start": "2023-01-01",
+          "test_start": "2023-03-01",
+          "end": "2023-05-01"
+        },
+        {
+          "origin_id": "THELOOK-2",
+          "start": "2022-01-01",
+          "validation_start": "2023-05-01",
+          "test_start": "2023-07-01",
+          "end": "2023-09-01"
+        },
+        {
+          "origin_id": "THELOOK-3",
+          "start": "2022-01-01",
+          "validation_start": "2023-09-01",
+          "test_start": "2023-11-01",
+          "end": "2024-01-01"
+        }
+      ],
+      "exit_code": 0,
+      "runtime_seconds": 3441.1636254000477,
+      "completed_at": "2026-12-07T10:53:05.301730+00:00"
+    },
+    "semantic": {
+      "dataset_id": "thelook",
+      "exit_code": 0,
+      "command": "python -m scripts.semantic_sensitivity",
+      "runtime_seconds": 61.940350499993656,
+      "completed_at": "2026-12-07T06:04:53.448747+00:00",
+      "interpretation": "All positive priced item units at the last observed creation time; includes subsequently cancelled orders. Placed intent is not fulfilled or net demand. No final status filters."
+    },
+    "uncertainty": {
+      "dataset_id": "thelook",
+      "command": "python -m scripts.run_revision --dataset thelook --uncertainty-only",
+      "started_at": "2026-12-07T07:53:31.509396+00:00",
+      "implementation_sha256": "d8b0b39ebb50eb1a65cf48665170fb6c3aed74f62a7158e3143d30e320e6d660",
+      "upstream_records_sha256": "5ba0e9e8e6bd5d6d504f7e075cfe66166b7f6ea08f2be8fd5a7c3dfec4f83447",
+      "exit_code": 0,
+      "completed_at": "2026-12-07T07:57:56.631963+00:00",
+      "runtime_seconds": 265.12215409998316
+    },
+    "association-operational": {
+      "dataset_id": "thelook",
+      "exit_code": 0,
+      "command": "python -m scripts.association_fallbacks --dataset thelook",
+      "runtime_seconds": 6.739868599979673,
+      "completed_at": "2026-12-07T07:59:52.911470+00:00",
+      "rules_source_sha256": "b51660efd1a8a1d8b72b91064c6758a4332ea2a78fb2cf162b28e9fb68cd38fc",
+      "exact_top5_preserved": true,
+      "definition": "All target markets; baskets need two distinct items and at least one historical anchor. Unseen hidden targets retained. Anchor metrics averaged within basket."
+    },
+    "benchmark": {
+      "dataset_id": "thelook",
+      "exit_code": 0,
+      "command": "python -m scripts.benchmark_methods --dataset thelook",
+      "runtime_seconds": 245.01393179997103,
+      "completed_at": "2026-12-07T08:46:44.689348+00:00",
+      "exact_product_order_replays": 1170,
+      "score_tolerance": 1e-12,
+      "source_recommendations_sha256": "a2c356c8fdfcc9ef710351d911d0f7e997a1b1ababa2cdd0cddc9945aea99eaa",
+      "implementation_sha256": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392"
+    },
+    "snapshot-audit": {
+      "dataset_id": "thelook",
+      "exit_code": 0,
+      "command": "python -m scripts.audit_thelook_snapshot",
+      "runtime_seconds": 1.767180799972266,
+      "completed_at": "2026-12-07T11:50:41.541820+00:00"
+    }
+  },
+  "source_checksum": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+  "primary_origins": [
+    "THELOOK-1",
+    "THELOOK-2",
+    "THELOOK-3"
+  ],
+  "evaluated_budgets": [
+    5,
+    10,
+    20
+  ],
+  "robustness_configurations": 39,
+  "local_history_completed_cells": 1300,
+  "local_history_infeasible_cells": 600,
+  "configured_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "full_grid_verified_against_canonical_history": true,
+  "manual_verification": {
+    "verified_at": "2026-12-07T12:15:19.793273+00:00",
+    "dataset_id": "thelook",
+    "origin_id": "THELOOK-1",
+    "country": "France",
+    "manual_hit_numerator": 0,
+    "manual_order_denominator": 126,
+    "manual_hit_rate": 0.0,
+    "stored_hit_rate": 0.0,
+    "manual_check": "Direct set intersections over every target basket; no evaluation helper used",
+    "export_rows": 10,
+    "export_sha256": "5f448e8bc45fb584564848e5ab641a537e2e8f013ab1297c29b5a6b8c99cd330",
+    "export_matches_source": true,
+    "hybrid_refit_reproduced": true,
+    "future_mutation_preserves_fit_input": true,
+    "source_checksum": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa"
+  },
+  "revision_verification": {
+    "dataset_id": "thelook",
+    "verified_at": "2026-12-07T10:41:01.967637+00:00",
+    "status": "passed",
+    "manual_market_method_checks": 18,
+    "direct_applicability_uses_requested_budget": true,
+    "availability_implementation_sha256": "796513cdc357c71cb86fcf136e8b5be2e7ba2952bb3988e02dc604ddd436ab2f",
+    "all_operational_denominators_match_canonical_orders": true,
+    "micro_and_macro_recomputed": true,
+    "evaluation_sha256": "4f22e955010566cb294050f741cd34cae152516a44bbeb6af8f63a54e31b03ec",
+    "recommendations_sha256": "ea7ccb1a67db5409aef949aefb6e4f843fa36f5e581f445c2bdb60473ee8410d"
+  },
+  "final_evaluation_audit": {
+    "dataset_id": "thelook",
+    "completed_at": "2026-12-07T12:00:35.869980+00:00",
+    "status": "passed",
+    "command": "python -m scripts.audit_evaluation --dataset thelook",
+    "runtime_seconds": 127.59005920001073,
+    "metric_rows_checked": 7020,
+    "assortment_coverage_rows_checked": 351,
+    "association_rules_checked": 0,
+    "all_metric_values_match": true,
+    "catalogs_and_denominators_match": true,
+    "oracle_and_regret_match": true,
+    "budget_availability_matches": true,
+    "bootstrap_sensitivity_executed": true,
+    "canonical_sha256": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+    "implementation_sha256": "de2e7a4d0983d788838f26279a3b3ef5249ef62a6206a5302508c3f45a553628",
+    "input_sha256": {
+      "protocol.json": "8d334d0ee21a27685209609b04c64e2bb9c1e9916fd31d560d8589b873c6ff70",
+      "recommendations.parquet": "a2c356c8fdfcc9ef710351d911d0f7e997a1b1ababa2cdd0cddc9945aea99eaa",
+      "revision_recommendations.parquet": "ea7ccb1a67db5409aef949aefb6e4f843fa36f5e581f445c2bdb60473ee8410d",
+      "revision_evaluation.parquet": "4f22e955010566cb294050f741cd34cae152516a44bbeb6af8f63a54e31b03ec",
+      "revision_summary.parquet": "e7a1ec1fdb4a19846002a64274d06d4de0307df9974e57e24197748e79cad4bd",
+      "revision_uncertainty.parquet": "e573c63bf64155f741b5b7cf59d34cb13fc8a51b503f20b713b1ad081187c4a2",
+      "budget_availability.parquet": "f74ac18d235217f974e24023c19c61260901c3accdf6a5e4a5f635fcd571daa6",
+      "policy_decisions.parquet": "81b19d74c2493a083dde9a88fea1dffba0b9a3a412c7101472fa1d0675116105",
+      "policy_regret.parquet": "4f917388694dd9b669b5d5f26040dbb76b1022644db3a75e956b9803b0b87335"
+    },
+    "private_records_sha256": "5ba0e9e8e6bd5d6d504f7e075cfe66166b7f6ea08f2be8fd5a7c3dfec4f83447",
+    "ranking_changes": false,
+    "test_tuning": false
+  },
+  "secondary_task_audit": {
+    "dataset_id": "thelook",
+    "command": "python -m scripts.audit_secondary_tasks --dataset thelook",
+    "completed_at": "2026-12-07T12:07:11.318794+00:00",
+    "runtime_seconds": 133.13446219998877,
+    "status": "passed",
+    "personalized_aggregate_rows_checked": 108,
+    "separate_task_denominators_verified": true,
+    "raw_delivered_lines_reconstructed": 63841,
+    "raw_delivered_orders_reconstructed": 43884,
+    "independent_max_availability_time_matches": true,
+    "final_status_or_returns_used": false,
+    "implementation_sha256": "556455c84127df287e749dd2adaf112643cee76ff3398d3677905b9895ee45f0",
+    "canonical_sha256": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+    "personalized_evaluation_sha256": "c3aa58689abc51442fd5d3a3761e9cf110f6e0fbdf9b8642220522d88ee24366",
+    "fitted_model_sources": {
+      "src/recommendations/models.py": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392",
+      "src/analytics/demand.py": "14f4e9ca30282ad5f851ab008eda782d419678c770809bae88305de974c3048c",
+      "src/common.py": "4864dcbaa3f5f20c76ff8a07d17d031c3cb1c194286f4f38665592ce22743c9b"
+    }
+  },
+  "frozen_base_commit": "5bdbe245ed5cac2aa52a784b21f919bf0375f744",
+  "code_updates": [
+    {
+      "recorded_at": "2026-12-07T06:14:26.276027+00:00",
+      "kind": "Output-equivalent bootstrap summation optimization",
+      "reason": "Replace integer-count vector dot products with elementwise sums to avoid threaded BLAS overhead in large customer-cluster samples.",
+      "predictions_parameters_targets_changed": false,
+      "resampling_weights_or_seeds_changed": false,
+      "verification": "Identical complete bootstrap receipts on 20,000 rows / 15,000 possible customer clusters, both micro and macro; 50 regression tests passed.",
+      "affected_output": "Uncertainty calculation runtime only; original primary metrics retained. TheLook extended summary rerun with identical weights."
+    },
+    {
+      "recorded_at": "2026-12-07T06:20:44.400042+00:00",
+      "kind": "Reporting metadata correction",
+      "reason": "Unseen-market validation evidence is unavailable rather than copied from another market; duplicate-retention metadata distinguishes detected from removed lines.",
+      "predictions_parameters_metrics_changed": false,
+      "canonical_data_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T06:30:54.820377+00:00",
+      "kind": "Statistical reporting correction and output-equivalent ranking optimization",
+      "reason": "Macro bootstrap replicates must retain the fixed market universe; a replicate missing a market is undefined rather than averaging a different set. Low-support interval bounds are withheld. Ranking output reuses fixed hybrid/local evidence vectors instead of recomputing them for each product.",
+      "predictions_policies_point_estimates_changed": false,
+      "interval_availability_changed": true,
+      "validation_or_policy_parameters_changed": false,
+      "verification": "All ten ranking methods matched exactly on both real historical datasets; 80 regression tests passed. Regenerate uncertainty only from saved complete paired records."
+    },
+    {
+      "recorded_at": "2026-12-07T06:34:03.459383+00:00",
+      "kind": "Privacy presentation correction",
+      "reason": "Personalized examples now omit individual historical product lists at generation, as well as at publication.",
+      "predictions_metrics_or_policy_parameters_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T06:36:36.751620+00:00",
+      "kind": "Checkpoint dependency refinement",
+      "reason": "Separate-task uncertainty/personalized/reporting modules no longer invalidate local-history fits; resolved config, source/preprocessing fingerprints, relevant analytical code, seeds, dates and validation evidence remain dependencies.",
+      "predictions_metrics_or_policy_parameters_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T07:49:31.579925+00:00",
+      "kind": "Terminology clarification",
+      "reason": "The fixed support-based mean shrinkage is described as a mean-only sensitivity, not a fitted Bayesian posterior. Numerical settings and decisions are unchanged.",
+      "predictions_metrics_or_policy_parameters_changed": false,
+      "local_history_affected": false
+    },
+    {
+      "recorded_at": "2026-12-07T08:38:38.985134+00:00",
+      "kind": "Dataset-specific worker memory reservation",
+      "reason": "Observed TheLook workers peak at 407 MiB; reserve 1 GiB each, retaining 2 GiB for the larger UCI models. Scheduler only; raw/configuration, dates, numerical fits, predictions, seeds and target cells unchanged.",
+      "predictions_metrics_or_policy_parameters_changed": false,
+      "checkpoint_identity_preserved": true,
+      "verification": "Normalized complete-module AST equality; exact effective-source compatibility mapping rejects subsequent unapproved hashes."
+    }
+  ]
+}

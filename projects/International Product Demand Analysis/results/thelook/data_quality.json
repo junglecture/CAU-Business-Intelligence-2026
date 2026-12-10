@@ -1,0 +1,53 @@
+{
+  "dataset_id": "thelook",
+  "source_lines": 181759,
+  "source_orders": 125226,
+  "canonical_lines": 63841,
+  "orders": 43884,
+  "customers": 36955,
+  "products": 25732,
+  "countries": 14,
+  "anonymous_orders": 0,
+  "first_purchase": "2019-01-18 04:47:00",
+  "last_purchase": "2024-01-24 22:14:42.220676",
+  "recorded_purchase_value": 3813090.484328784,
+  "quantity": 63841.0,
+  "invalid_orders_excluded": 0,
+  "not_fully_delivered_orders": 81342,
+  "status_counts_orders": {
+    "Shipped": 37577,
+    "Complete": 31354,
+    "Processing": 25156,
+    "Cancelled": 18609,
+    "Returned": 12530
+  },
+  "status_counts_items": {
+    "Shipped": 54440,
+    "Complete": 45609,
+    "Processing": 36388,
+    "Cancelled": 27090,
+    "Returned": 18232
+  },
+  "included_final_statuses": {
+    "Complete": 45609,
+    "Returned": 18232
+  },
+  "foreign_key_violations": {
+    "orders.users": 0,
+    "items.orders": 0,
+    "items.products": 0,
+    "items.users": 0,
+    "items.inventory": 0,
+    "inventory.products": 0,
+    "products.distribution_centers": 0
+  },
+  "synthetic_behavior": true,
+  "is_fixture": false,
+  "purchase_definition": "Gross fully delivered baskets at max(order creation, item creation, all delivery timestamps); includes subsequent returns. Final status and future returns do not filter purchases.",
+  "currency_semantics": "USD convention inherited from TheLook; CSV has no currency column. Sale price per item, quantity one. No FX or net revenue claim.",
+  "customer_country_semantics": "Recorded users.country; snapshot lacks address history, so historical residence cannot be independently verified. No demographics, addresses, names or browsing features used.",
+  "duplicate_policy": "Distinct item IDs represent units, even for equal merchandise lines; all retained. Duplicate primary IDs rejected.",
+  "availability": "No inventory, final status, return timestamps or future user attributes enter fitted scores. Categories are static recorded labels, used only in historical-item representations.",
+  "item_created_after_order": 79080,
+  "delivery_before_item_created": 6099
+}

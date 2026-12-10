@@ -1,0 +1,58 @@
+schema_version: 1
+seed: 42
+workers: 2
+budgets: [5, 10, 20]
+max_ranking: 50
+local_min_orders: 50
+eligibility_sensitivity: [25, 50, 100, 200, 500, 1000]
+behavioral:
+  min_orders: 200
+  min_customers: 30
+  min_identified_orders: 50
+  clusters: [4, 8, 12]
+  components: 50
+  n_init: 10
+  silhouette_sample: 2000
+  min_cluster_size: 10
+  seeds: [42, 43, 44]
+hybrid:
+  weights: [0, 0.25, 0.5, 0.75, 1]
+  taus: [50, 200, 500, 1000]
+  default_tau: 200
+strategy:
+  threshold: 0.01
+  sensitivity: [0, 0.005, 0.02, 0.05]
+  min_validation: 50
+  min_month: 20
+  complexity: [global, local, hybrid, behavioral]
+associations:
+  min_global: 10
+  min_local: 5
+  min_baskets: 200
+  min_lift: 1
+  k: 5
+collaborative:
+  min_cointeraction: 3
+  neighbors: 100
+transfer:
+  neighbors: 3
+  min_orders: 50
+robustness:
+  process_workers: 3
+  quantile: 0.99
+  recency_days: 90
+  local_sizes: [50, 100, 200, 500, 1000]
+  local_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  bootstrap_replicates: 1000
+datasets:
+  uci:
+    currency: GBP
+    reference: United Kingdom
+    url: https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip
+    license: CC BY 4.0
+    sha256: 572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb
+  thelook:
+    currency: USD
+    source: bigquery-public-data.thelook_ecommerce
+    status: Complete
+    max_bytes_billed: 0

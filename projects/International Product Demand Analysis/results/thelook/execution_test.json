@@ -1,0 +1,29 @@
+{
+  "command": "python -m scripts.run_evaluation --dataset thelook --phase test",
+  "exit_code": 0,
+  "runtime_seconds": 644.3355532999849,
+  "completed_at": "2026-12-07T06:07:47.187717+00:00",
+  "origins": [
+    {
+      "origin_id": "THELOOK-1",
+      "start": "2022-01-01",
+      "validation_start": "2023-01-01",
+      "test_start": "2023-03-01",
+      "end": "2023-05-01"
+    },
+    {
+      "origin_id": "THELOOK-2",
+      "start": "2022-01-01",
+      "validation_start": "2023-05-01",
+      "test_start": "2023-07-01",
+      "end": "2023-09-01"
+    },
+    {
+      "origin_id": "THELOOK-3",
+      "start": "2022-01-01",
+      "validation_start": "2023-09-01",
+      "test_start": "2023-11-01",
+      "end": "2024-01-01"
+    }
+  ]
+}

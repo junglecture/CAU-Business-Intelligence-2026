@@ -1,0 +1,12 @@
+{
+  "dataset_id": "uci",
+  "verified_at": "2026-12-07T10:40:32.466722+00:00",
+  "status": "passed",
+  "manual_market_method_checks": 18,
+  "direct_applicability_uses_requested_budget": true,
+  "availability_implementation_sha256": "796513cdc357c71cb86fcf136e8b5be2e7ba2952bb3988e02dc604ddd436ab2f",
+  "all_operational_denominators_match_canonical_orders": true,
+  "micro_and_macro_recomputed": true,
+  "evaluation_sha256": "a00713dd41350a95c6227ea30f564353ddc42551bd7026773948363fb83e50bf",
+  "recommendations_sha256": "ae072001cbfb3c130444fa7e85f30b54d84b07704ae91bc53503da8644fafa78"
+}

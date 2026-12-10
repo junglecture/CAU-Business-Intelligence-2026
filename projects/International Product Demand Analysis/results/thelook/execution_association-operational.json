@@ -1,0 +1,10 @@
+{
+  "dataset_id": "thelook",
+  "exit_code": 0,
+  "command": "python -m scripts.association_fallbacks --dataset thelook",
+  "runtime_seconds": 6.739868599979673,
+  "completed_at": "2026-12-07T07:59:52.911470+00:00",
+  "rules_source_sha256": "b51660efd1a8a1d8b72b91064c6758a4332ea2a78fb2cf162b28e9fb68cd38fc",
+  "exact_top5_preserved": true,
+  "definition": "All target markets; baskets need two distinct items and at least one historical anchor. Unseen hidden targets retained. Anchor metrics averaged within basket."
+}

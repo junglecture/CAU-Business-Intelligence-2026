@@ -1,0 +1,7 @@
+{
+  "dataset_id": "thelook",
+  "exit_code": 0,
+  "command": "python -m scripts.audit_thelook_snapshot",
+  "runtime_seconds": 1.767180799972266,
+  "completed_at": "2026-12-07T11:50:41.541820+00:00"
+}

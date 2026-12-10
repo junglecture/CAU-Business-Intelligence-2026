@@ -1,0 +1,43 @@
+{
+  "dataset_id": "thelook",
+  "resumptions": [
+    {
+      "recorded_at": "2026-12-07T07:03:34.972293+00:00",
+      "completed_cells_preserved": 15,
+      "reason": "Increase parallelism with the same source/configuration/seeds; atomic checkpoint preserved.",
+      "sample_sizes_or_seeds_reduced": false,
+      "requested_workers": 2,
+      "actual_workers": 1,
+      "prior_invocation_status": "Interrupted for a resource change; completed checkpoint cells preserved."
+    },
+    {
+      "recorded_at": "2026-12-07T07:06:09.986991+00:00",
+      "completed_cells_preserved": 35,
+      "reason": "Earlier memory guard allowed one worker; repeat request after other validation jobs released memory.",
+      "sample_sizes_or_seeds_reduced": false,
+      "requested_workers": 2,
+      "actual_workers": 2,
+      "prior_invocation_status": "Interrupted for a resource change; completed checkpoint cells preserved."
+    },
+    {
+      "recorded_at": "2026-12-07T08:34:52.930547+00:00",
+      "completed_cells_preserved": 580,
+      "reason": "UCI full grid finished and released memory. Request more workers under the unchanged memory guard; resume all remaining configured cells.",
+      "sample_sizes_or_seeds_reduced": false,
+      "available_bytes_before_resume": 6371602432,
+      "requested_workers": 4,
+      "actual_workers": 2,
+      "prior_invocation_status": "Interrupted for a resource change; completed checkpoint cells preserved."
+    },
+    {
+      "recorded_at": "2026-12-07T09:55:41.345618+00:00",
+      "completed_cells_preserved": 925,
+      "reason": "Measured TheLook worker peak 407 MiB; use audited 1 GiB per-worker reservation with unchanged numerical code and exact compatible checkpoint key.",
+      "sample_sizes_or_seeds_reduced": false,
+      "available_bytes_before_resume": 4978253824,
+      "requested_workers": 5,
+      "actual_workers": 4,
+      "prior_invocation_status": "Interrupted for a resource change; completed checkpoint cells preserved."
+    }
+  ]
+}

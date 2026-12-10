@@ -1,0 +1,31 @@
+{
+  "command": "python -m scripts.run_evaluation --dataset uci --phase robustness",
+  "dataset_id": "uci",
+  "started_at": "2026-12-07T06:17:17.229217+00:00",
+  "origins": [
+    {
+      "origin_id": "UCI-1",
+      "start": "2009-12-01",
+      "validation_start": "2010-12-01",
+      "test_start": "2011-02-01",
+      "end": "2011-04-01"
+    },
+    {
+      "origin_id": "UCI-2",
+      "start": "2009-12-01",
+      "validation_start": "2011-04-01",
+      "test_start": "2011-06-01",
+      "end": "2011-08-01"
+    },
+    {
+      "origin_id": "UCI-3",
+      "start": "2009-12-01",
+      "validation_start": "2011-08-01",
+      "test_start": "2011-10-01",
+      "end": "2011-12-01"
+    }
+  ],
+  "exit_code": 0,
+  "runtime_seconds": 1942.8182760000345,
+  "completed_at": "2026-12-07T06:49:40.001815+00:00"
+}

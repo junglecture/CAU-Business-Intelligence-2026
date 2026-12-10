@@ -1,0 +1,42 @@
+{
+  "dataset_id": "thelook",
+  "audited_at": "2026-12-07T11:50:41.416926+00:00",
+  "checks": {
+    "order_item_status_disagreements": 0,
+    "shipped_at_order_item_disagreements": 0,
+    "delivered_at_order_item_disagreements": 0,
+    "returned_at_order_item_disagreements": 0,
+    "item_creation_after_order_creation": 79080,
+    "item_creation_after_delivery": 6099,
+    "return_before_delivery": 0,
+    "delivery_before_shipment": 0,
+    "inventory_distribution_center_unknown": 0,
+    "inventory_product_distribution_center_disagreement": 0,
+    "nonfinite_or_nonpositive_item_prices": 0,
+    "repeated_order_product_price_units": 7
+  },
+  "category_count": 26,
+  "missing_category_labels": 0,
+  "missing_product_names": 2,
+  "sale_price_quantiles": {
+    "0.0": 0.0199999995529651,
+    "0.5": 39.9900016784668,
+    "0.99": 300.0,
+    "1.0": 999.0
+  },
+  "item_status_distribution": {
+    "Shipped": 54440,
+    "Complete": 45609,
+    "Processing": 36388,
+    "Cancelled": 27090,
+    "Returned": 18232
+  },
+  "source_files": {
+    "orders": "6b710889a08cfad310e7b5939618715fb238280659c4e210fc23d925ca86175b",
+    "order_items": "fe86c46cb0b947cbcedc8abc066c4458b0b577de8d72e116d965476d3b143355",
+    "products": "66b85a3483bc2c90e1a0229817a700164a83b80b9525c76b330fadfcb1c800e6",
+    "inventory_items": "4a6b48f147e069714096bb8fe14b5b233270c42f9da4b466e57e26aa195cef9b",
+    "distribution_centers": "1e3eeb56d5ea9ca1f350899b58017f34e5f63152198d5669d57aa478dcf30ca7"
+  },
+  "interpretation": "Timestamps are synthetic and sometimes nonphysical; maximum basket availability time is conservative. Final status, returns, inventory and personal attributes are not predictors. Distinct item IDs are units, including repeated equal merchandise."
+}

@@ -1,0 +1,17 @@
+{
+  "dataset_id": "thelook",
+  "generated_at": "2026-12-07T08:41:27.479421+00:00",
+  "base_protocol_checksum": "8d334d0ee21a27685209609b04c64e2bb9c1e9916fd31d560d8589b873c6ff70",
+  "source_checksum": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+  "prior_clusters": 50,
+  "uncertainty_penalty_standard_errors": 1,
+  "practical_margin": 0.005,
+  "minimum_validation_clusters": 10,
+  "parameters_selected_from_test": false,
+  "interpretation": "Revised, prespecified sensitivity analysis informed by earlier UCI findings; not untouched independent confirmation.",
+  "oracle": "Best global/local/hybrid per test market/origin/K; unattainable hindsight upper bound",
+  "duplicate_association_invariance": "Exact duplicate retention leaves binary order-product pairs unchanged; support/confidence/lift invariant when basket universe unchanged.",
+  "intervals": "Paired customer clusters across origins; fixed market universe in macro replicates; sparse/undefined bounds withheld; pointwise exploratory intervals.",
+  "implementation_sha256": "48d62ab896eb89f88d0f348c38e5deacb7f75ea79205eb5cf4b7034ac261f94a",
+  "unseen": "All target markets included operationally. Fully hidden-country history uses only other markets and their catalog."
+}

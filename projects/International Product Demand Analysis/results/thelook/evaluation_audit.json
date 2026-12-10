@@ -1,0 +1,31 @@
+{
+  "dataset_id": "thelook",
+  "completed_at": "2026-12-07T12:00:35.869980+00:00",
+  "status": "passed",
+  "command": "python -m scripts.audit_evaluation --dataset thelook",
+  "runtime_seconds": 127.59005920001073,
+  "metric_rows_checked": 7020,
+  "assortment_coverage_rows_checked": 351,
+  "association_rules_checked": 0,
+  "all_metric_values_match": true,
+  "catalogs_and_denominators_match": true,
+  "oracle_and_regret_match": true,
+  "budget_availability_matches": true,
+  "bootstrap_sensitivity_executed": true,
+  "canonical_sha256": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+  "implementation_sha256": "de2e7a4d0983d788838f26279a3b3ef5249ef62a6206a5302508c3f45a553628",
+  "input_sha256": {
+    "protocol.json": "8d334d0ee21a27685209609b04c64e2bb9c1e9916fd31d560d8589b873c6ff70",
+    "recommendations.parquet": "a2c356c8fdfcc9ef710351d911d0f7e997a1b1ababa2cdd0cddc9945aea99eaa",
+    "revision_recommendations.parquet": "ea7ccb1a67db5409aef949aefb6e4f843fa36f5e581f445c2bdb60473ee8410d",
+    "revision_evaluation.parquet": "4f22e955010566cb294050f741cd34cae152516a44bbeb6af8f63a54e31b03ec",
+    "revision_summary.parquet": "e7a1ec1fdb4a19846002a64274d06d4de0307df9974e57e24197748e79cad4bd",
+    "revision_uncertainty.parquet": "e573c63bf64155f741b5b7cf59d34cb13fc8a51b503f20b713b1ad081187c4a2",
+    "budget_availability.parquet": "f74ac18d235217f974e24023c19c61260901c3accdf6a5e4a5f635fcd571daa6",
+    "policy_decisions.parquet": "81b19d74c2493a083dde9a88fea1dffba0b9a3a412c7101472fa1d0675116105",
+    "policy_regret.parquet": "4f917388694dd9b669b5d5f26040dbb76b1022644db3a75e956b9803b0b87335"
+  },
+  "private_records_sha256": "5ba0e9e8e6bd5d6d504f7e075cfe66166b7f6ea08f2be8fd5a7c3dfec4f83447",
+  "ranking_changes": false,
+  "test_tuning": false
+}

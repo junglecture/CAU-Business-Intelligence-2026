@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-12-07T10:56:30.461046+00:00",
+  "status": "passed",
+  "method": "policy_shrinkage",
+  "dataset_id": "thelook",
+  "origin_id": "THELOOK-3",
+  "country": "Colombia",
+  "k": 10,
+  "rows": 10,
+  "download_sha256": "ce97b4a24489b00f28b872cd2c3342170c39b9aa18daf5086cea42e66cd4e830",
+  "source_sha256": "ea7ccb1a67db5409aef949aefb6e4f843fa36f5e581f445c2bdb60473ee8410d",
+  "product_ids": [
+    "8475",
+    "16059",
+    "16536",
+    "2062",
+    "20917",
+    "21650",
+    "21721",
+    "21842",
+    "23363",
+    "23633"
+  ],
+  "score_comparison": "Absolute and relative tolerance 1e-12",
+  "verification": "Actual browser download button CSV checked against the saved historical recommendation artifact."
+}
