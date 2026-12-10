@@ -1,0 +1,16 @@
+﻿check,value
+rows_historical,21516
+rows_matched_before_filters,21572
+rows_excluded_after_join,56
+sales_only,0
+stores_only,8656
+quarter_count,20
+district_count,1183
+duplicate_area_quarter,0
+null_key_fields,0
+null_sales_or_stores,0
+nonpositive_stores,0
+negative_sales,0
+per_store_sales_mismatch_gt_1e_minus_6,0
+nonmissing_labels,16639
+eligible_yoy_feature_and_label,15451

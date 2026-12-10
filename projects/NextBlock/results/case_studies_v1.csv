@@ -1,0 +1,61 @@
+population,area,prediction_quarter,target_quarter,model_name,risk_score,risk_rank,candidate_count,area_name,area_type,actual_down,sales_yoy,per_store_yoy,target_per_store_yoy,stores,stores_p1
+currently_growing,3130067,2025Q1,2025Q2,HistGradientBoosting,0.918614,1,246,왕십리도선동상점가,전통시장,1,0.162247,-0.225169,-0.286335,15,15.000000
+currently_growing,3130313,2025Q1,2025Q2,HistGradientBoosting,0.846222,2,246,방이시장,전통시장,1,0.108688,-0.137687,-0.046341,9,8.000000
+currently_growing,3110717,2025Q1,2025Q2,HistGradientBoosting,0.775170,3,246,남구로역 2번,골목상권,0,0.056195,-0.094690,0.042522,7,7.000000
+currently_growing,3110126,2025Q1,2025Q2,HistGradientBoosting,0.759678,4,246,서울숲역 1번,골목상권,0,0.026595,-0.201537,0.125000,9,8.000000
+currently_growing,3110630,2025Q1,2025Q2,HistGradientBoosting,0.745864,5,246,공항시장역 1번,골목상권,1,0.075902,-0.089622,-0.059823,13,13.000000
+currently_growing,3110703,2025Q1,2025Q2,HistGradientBoosting,0.737880,6,246,개봉역,골목상권,1,0.071914,-0.106738,-0.382912,6,6.000000
+currently_growing,3120215,2025Q1,2025Q2,HistGradientBoosting,0.731780,7,246,포스코사거리,발달상권,0,0.001348,-0.056701,0.015658,69,68.000000
+currently_growing,3110087,2025Q1,2025Q2,HistGradientBoosting,0.723422,8,246,이태원엔틱가구거리,골목상권,1,0.099840,-0.083467,-0.178879,6,6.000000
+currently_growing,3110759,2025Q1,2025Q2,HistGradientBoosting,0.715183,9,246,문래예술촌(문래창작촌),골목상권,1,0.064439,-0.095227,-0.071849,60,61.000000
+currently_growing,3120142,2025Q1,2025Q2,HistGradientBoosting,0.709148,10,246,대림역,발달상권,0,0.283160,-0.144560,0.204135,18,16.000000
+currently_growing,3120052,2025Q1,2025Q2,HistGradientBoosting,0.708789,11,246,성수역,발달상권,1,0.036207,-0.088853,-0.064050,58,55.000000
+currently_growing,3120163,2025Q1,2025Q2,HistGradientBoosting,0.706893,12,246,사당역 11번(사당역먹자골목),발달상권,0,0.061817,-0.203637,0.279132,8,8.000000
+currently_growing,3110041,2025Q1,2025Q2,HistGradientBoosting,0.684049,13,246,남산케이블카,골목상권,1,0.205644,-0.035485,-0.209382,15,16.000000
+currently_growing,3110824,2025Q1,2025Q2,HistGradientBoosting,0.663491,14,246,대방역 3번,골목상권,0,0.067928,-0.050731,0.020529,9,9.000000
+currently_growing,3110066,2025Q1,2025Q2,HistGradientBoosting,0.643599,15,246,서울역 15번,골목상권,0,0.190799,-0.047361,0.044431,15,15.000000
+currently_growing,3120129,2025Q1,2025Q2,HistGradientBoosting,0.640118,16,246,구로디지털단지,발달상권,0,0.003285,-0.048833,0.055934,77,75.000000
+currently_growing,3120140,2025Q1,2025Q2,HistGradientBoosting,0.631349,17,246,문래동주민센터,발달상권,1,0.013330,-0.040003,-0.035902,19,19.000000
+currently_growing,3120239,2025Q1,2025Q2,HistGradientBoosting,0.626746,18,246,오금역,발달상권,1,0.007769,-0.040220,-0.073672,21,20.000000
+currently_growing,3110081,2025Q1,2025Q2,HistGradientBoosting,0.621200,19,246,해방촌 남동측,골목상권,0,0.107320,-0.019231,0.050601,35,34.000000
+currently_growing,3120017,2025Q1,2025Q2,HistGradientBoosting,0.617472,20,246,동묘앞역(동묘),발달상권,1,0.137114,-0.052405,-0.049241,6,6.000000
+currently_growing,3120170,2025Q2,2025Q3,HistGradientBoosting,0.886722,1,243,삼호가든사거리,발달상권,1,0.003380,-0.139960,-0.080630,7,7.000000
+currently_growing,3130072,2025Q2,2025Q3,HistGradientBoosting,0.882670,2,243,성동용답상가시장,전통시장,1,0.010446,-0.300460,-0.005418,13,11.000000
+currently_growing,3110041,2025Q2,2025Q3,HistGradientBoosting,0.795340,3,243,남산케이블카,골목상권,0,0.054157,-0.209382,0.288407,16,15.000000
+currently_growing,3130105,2025Q2,2025Q3,HistGradientBoosting,0.757373,4,243,장미제일시장(중화동제일시장),전통시장,0,0.059218,-0.117319,1.182724,6,6.000000
+currently_growing,3110213,2025Q2,2025Q3,HistGradientBoosting,0.749704,5,243,청량초등학교,골목상권,0,0.058792,-0.117673,0.112340,6,6.000000
+currently_growing,3130153,2025Q2,2025Q3,HistGradientBoosting,0.739979,6,243,창동역상점가,전통시장,1,0.000037,-0.166636,-0.156121,6,7.000000
+currently_growing,3110259,2025Q2,2025Q3,HistGradientBoosting,0.722706,7,243,사가정역 1번,골목상권,1,0.038444,-0.150364,-0.017421,11,9.000000
+currently_growing,3110955,2025Q2,2025Q3,HistGradientBoosting,0.718929,8,243,논현초등학교,골목상권,0,0.011026,-0.107919,0.420959,34,33.000000
+currently_growing,3110064,2025Q2,2025Q3,HistGradientBoosting,0.710075,9,243,효창공원앞역 2번,골목상권,1,0.444431,0.155545,-0.211595,10,11.000000
+currently_growing,3120229,2025Q2,2025Q3,HistGradientBoosting,0.697229,10,243,방이동먹자골목,발달상권,0,0.000990,-0.065743,0.040971,15,15.000000
+currently_growing,3110019,2025Q2,2025Q3,HistGradientBoosting,0.692775,11,243,창덕궁,골목상권,1,0.008822,-0.087256,-0.054606,21,19.000000
+currently_growing,3110706,2025Q2,2025Q3,HistGradientBoosting,0.688874,12,243,그라운드 고척,골목상권,1,0.092857,-0.150000,-0.141335,9,9.000000
+currently_growing,3110627,2025Q2,2025Q3,HistGradientBoosting,0.686524,13,243,신정롯데캐슬아파트,골목상권,0,0.382065,0.036549,0.371371,8,7.000000
+currently_growing,3120169,2025Q2,2025Q3,HistGradientBoosting,0.681421,14,243,서초역,발달상권,0,0.006154,-0.067021,0.086188,55,53.000000
+currently_growing,3120013,2025Q2,2025Q3,HistGradientBoosting,0.667580,15,243,이화사거리,발달상권,1,0.057992,0.005092,-0.102779,20,20.000000
+currently_growing,3110155,2025Q2,2025Q3,HistGradientBoosting,0.631708,16,243,광진구청,골목상권,0,0.035739,0.035739,0.637239,9,9.000000
+currently_growing,3110759,2025Q2,2025Q3,HistGradientBoosting,0.617888,17,243,문래예술촌(문래창작촌),골목상권,0,0.048467,-0.071849,0.057847,61,60.000000
+currently_growing,3120122,2025Q2,2025Q3,HistGradientBoosting,0.602500,18,243,강서구청,발달상권,0,0.317670,0.003939,0.102229,21,19.000000
+currently_growing,3110546,2025Q2,2025Q3,HistGradientBoosting,0.591595,19,243,양화대교북단,골목상권,1,0.038916,0.038916,-0.541486,7,7.000000
+currently_growing,3110961,2025Q2,2025Q3,HistGradientBoosting,0.587269,20,243,언주역 3번,골목상권,0,0.117298,-0.042316,0.373489,7,7.000000
+currently_growing,3120249,2025Q3,2025Q4,HistGradientBoosting,0.813670,1,364,고덕역,발달상권,1,0.076634,-0.171820,-0.200821,13,13.000000
+currently_growing,3110064,2025Q3,2025Q4,HistGradientBoosting,0.793103,2,364,효창공원앞역 2번,골목상권,1,0.084057,-0.211595,-0.339561,11,12.000000
+currently_growing,3120170,2025Q3,2025Q4,HistGradientBoosting,0.761769,3,364,삼호가든사거리,발달상권,1,0.072598,-0.080630,-0.201639,7,7.000000
+currently_growing,3110999,2025Q3,2025Q4,HistGradientBoosting,0.761224,4,364,윗방죽마을공원,골목상권,1,0.133314,-0.118534,-0.061681,9,9.000000
+currently_growing,3120030,2025Q3,2025Q4,HistGradientBoosting,0.753802,5,364,중부경찰서(영화인의거리),발달상권,1,0.047092,-0.189348,-0.270445,31,34.000000
+currently_growing,3120140,2025Q3,2025Q4,HistGradientBoosting,0.749138,6,364,문래동주민센터,발달상권,0,0.032256,-0.115210,0.044422,21,19.000000
+currently_growing,3120183,2025Q3,2025Q4,HistGradientBoosting,0.722541,7,364,양재천카페거리,발달상권,0,0.008081,-0.087927,0.145773,21,21.000000
+currently_growing,3111016,2025Q3,2025Q4,HistGradientBoosting,0.716595,8,364,송파역 2번,골목상권,1,0.061577,-0.115352,-0.148940,6,6.000000
+currently_growing,3120162,2025Q3,2025Q4,HistGradientBoosting,0.709387,9,364,방배동카페골목,발달상권,1,0.000948,-0.065782,-0.114789,15,15.000000
+currently_growing,3110594,2025Q3,2025Q4,HistGradientBoosting,0.699013,10,364,신월중학교,골목상권,1,0.063067,-0.240667,-0.481596,7,6.000000
+currently_growing,3120223,2025Q3,2025Q4,HistGradientBoosting,0.695387,11,364,휘문고교사거리,발달상권,1,0.044087,-0.145747,-0.269271,11,11.000000
+currently_growing,3120168,2025Q3,2025Q4,HistGradientBoosting,0.691352,12,364,서울고교교차로,발달상권,1,0.043466,-0.105601,-0.002416,7,7.000000
+currently_growing,3110249,2025Q3,2025Q4,HistGradientBoosting,0.685543,13,364,중화역 1번,골목상권,1,0.025316,-0.102849,-0.172632,8,9.000000
+currently_growing,3110713,2025Q3,2025Q4,HistGradientBoosting,0.650948,14,364,구로보건소,골목상권,1,0.081283,-0.089446,-0.246145,19,19.000000
+currently_growing,3120184,2025Q3,2025Q4,HistGradientBoosting,0.645093,15,364,포이사거리(삼호물산),발달상권,1,0.107214,-0.044757,-0.132850,51,52.000000
+currently_growing,3110819,2025Q3,2025Q4,HistGradientBoosting,0.630089,16,364,신대방역 4번,골목상권,1,0.025161,-0.077355,-0.107181,10,9.000000
+currently_growing,3110214,2025Q3,2025Q4,HistGradientBoosting,0.629127,17,364,경희대후문,골목상권,0,0.113690,-0.025521,0.036531,16,15.000000
+currently_growing,3120032,2025Q3,2025Q4,HistGradientBoosting,0.626564,18,364,충무로역,발달상권,1,0.011429,-0.034545,-0.055246,66,64.000000
+currently_growing,3110087,2025Q3,2025Q4,HistGradientBoosting,0.624879,19,364,이태원엔틱가구거리,골목상권,1,0.086690,-0.094425,-0.273215,6,6.000000
+currently_growing,3120239,2025Q3,2025Q4,HistGradientBoosting,0.622665,20,364,오금역,발달상권,1,0.070950,-0.075088,-0.017726,22,22.000000
