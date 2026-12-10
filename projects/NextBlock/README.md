@@ -226,6 +226,7 @@ Raw-data reconstruction requires separately obtained source files. The complete 
 | Final Presentation | [PDF](deliverables/NextBlock_Final_Presentation.pdf) / [HTML](deliverables/NextBlock_Final_Presentation.html) |
 | Final Presentation Script | [PDF](deliverables/NextBlock_Final_Presentation_Script.pdf) |
 | Final Report | [PDF](deliverables/NextBlock_Final_Report.pdf) |
+| Demo Video | [MP4](deliverables/NextBlock_Demo_Video.mp4) |
 
 To view the final presentation, download the HTML file and open it in a web browser.
 
