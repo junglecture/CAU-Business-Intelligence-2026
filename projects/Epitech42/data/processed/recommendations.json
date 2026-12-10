@@ -1,0 +1,117 @@
+[
+  {
+    "game": "Stardew Valley",
+    "lambda": 0.5,
+    "major": {
+      "reviews_pct": 80.24112872174634,
+      "low_pct": -14.548359164657898,
+      "high_pct": 201.6195757604894,
+      "share_pp": -0.5068249918540619,
+      "own_updates": 7,
+      "all_updates": 61,
+      "volume": 0.2558538984011448
+    },
+    "patch": {
+      "reviews_pct": -8.331528424300394,
+      "low_pct": -41.555727817084744,
+      "high_pct": 36.63073822168283,
+      "share_pp": -0.6709922747416441,
+      "own_updates": 10,
+      "all_updates": 55,
+      "volume": -0.03778000975140316
+    },
+    "choice": "major"
+  },
+  {
+    "game": "Terraria",
+    "lambda": 0.5,
+    "major": {
+      "reviews_pct": 76.89739076661459,
+      "low_pct": 10.10062194105046,
+      "high_pct": 176.01187011432393,
+      "share_pp": 0.1752456628984896,
+      "own_updates": 11,
+      "all_updates": 61,
+      "volume": 0.247721427121038
+    },
+    "patch": {
+      "reviews_pct": -36.03463557034989,
+      "low_pct": -65.61295982625447,
+      "high_pct": 7.600283369254801,
+      "share_pp": -0.2384295028479496,
+      "own_updates": 3,
+      "all_updates": 55,
+      "volume": -0.1940551214658057
+    },
+    "choice": "major"
+  },
+  {
+    "game": "Cyberpunk 2077",
+    "lambda": 0.5,
+    "major": {
+      "reviews_pct": 73.1373916445944,
+      "low_pct": 29.17476328272457,
+      "high_pct": 85.41408891647677,
+      "share_pp": -0.4322225472269958,
+      "own_updates": 5,
+      "all_updates": 61,
+      "volume": 0.23839087048234303
+    },
+    "patch": {
+      "reviews_pct": -9.27299598792829,
+      "low_pct": -51.11046780207727,
+      "high_pct": 43.13606991302501,
+      "share_pp": -0.4798856091196476,
+      "own_updates": 15,
+      "all_updates": 55,
+      "volume": -0.04226343016215666
+    },
+    "choice": "major"
+  },
+  {
+    "game": "No Man's Sky",
+    "lambda": 0.5,
+    "major": {
+      "reviews_pct": 41.31043375758663,
+      "low_pct": -21.611117376394805,
+      "high_pct": 103.42657068801202,
+      "share_pp": -0.04064378761482468,
+      "own_updates": 35,
+      "all_updates": 61,
+      "volume": 0.1501742294781022
+    },
+    "patch": {
+      "reviews_pct": -45.60764450351876,
+      "low_pct": -63.79770133789988,
+      "high_pct": 115.5820220288402,
+      "share_pp": -0.7166126631416598,
+      "own_updates": 5,
+      "all_updates": 55,
+      "volume": -0.26446213337138463
+    },
+    "choice": "major"
+  },
+  {
+    "game": "Helldivers 2",
+    "lambda": 0.5,
+    "major": {
+      "reviews_pct": 27.31576762467398,
+      "low_pct": -20.11739709087246,
+      "high_pct": 73.79275680050894,
+      "share_pp": 2.018114845554588,
+      "own_updates": 3,
+      "all_updates": 61,
+      "volume": 0.1048821928785826
+    },
+    "patch": {
+      "reviews_pct": -7.164489466235713,
+      "low_pct": -45.508749784688305,
+      "high_pct": 100.77616806230778,
+      "share_pp": -0.8686322952109536,
+      "own_updates": 22,
+      "all_updates": 55,
+      "volume": -0.03228586991319492
+    },
+    "choice": "major"
+  }
+]

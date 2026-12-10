@@ -1,0 +1,29 @@
+{
+  "default": "other",
+  "rules": [
+    {"label": "patch", "pattern": "\\b\\d+\\.\\d+\\.\\d+\\.\\d+\\b",
+     "why": "A four-part version number such as 1.4.5.7 is always a small fix."},
+    {"label": "other", "pattern": "coming|release date|launch date|date revealed|sneak peek|trailer|teaser|incoming|roadmap|delay|announc",
+     "why": "The update is only announced, it is not out yet."},
+    {"label": "other", "pattern": "(arrives|launches|launching)\\s+(on\\s+)?(\\w+\\s+)?\\d|\\bon (january|february|march|april|may|june|july|august|september|october|november|december) \\d|\\b(january|february|march|april|may|june|july|august|september|october|november|december) \\d{1,2}(st|nd|rd|th)?\\b",
+     "why": "A future date in the title means the post is a teaser."},
+    {"label": "other", "pattern": "preorder|pre-order|kickstarter|merch|figure|plush|novel|board game|madrinas|makeship|chibichan|collector|design works|shopping|\\bsale\\b|edition|warbond",
+     "why": "Merchandise, sales, special editions and paid item packs."},
+    {"label": "other", "pattern": "award|nominat|vote|voting|state of the game|development update|developer update|dev(eloper)? blog|tech blog|stream|contest|challenge|anniversary|celebrat|turns|years|maintenance|community|explained|summary|recap|deep dive|behind the|look back|spoiler|chat with|progress|conclusion|\\bevents?\\b|festival|update news",
+     "why": "Community posts, blogs, events and developer news."},
+    {"label": "other", "pattern": "website|wiki|languages?|langauges|beta|for mac|mac and linux|iphone|expedition\\b|system requirements|steam deck|account linking|season's greetings",
+     "why": "Platforms, translations, betas, timed expeditions and other news that is not a game update."},
+    {"label": "major", "pattern": "^update \\d+\\.\\d+(?!\\.)\\b|content update|expansion|\\bupdate \\(|\\(\\d+\\.0\\)",
+     "why": "Named content updates and short versions such as Update 2.0."},
+    {"label": "patch", "pattern": "patch|hot ?fix|bug ?fix|minor update|new build|server update|support update|pc update",
+     "why": "The title says it is a patch or a fix."},
+    {"label": "major", "pattern": "out now|available now|now available|is here|is live|launches today|now live|release$",
+     "why": "A release post that is not a patch."},
+    {"label": "patch", "pattern": "\\b\\d+\\.\\d+\\.0*[1-9]\\d*\\b|\\b\\d+\\.\\d{2,}$",
+     "why": "A version such as 1.6.12 or 1.51 is a small step after a bigger update."},
+    {"label": "major", "pattern": ": \\d+\\.0\\.0\\b|\\bupdate\\b|^introducing",
+     "why": "A new main version (7.0.0) or a named update."},
+    {"label": "patch", "pattern": ": \\d+\\.\\d+\\.0\\b",
+     "why": "A mid-season version such as 6.1.0."}
+  ]
+}
