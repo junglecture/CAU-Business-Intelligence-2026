@@ -1,0 +1,20 @@
+group,measure,Baseline,Model A,Model B,HGB A*,HGB B*
+Prediction,MAE (main measure),0.721,0.716,0.6627,0.7137,0.66
+Prediction,RMSE,1.0916,1.06,1.0229,1.0579,1.0232
+Prediction,"MAE, rainy hours",0.6665,0.6788,0.5081,0.675,0.4877
+Prediction,"MAE, dry hours",0.7324,0.7238,0.6947,0.7217,0.6956
+Prediction,"MAE, 50 busiest stations",1.1469,1.1296,1.0391,1.129,1.0326
+Prediction,"MAE, other stations",0.6269,0.6246,0.5795,0.6218,0.5776
+Ranking,"Right stops of 20, all days",13.2787,13.5738,13.4426,13.377,13.4262
+Ranking,"Right stops of 20, rainy days",12.7895,13.1579,13.1053,13.1579,13.3684
+Ranking,"Right stops of 20, dry days",13.5,13.7619,13.5952,13.4762,13.4524
+Ranking,"Precision@20, all days",0.6639,0.6787,0.6721,0.6689,0.6713
+Task success,"Demand covered, all days",90.2272,91.1511,91.1656,90.8485,90.9763
+Task success,"Demand covered, rainy days",88.8825,90.018,90.3308,89.7595,90.373
+Task success,"Demand covered, dry days",90.8355,91.6637,91.5432,91.3412,91.2493
+Task success,"Daily total error, all days",970.4519,1025.987,397.409,1004.373,339.7976
+Task success,"Daily total error, rainy days",1417.4422,1572.8925,558.8294,1548.0048,401.8112
+Task success,"Daily total error, dry days",768.242,778.5774,324.3855,758.4443,311.7438
+Task success,"Bias per day, all days",650.3953,858.7288,167.6466,836.446,96.7718
+Task success,"Bias per day, rainy days",1165.7746,1436.3497,426.8101,1422.1386,282.7597
+Task success,"Bias per day, dry days",417.2475,597.4241,50.406,571.4898,12.6344

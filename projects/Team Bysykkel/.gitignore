@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Data (too large for GitHub – download it with run_all.py)
+data/
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

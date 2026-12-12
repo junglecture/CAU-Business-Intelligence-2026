@@ -1,0 +1,269 @@
+station_name,mean_pickups_per_hour,MAE_B,MAE_baseline,MAE_B_relative
+Olaf Ryes plass,2.114,1.376,1.557,0.651
+Alexander Kiellands Plass,2.67,1.37,1.464,0.513
+Marcus Thranes gate,2.252,1.359,1.472,0.603
+Ringnes Park,2.771,1.349,1.399,0.487
+Torggata,2.101,1.348,1.413,0.641
+Helga Helgesens plass,2.417,1.279,1.398,0.529
+Mølleparken,1.817,1.218,1.216,0.671
+Sukkerbiten,1.431,1.214,1.543,0.848
+Vår Frelsers gravlund,2.223,1.184,1.306,0.533
+Fagerheimgata,1.832,1.184,1.304,0.646
+Tøyen skole,2.071,1.183,1.304,0.571
+Sjøsiden 1 ved trappen,1.819,1.143,1.264,0.628
+Stavangergata,1.607,1.139,1.251,0.709
+Bislettgata,1.831,1.13,1.178,0.617
+Bentsebrugata,1.633,1.13,1.242,0.692
+Sommerfrydhagen,1.724,1.124,1.21,0.652
+Kirkeristen,1.989,1.122,1.249,0.564
+Bislett Stadion,1.505,1.101,1.219,0.732
+Bjølsen Studentby,1.673,1.1,1.194,0.657
+Sofienbergparken nordvest,1.522,1.095,1.237,0.719
+Aker Brygge 2 mot Rådhusplassen,1.06,1.071,1.402,1.011
+BI Nydalen,1.365,1.044,1.15,0.765
+Birkelunden,1.525,1.032,1.121,0.677
+Botanisk Hage sør,1.552,1.031,1.159,0.664
+Jens Bjelkes Gate,1.795,1.025,1.097,0.571
+Arkitekt Rivertz Plass,1.311,1.001,1.097,0.763
+Tjuvholmen,1.288,0.991,1.229,0.769
+Majorstua skole,1.303,0.985,1.112,0.756
+AHO,1.489,0.971,1.047,0.652
+Aker Brygge 3 mot Fergene,1.442,0.97,1.107,0.672
+Hans Nielsen Hauges plass,1.211,0.95,1.039,0.785
+Sagene bussholdeplass,1.244,0.938,0.991,0.754
+Jakob kirke,1.207,0.936,1.002,0.776
+Sofienbergparken nord,1.269,0.933,1.035,0.735
+Lindern,1.164,0.933,0.961,0.801
+Rostockgata,1.208,0.922,1.05,0.763
+Jess Carlsens gate,1.389,0.914,0.993,0.658
+Akerselvallmenningen,0.915,0.912,1.089,0.997
+Fredensborg,1.322,0.908,1.006,0.687
+Bjølsendumpa,1.225,0.904,0.968,0.738
+Bjerregaards gate,1.122,0.903,0.931,0.804
+Jernbanetorget,1.132,0.898,0.959,0.794
+Lørenveien,1.021,0.89,0.92,0.871
+The Hub,1.355,0.889,0.995,0.656
+Majorstuen,1.208,0.887,0.926,0.734
+St. Olavs gate,1.136,0.882,0.945,0.776
+Bjølsen mølle,1.175,0.876,0.965,0.746
+Schous plass,1.295,0.866,0.942,0.669
+Vulkan,1.039,0.861,0.956,0.829
+Kværnerbyen,1.297,0.854,0.921,0.659
+Bogstadveien,1.009,0.851,0.901,0.843
+Henrik Wergelands allé,1.106,0.851,0.919,0.769
+Aker Brygge 1 mot Nasjonalmuseet,0.803,0.847,0.962,1.054
+Frogner Stadion,0.933,0.832,0.904,0.893
+Landstads gate,1.04,0.82,0.87,0.789
+7. juni-plassen,1.134,0.814,0.862,0.718
+Lille Grensen,1.139,0.804,0.842,0.706
+Bjørvika,1.153,0.804,0.841,0.697
+Henrik Ibsens gate,1.025,0.801,0.868,0.782
+Frognerstranda,0.774,0.799,0.967,1.032
+Schous plass trikkestopp,0.953,0.799,0.889,0.839
+Ensjø T-bane,0.882,0.796,0.862,0.902
+Lilleborgbanen,0.882,0.795,0.869,0.901
+Vippetangen vest,1.171,0.794,0.841,0.678
+John Colletts plass,0.899,0.794,0.851,0.883
+Saga Kino,0.999,0.79,0.808,0.791
+Jenny Braatens Plass,0.813,0.786,0.837,0.967
+Galgeberg,1.025,0.781,0.846,0.762
+Oslo Hospital,1.046,0.779,0.832,0.745
+Georg Morgenstiernes hus,0.86,0.774,0.816,0.9
+Filipstadveien,0.781,0.77,0.882,0.985
+Leirfallsgata,0.824,0.768,0.854,0.933
+Dyvekes bru,0.913,0.766,0.833,0.839
+Grønlands torg,0.904,0.765,0.839,0.846
+Vestkanttorvet,0.942,0.764,0.79,0.811
+Jordalgata,0.959,0.764,0.836,0.796
+Gimle Kino,0.87,0.762,0.83,0.875
+Carl Berners plass sør,0.838,0.762,0.843,0.909
+Oscars gate,0.883,0.756,0.816,0.857
+Bjerregaardsgate Øst,0.817,0.756,0.796,0.925
+Københavngata busstopp,0.675,0.752,0.802,1.114
+Sofienbergparken sør,0.939,0.752,0.828,0.801
+Egertorget,0.857,0.749,0.778,0.874
+Professor Aschehougs plass,0.971,0.747,0.799,0.769
+Hallings gate,0.83,0.745,0.779,0.899
+Parkveien,0.863,0.745,0.774,0.863
+Myraløkka Øst,0.796,0.744,0.784,0.935
+Skillebekk,0.925,0.744,0.824,0.805
+Carl Berners plass nord,0.724,0.738,0.78,1.019
+Uelands gate,0.828,0.737,0.782,0.89
+Krebs' gate,0.741,0.735,0.765,0.992
+Sofienberggata,0.943,0.733,0.802,0.777
+Sentrum Scene,0.843,0.723,0.743,0.857
+Elgsletta,0.924,0.723,0.768,0.782
+Hasle,0.729,0.72,0.75,0.988
+Dokkveien,0.853,0.72,0.804,0.843
+Vaterlandsparken,0.873,0.72,0.784,0.824
+Kirkeveien,0.758,0.719,0.764,0.948
+St. Hanshaugen,0.76,0.718,0.772,0.945
+Frogner plass,0.63,0.716,0.851,1.137
+Ensjøveien,0.786,0.715,0.765,0.909
+Hesselbergs Gate,0.743,0.714,0.773,0.961
+Forskningsveien,0.933,0.714,0.746,0.766
+Tøyenbekken,0.833,0.713,0.736,0.856
+Blindern Studenthus,0.723,0.709,0.749,0.981
+Sotahjørnet,0.761,0.708,0.758,0.93
+Bankplassen,1.038,0.707,0.716,0.681
+Sinsen T-bane,0.682,0.697,0.72,1.022
+Slottsparken Øst,0.645,0.696,0.795,1.079
+Stjerneplassen,0.78,0.695,0.74,0.89
+Uranienborgveien,0.697,0.694,0.726,0.996
+Fysikkbygningen,0.926,0.691,0.699,0.746
+Dælenenggata,0.752,0.69,0.749,0.918
+Uranienborgparken,0.718,0.69,0.739,0.961
+Oslo Handelsgymnasium,0.827,0.689,0.747,0.833
+Kampen park Øst,0.752,0.684,0.734,0.91
+Stensparken,0.78,0.684,0.718,0.877
+Skovveien,0.743,0.683,0.741,0.918
+Idioten,0.748,0.682,0.711,0.911
+Thomas Heftyes plass,0.814,0.682,0.758,0.837
+Suhms gate,0.745,0.679,0.699,0.912
+Enerhaugen,0.775,0.676,0.686,0.873
+Arendalsgata,0.722,0.675,0.742,0.935
+Gunerius,0.722,0.672,0.724,0.93
+Lakkegata,0.929,0.669,0.735,0.721
+Grünerhagen Nord,0.731,0.669,0.731,0.915
+OsloMet,0.816,0.668,0.701,0.818
+Sjøsiden 2 ved fontenen,0.583,0.668,0.731,1.145
+Torshovparken vest,0.661,0.663,0.746,1.003
+Skøyen,0.77,0.663,0.708,0.86
+Valkyrieplassen,0.574,0.662,0.76,1.153
+Sognsveien,0.585,0.659,0.695,1.126
+Annette Thommessens Plass,0.779,0.658,0.686,0.845
+Sinsenveien,0.629,0.657,0.698,1.045
+Fram-gården,0.783,0.655,0.684,0.836
+Chr. Michelsens Gate,0.724,0.652,0.714,0.901
+Studentparlamentet,0.725,0.65,0.66,0.897
+Spikersuppa Øst,0.606,0.646,0.705,1.067
+Karenslyst allé,0.685,0.645,0.718,0.942
+Norsk Folkemuseum,0.403,0.642,0.846,1.591
+Rådhusgata,0.595,0.641,0.703,1.077
+Huitfeldts gate,0.676,0.639,0.729,0.945
+Anker Hotel,0.591,0.636,0.715,1.077
+Fred Olsens gate,0.525,0.632,0.698,1.204
+Munkegata,0.083,0.63,1.002,7.605
+Paléhaven,0.529,0.628,0.697,1.188
+Ruseløkkgården,0.654,0.628,0.669,0.96
+Frogner Tennisklubb,0.457,0.627,0.767,1.372
+Badebakken,0.617,0.619,0.648,1.004
+Over Rådhusgata,0.672,0.618,0.662,0.919
+Salt,0.464,0.617,0.707,1.331
+Trondheimsveien,0.663,0.617,0.666,0.93
+Holbergs plass,0.543,0.616,0.678,1.133
+Botanisk Hage vest,0.593,0.614,0.674,1.036
+Edvard Storms gate,0.682,0.613,0.666,0.899
+NRK,0.623,0.613,0.642,0.984
+Nordre gate,0.572,0.611,0.644,1.068
+Sirkustomta,0.602,0.611,0.663,1.014
+St. Hanshaugen park sør,0.557,0.607,0.65,1.09
+Spikersuppa Vest,0.697,0.606,0.661,0.87
+Blindern studentparkering,0.694,0.6,0.621,0.865
+Studenterlunden,0.517,0.6,0.651,1.16
+Bak Niels Treschows hus nord,0.586,0.599,0.637,1.022
+Hallénparken,0.551,0.592,0.633,1.074
+Elisenberg,0.57,0.59,0.631,1.035
+Økernveien,0.568,0.589,0.6,1.036
+Tøyenparken,0.505,0.586,0.628,1.161
+Universitetsgata,0.612,0.583,0.626,0.952
+Mandalls gate,0.541,0.583,0.644,1.076
+Colletts gate 31,0.527,0.582,0.623,1.104
+Marienlystparken,0.475,0.575,0.628,1.209
+Finnmarksgata,0.49,0.574,0.625,1.171
+Briskeby,0.523,0.571,0.617,1.092
+Vålerenga,0.598,0.569,0.6,0.952
+Kontraskjæret,0.582,0.569,0.631,0.977
+Fyrstikktorget,0.56,0.567,0.589,1.013
+Tiedemannsparken,0.527,0.566,0.594,1.074
+Frognerveien,0.515,0.565,0.589,1.097
+Lille Schous plass,0.55,0.563,0.567,1.024
+Skippergata,0.507,0.556,0.6,1.097
+Schives gate,0.555,0.548,0.597,0.988
+Domus Athletica,0.62,0.546,0.557,0.881
+Schwensens gate,0.422,0.544,0.574,1.289
+Colbjørnsens gate,0.498,0.543,0.585,1.091
+Brugata,0.516,0.542,0.583,1.052
+Adamstuen,0.495,0.538,0.554,1.087
+Kirkegata 15,0.532,0.535,0.57,1.006
+Stensgata,0.437,0.534,0.581,1.223
+Nedre Slottsgate,0.571,0.533,0.558,0.933
+Riddervoldplass,0.456,0.533,0.556,1.17
+Frognerbadet,0.454,0.531,0.586,1.17
+Botanisk hage sør-vest,0.45,0.529,0.583,1.177
+Tåsen Senter,0.418,0.524,0.557,1.253
+Hydroparken,0.455,0.523,0.564,1.149
+Hedmarksgata,0.449,0.521,0.548,1.159
+Vippetangen øst,0.48,0.52,0.538,1.082
+Volvat,0.439,0.517,0.563,1.177
+Hausmanns bru,0.436,0.509,0.541,1.17
+Langkaia,0.431,0.508,0.555,1.177
+Friggfeltet,0.463,0.508,0.519,1.096
+Bak Niels Treschows hus sør,0.521,0.506,0.513,0.971
+Pilestredet 63,0.405,0.505,0.54,1.247
+Klingenberggata,0.463,0.504,0.554,1.087
+Colletts gate,0.402,0.501,0.525,1.248
+Griffenfeldts gate,0.452,0.496,0.517,1.095
+Bøkkerveien,0.446,0.492,0.514,1.103
+Sogn Studentby,0.406,0.488,0.513,1.202
+Huk 2,0.148,0.487,0.863,3.299
+Tannlegehøyskolen,0.426,0.485,0.501,1.137
+Lørenporten,0.446,0.48,0.529,1.078
+Biskop Gunnerus' gate,0.452,0.479,0.5,1.058
+Tåsenløkka,0.383,0.474,0.506,1.237
+Blindern T-Bane,0.382,0.471,0.507,1.233
+Ila,0.409,0.469,0.503,1.146
+Hasle Torg,0.374,0.467,0.479,1.25
+Pilestredet Studenthus,0.405,0.465,0.491,1.149
+Grenseveien,0.351,0.457,0.498,1.301
+Hausmanns gate,0.412,0.455,0.479,1.103
+Maritimt Museum,0.252,0.449,0.569,1.782
+Pilestredet,0.354,0.447,0.478,1.263
+Olav Kyrres plass,0.298,0.443,0.472,1.49
+Lodalen busstopp,0.4,0.436,0.461,1.09
+Nybrua holdeplass,0.271,0.424,0.474,1.564
+St. Hanshaugen park nord,0.314,0.423,0.452,1.345
+Valle Vision,0.372,0.419,0.425,1.128
+Huk 1,0.102,0.418,0.682,4.079
+Hoffsveien,0.381,0.414,0.432,1.086
+Thune,0.409,0.412,0.431,1.008
+Torshovdalen øst,0.177,0.411,0.471,2.323
+Drammensveien,0.354,0.41,0.425,1.157
+Meltzers gate,0.28,0.401,0.431,1.429
+Via Vika,0.356,0.396,0.404,1.114
+Hoff terrasse holdeplass,0.336,0.393,0.406,1.168
+Sørvest for Slottsparken,0.287,0.383,0.415,1.335
+Vestre Aker Kirke,0.221,0.379,0.431,1.712
+Trelastgata,0.309,0.379,0.401,1.225
+Dronningens gate,0.252,0.378,0.413,1.498
+Økern Portal,0.234,0.378,0.394,1.61
+Arkaden Nord,0.284,0.376,0.406,1.326
+Brynseng T-bane,0.237,0.366,0.391,1.541
+Skøyen Stasjon,0.301,0.363,0.368,1.207
+Monolittveien,0.212,0.358,0.386,1.69
+Munkedamsveien,0.284,0.355,0.37,1.25
+Borgenveien,0.253,0.351,0.386,1.388
+Rolf Wickstrøms vei,0.242,0.338,0.357,1.397
+Sjølyst,0.245,0.337,0.376,1.378
+Nydalen,0.187,0.323,0.375,1.73
+Bygdøy allé,0.161,0.318,0.362,1.978
+Økern T-bane,0.214,0.315,0.328,1.469
+Diakonhjemmet,0.29,0.315,0.314,1.086
+Skarpsnoparken,0.211,0.314,0.329,1.486
+Kjeld Stubs gate,0.25,0.306,0.324,1.225
+Bryn Brannstasjon,0.211,0.303,0.309,1.438
+Arkaden Sør,0.154,0.302,0.339,1.962
+Stortingstunnelen,0.186,0.292,0.332,1.572
+Mailundveien,0.198,0.29,0.316,1.467
+Makrellbekken T,0.17,0.282,0.298,1.656
+HasleLinje,0.249,0.279,0.269,1.119
+Tordenskiolds gate,0.208,0.274,0.297,1.319
+Ullevålsalléen,0.191,0.269,0.292,1.411
+Thereses gate,0.165,0.243,0.256,1.474
+Kværnerveien,0.149,0.237,0.238,1.588
+Frøen T-bane,0.149,0.223,0.24,1.495
+Blindern vgs,0.078,0.188,0.227,2.418
+Furulund,0.085,0.178,0.194,2.093
+Jarlsborgveien,0.101,0.155,0.157,1.539
+Gaustad T-bane,0.047,0.119,0.143,2.523
+Krohgstøtten hospital,0.102,0.115,0.116,1.136

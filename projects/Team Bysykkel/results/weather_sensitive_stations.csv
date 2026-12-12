@@ -1,0 +1,21 @@
+station_id,group,station_name,trips_train,rainy_hours,rain_dry_ratio,rain_change_%,MAE_A,MAE_B,MAE_drop,MAE_drop_%,operator_line
+2347,most sensitive,Huk 2,2820,287,0.129,-87.1,0.5959,0.4871,0.1088,18.3,Huk 2: about 87% fewer pickups in rainy hours
+589,most sensitive,Huk 1,2197,287,0.21,-79.0,0.5095,0.418,0.0915,18.0,Huk 1: about 79% fewer pickups in rainy hours
+418,most sensitive,Norsk Folkemuseum,2936,287,0.301,-69.9,0.7416,0.6418,0.0998,13.5,Norsk Folkemuseum: about 70% fewer pickups in rainy hours
+601,most sensitive,Rolf Wickstrøms vei,679,281,0.302,-69.8,0.3918,0.3382,0.0535,13.7,Rolf Wickstrøms vei: about 70% fewer pickups in rainy hours
+565,most sensitive,Mailundveien,668,287,0.318,-68.2,0.3289,0.2897,0.0392,11.9,Mailundveien: about 68% fewer pickups in rainy hours
+481,most sensitive,Rådhusgata,2432,287,0.352,-64.8,0.7034,0.641,0.0624,8.9,Rådhusgata: about 65% fewer pickups in rainy hours
+445,most sensitive,Sjølyst,1119,287,0.371,-62.9,0.3781,0.3373,0.0407,10.8,Sjølyst: about 63% fewer pickups in rainy hours
+541,most sensitive,Langkaia,1777,287,0.371,-62.9,0.5666,0.5077,0.0588,10.4,Langkaia: about 63% fewer pickups in rainy hours
+452,most sensitive,Vippetangen vest,3412,287,0.377,-62.3,0.8342,0.794,0.0402,4.8,Vippetangen vest: about 62% fewer pickups in rainy hours
+497,most sensitive,Sirkustomta,2302,287,0.378,-62.2,0.6471,0.6108,0.0363,5.6,Sirkustomta: about 62% fewer pickups in rainy hours
+627,least sensitive,Skøyen Stasjon,645,281,1.385,38.5,0.3809,0.363,0.0179,4.7,Skøyen Stasjon: about 38% more pickups in rainy hours
+2351,least sensitive,Sogn Studentby,1070,287,1.227,22.7,0.5308,0.4881,0.0427,8.0,Sogn Studentby: about 23% more pickups in rainy hours
+517,least sensitive,Tåsenløkka,1199,287,1.09,9.0,0.5239,0.4737,0.0502,9.6,Tåsenløkka: about 9% more pickups in rainy hours
+566,least sensitive,Hoff terrasse holdeplass,1204,287,1.081,8.1,0.4199,0.3929,0.027,6.4,Hoff terrasse holdeplass: about 8% more pickups in rainy hours
+611,least sensitive,Bankplassen,2797,287,1.049,4.9,0.7273,0.7067,0.0206,2.8,Bankplassen: about 5% more pickups in rainy hours
+390,least sensitive,Saga Kino,2519,287,1.013,1.3,0.8059,0.7902,0.0158,2.0,Saga Kino: about 1% more pickups in rainy hours
+531,least sensitive,Monolittveien,1029,287,0.943,-5.7,0.395,0.3579,0.0372,9.4,Monolittveien: about 6% fewer pickups in rainy hours
+618,least sensitive,Bak Niels Treschows hus sør,1361,287,0.891,-10.9,0.5252,0.5064,0.0187,3.6,Bak Niels Treschows hus sør: about 11% fewer pickups in rainy hours
+400,least sensitive,OsloMet,2724,287,0.859,-14.1,0.6995,0.6681,0.0315,4.5,OsloMet: about 14% fewer pickups in rainy hours
+509,least sensitive,Kjeld Stubs gate,874,287,0.851,-14.9,0.3264,0.3062,0.0201,6.2,Kjeld Stubs gate: about 15% fewer pickups in rainy hours

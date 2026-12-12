@@ -1,0 +1,11 @@
+rank,station_name,date,weekday,hour,departures,pred_B,pred_baseline,precipitation_mm,temperature_c,is_holiday,rain_day
+1,Skøyen,2025-09-02,Tuesday,16,29,6.1,6.1,0.0,19.2,False,True
+2,Fagerheimgata,2025-09-29,Monday,8,24,8.7,7.4,0.0,12.0,False,False
+3,Olaf Ryes plass,2025-09-09,Tuesday,8,24,9.1,8.5,0.0,15.8,False,False
+4,Bak Niels Treschows hus nord,2025-09-25,Thursday,16,17,2.1,2.4,0.0,15.2,False,False
+5,Sognsveien,2025-09-04,Thursday,19,16,1.1,0.5,0.0,17.4,False,True
+6,Stavangergata,2025-10-06,Monday,8,21,6.1,4.6,0.0,7.0,False,False
+7,John Colletts plass,2025-10-14,Tuesday,20,15,0.4,0.9,0.0,9.8,False,False
+8,Bislett Stadion,2025-10-06,Monday,8,18,3.5,3.3,0.0,7.0,False,False
+9,Sagene bussholdeplass,2025-09-09,Tuesday,8,16,2.2,1.2,0.0,15.8,False,False
+10,Bentsebrugata,2025-09-10,Wednesday,8,19,5.5,3.6,0.0,16.8,False,False

@@ -1,0 +1,14 @@
+feature,importance
+station_hour_mean,0.6111
+temperature_c,0.0606
+hour,0.0462
+weekday,0.0446
+is_weekend,0.035
+station_mean,0.0321
+recent_station_hour_mean,0.0319
+wind_speed_ms,0.0271
+is_holiday,0.0247
+latitude,0.0247
+lag_week,0.0229
+longitude,0.0217
+precipitation_mm,0.0173

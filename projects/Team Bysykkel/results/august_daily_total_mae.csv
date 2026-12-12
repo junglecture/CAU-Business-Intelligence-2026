@@ -1,0 +1,10 @@
+method,daily_MAE_all,daily_MAE_rain_days,daily_MAE_dry_days
+Baseline,1575.1,1069.5,1815.8
+RF A,1447.8,1019.4,1651.7
+RF B,1054.4,835.3,1158.7
+RF A + lag,1261.9,995.7,1388.7
+RF B + lag,1009.2,809.5,1104.3
+HGB-poisson A,1447.9,1027.4,1648.1
+HGB-poisson B,1013.7,739.3,1144.3
+HGB-poisson A + lag,1277.0,1027.7,1395.7
+HGB-poisson B + lag,928.9,672.2,1051.2

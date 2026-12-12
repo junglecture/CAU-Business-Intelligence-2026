@@ -1,0 +1,16 @@
+{
+  "absolute_error": {
+    "max_iter": 300,
+    "random_state": 42,
+    "early_stopping": false,
+    "max_depth": 6,
+    "learning_rate": 0.05
+  },
+  "poisson": {
+    "max_iter": 300,
+    "random_state": 42,
+    "early_stopping": false,
+    "max_depth": 6,
+    "learning_rate": 0.05
+  }
+}
