@@ -10,6 +10,14 @@ This folder contains the complete project package: the Streamlit dashboard, sour
 
 Nothing to download or install. If the app is asleep, click the wake-up button and wait a moment.
 
+## Demo video
+
+A walkthrough of the Streamlit dashboard, model results and live review predictions (about 3:20):
+
+**[▶ Watch the demo video](docs/demo/BI_Demo_final_v2.mp4)**
+
+## Project owner
+
 **Application Developer:** Sanya (싼야, 20222987). Dashboard files: `app.py`, `dashboard_core.py`, `charts.py`, `theme.py`, `.streamlit/`. The data, model and evaluation files are included so the dashboard runs as one project.
 
 ## Three ways to use it
@@ -98,6 +106,7 @@ The model combines `Title` and `Review Text`, applies word TF-IDF features (unig
 | `tests/`, `docs/TEST_REPORT.md` | Automated dashboard tests and recorded test results |
 | `docs/MODEL_REPORT.md`, `docs/evaluation_results_section.md` | Model-development record and analysis results |
 | `Report.md` | Full project report |
+| `docs/demo/BI_Demo_final_v2.mp4` | Demo video of the dashboard |
 | `requirements.txt`, `run_dashboard.bat`, `run_dashboard.sh`, `check_setup.py` | Dependencies, one-click launchers for Windows and macOS/Linux, and a setup checker |
 | `.gitignore`, `.gitattributes` | Git settings (keeps the virtual environment out of the repository and line endings correct for the launchers) |
 
