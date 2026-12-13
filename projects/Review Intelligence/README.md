@@ -97,7 +97,7 @@ Review Intelligence/
     ├── results/                       # Metrics and predictions
     ├── evaluation_analysis.py         # Business and model analysis
     ├── evaluation_output/             # Tables and figures
-    ├── docs/                          # Model and dashboard test reports
+    ├── docs/                          # Model and test reports, demo video 
     ├── tests/                         # Automated tests
     ├── Report.md                      # Detailed project report
     └── requirements.txt               # Python dependencies
