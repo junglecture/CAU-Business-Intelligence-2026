@@ -16,9 +16,16 @@ A walkthrough of the Streamlit dashboard, model results and live review predicti
 
 **[▶ Watch the demo video](docs/demo/BI_Demo_final_v2.mp4)**
 
-## Project owner
+## Project owners
 
-**Application Developer:** Sanya (싼야, 20222987). Dashboard files: `app.py`, `dashboard_core.py`, `charts.py`, `theme.py`, `.streamlit/`. The data, model and evaluation files are included so the dashboard runs as one project.
+| Member | Role |
+|---|---|
+| 최마티아 | Data Engineer |
+| 바발리 하얄라 | ML Engineer |
+| 백학림 | BI Analyst |
+| Sanya (싼야, 20222987) | Application Developer |
+
+**Dashboard files (Application Developer):** `app.py`, `dashboard_core.py`, `charts.py`, `theme.py`, `.streamlit/`. The data, model and evaluation files are included so the dashboard runs as one project.
 
 ## Three ways to use it
 
