@@ -4,14 +4,16 @@
 
 Reads data/processed/forecast.csv if role B has produced it, the mock file
 otherwise. It never recomputes index or flag - those come from role B.
-This is a working skeleton; role C owns it from here.
+Three tabs: the calendar (C1), a what-if on the weather (C8) and a replay of a
+past fortnight against what happened (C9). The last two call role B's own model
+and flag functions through src/scenario.py; they never change forecast.csv.
 """
 from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
 
-from src import config
+from src import config, model, scenario
 
 COLOUR = {
     "MAINTAIN": ("#1b4a6b", "#8ecbf0"),    # quiet - send maintenance
@@ -81,41 +83,151 @@ st.markdown(
 )
 
 
-def cell(row: pd.Series) -> None:
+def cell(row: pd.Series, note: str = "", outline: bool = False) -> None:
+    """One day. `note` adds a last line; `outline` rings a day that changed."""
     bg, fg = COLOUR[row["flag"]]
+    ring = "outline:3px solid #e8b100;outline-offset:-3px;" if outline else ""
+    extra = (f'<div style="font-size:11px;margin-top:4px">{note}</div>'
+             if note else "")
+    # One line: a blank line inside the HTML would end it as Markdown.
     st.markdown(
-        f"""<div style="background:{bg};color:{fg};border-radius:8px;
-             padding:10px;text-align:center;min-height:118px">
-          <div style="font-size:12px;opacity:.75">{row['date']:%a %d %b}</div>
-          <div style="font-size:30px;font-weight:600;line-height:1.3">{row['index']}</div>
-          <div style="font-size:11px;opacity:.75">80%: {row['lo80']:,}–{row['hi80']:,}</div>
-          <div style="font-size:11px;font-weight:600;margin-top:4px">{LABEL[row['flag']]}</div>
-        </div>""",
+        f'<div style="background:{bg};color:{fg};border-radius:8px;{ring}'
+        f'padding:10px;text-align:center;min-height:118px">'
+        f'<div style="font-size:12px;opacity:.75">{row["date"]:%a %d %b}</div>'
+        f'<div style="font-size:30px;font-weight:600;line-height:1.3">{row["index"]}</div>'
+        f'<div style="font-size:11px;opacity:.75">80%: {row["lo80"]:,}–{row["hi80"]:,}</div>'
+        f'<div style="font-size:11px;font-weight:600;margin-top:4px">{LABEL[row["flag"]]}</div>'
+        f'{extra}</div>',
         unsafe_allow_html=True,
     )
 
 
-for week_start in range(0, len(forecast), 7):
-    week = forecast.iloc[week_start:week_start + 7]
-    for col, (_, row) in zip(st.columns(7), week.iterrows()):
-        with col:
-            cell(row)
-    st.write("")
+def calendar(df: pd.DataFrame, draw=cell) -> None:
+    for week_start in range(0, len(df), 7):
+        week = df.iloc[week_start:week_start + 7]
+        for col, (_, row) in zip(st.columns(7), week.iterrows()):
+            with col:
+                draw(row)
+        st.write("")
 
-st.divider()
-left, right = st.columns([2, 1])
-with left:
-    st.subheader("Predicted rentals")
-    st.line_chart(forecast.set_index("date")[["lo80", "yhat", "hi80"]])
-with right:
-    st.subheader("Flagged days")
-    flagged = forecast[forecast["flag"] != "NORMAL"]
-    st.dataframe(flagged[["date", "index", "flag"]], hide_index=True,
-                 width="stretch",
-                 column_config={"date": st.column_config.DateColumn(
-                     format="ddd DD MMM")})
-    st.caption(f"MAINTAIN below index {config.MAINTAIN_BELOW}, "
-               f"REINFORCE above {config.REINFORCE_ABOVE}.")
+
+tab_plan, tab_whatif, tab_replay = st.tabs(
+    ["14-day plan", "What-if weather", "Replay a past fortnight"])
+
+with tab_plan:
+    calendar(forecast)
+
+    st.divider()
+    left, right = st.columns([2, 1])
+    with left:
+        st.subheader("Predicted rentals")
+        st.line_chart(forecast.set_index("date")[["lo80", "yhat", "hi80"]])
+    with right:
+        st.subheader("Flagged days")
+        flagged = forecast[forecast["flag"] != "NORMAL"]
+        st.dataframe(flagged[["date", "index", "flag"]], hide_index=True,
+                     width="stretch",
+                     column_config={"date": st.column_config.DateColumn(
+                         format="ddd DD MMM")})
+        st.caption(f"MAINTAIN below index {config.MAINTAIN_BELOW}, "
+                   f"REINFORCE above {config.REINFORCE_ABOVE}.")
+
+
+@st.cache_resource(show_spinner="Fitting role B's model (a few seconds)...")
+def fitted_model():
+    daily = model.load_daily()
+    return daily, scenario.fit(daily)
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner="Fetching the weather for these days...")
+def calendar_weather(dates: tuple) -> tuple[pd.DataFrame, str]:
+    daily, _ = fitted_model()
+    return scenario.weather_for(pd.Series(dates), daily)
+
+
+@st.cache_data(show_spinner="Replaying the fortnight...")
+def replayed(start) -> scenario.Replay:
+    daily, _ = fitted_model()
+    return scenario.replay(daily, start)
+
+
+with tab_whatif:
+    st.markdown("**What if the weather turns out different?** Move the sliders: "
+                "the same model re-predicts the days and the same thresholds "
+                "re-flag them. Days whose flag changes are ringed in yellow. "
+                "The plan in the first tab is not modified.")
+    daily, fitted = fitted_model()
+    weather, source = calendar_weather(tuple(forecast["date"]))
+    c1, c2, c3 = st.columns([1, 1, 2])
+    with c1:
+        temp_shift = st.slider("Temperature change (°C)", -10.0, 10.0, 0.0, 0.5,
+                               help="Added to the daily mean, max and min.")
+    with c2:
+        extra_rain = st.slider("Extra rain (mm per day)", 0.0, 50.0, 0.0, 1.0,
+                               help="Added to the forecast precipitation.")
+    with c3:
+        labels = {d: f"{d:%a %d %b}" for d in forecast["date"]}
+        chosen = st.multiselect("Apply to", list(labels), default=list(labels),
+                                format_func=labels.get)
+    adjusted = scenario.adjust(weather, temp_shift, extra_rain, chosen)
+    base = scenario.forecast(fitted, weather)
+    what = scenario.forecast(fitted, adjusted)
+    changed = what["flag"] != base["flag"]
+    st.caption(f"Model: {fitted.name}, retrained on all of daily.csv. "
+               f"Base weather: {source}. "
+               f"{int(changed.sum())} of {len(what)} flags change.")
+    if (base["index"].to_numpy() != forecast["index"].to_numpy()).any():
+        st.warning("With no change, this tab does not reproduce forecast.csv: "
+                   "the weather forecast has moved since it was written. "
+                   "Rerun `python -m src.model` to refresh the plan.")
+    for i in range(0, len(what), 7):
+        for col, j in zip(st.columns(7), range(i, min(i + 7, len(what)))):
+            with col:
+                note = (f"was {base['index'][j]} {base['flag'][j]}"
+                        if changed[j] or base["index"][j] != what["index"][j] else "")
+                cell(what.iloc[j], note, outline=bool(changed[j]))
+        st.write("")
+    with st.expander("Weather used"):
+        st.dataframe(pd.DataFrame({
+            "date": weather["date"], "temp_mean °C": weather["temp_mean"],
+            "what-if temp °C": adjusted["temp_mean"],
+            "rain mm": weather["precip_mm"],
+            "what-if rain mm": adjusted["precip_mm"],
+            "holiday": weather["is_holiday"]}),
+            hide_index=True, width="stretch")
+
+with tab_replay:
+    st.markdown("**Would the calendar have been right?** Pick a fortnight in the "
+                "test year. The model is trained on the years before it only, "
+                "then predicts the 14 days as a planner would have seen them. "
+                "Each day shows the predicted index and flag; the last line is "
+                "what really happened.")
+    daily, _ = fitted_model()
+    first, last = scenario.replay_window(daily)
+    start = st.date_input("Fortnight starting", value=first + pd.Timedelta(days=60),
+                          min_value=first, max_value=last)
+    r = replayed(pd.Timestamp(start))
+    sc = r.scores
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Flags right", f"{sc['flags_right_model']} / {config.HORIZON_DAYS}",
+              f"{sc['flags_right_model'] - sc['flags_right_b1']:+d} vs B1")
+    m2.metric("MAE (rentals/day)", f"{sc['mae_model']:,.0f}",
+              f"{sc['mae_model'] - sc['mae_b1']:+,.0f} vs B1", delta_color="inverse")
+    m3.metric("Rank correlation", f"{sc['rank_model']:.2f}",
+              f"{sc['rank_model'] - sc['rank_b1']:+.2f} vs B1")
+    m4.metric("80% interval coverage", f"{sc['coverage']:.0%}")
+    for i in range(0, len(r.days), 7):
+        for col, (_, row) in zip(st.columns(7), r.days.iloc[i:i + 7].iterrows()):
+            with col:
+                ok = row["flag"] == row["actual_flag"]
+                cell(row, f"{'✓' if ok else '✗'} actual {row['actual_index']} "
+                          f"{row['actual_flag'].lower()}", outline=not ok)
+        st.write("")
+    st.line_chart(r.days.set_index("date")[["actual", "yhat", "b1", "lo80", "hi80"]])
+    st.caption(f"Model {sc['model']}; B1 = same weekday and month in past years. "
+               f"Index 100 = {sc['typical']:,.0f} rentals, the mean of the 365 days "
+               "before the window. Observed weather is used, so this is the "
+               "best case: a real 14-day forecast is less accurate.")
 
 with st.expander("Sources and limits"):
     st.markdown("""
