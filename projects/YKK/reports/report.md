@@ -148,6 +148,11 @@ holiday flag.
    finding of this study.
 
 The calendar is a Streamlit dashboard (`app.py`), described in section 6.
+Two more views use the same model and the same flag rule, never a second one
+(`src/scenario.py`): a **what-if** that shifts the temperature and adds rain on
+chosen days and re-flags them, and a **replay** that predicts a past fortnight
+of the test year with a model trained only on the years before it, and sets
+each predicted flag beside the real one.
 
 ## 4. Results
 
@@ -277,9 +282,13 @@ the person accountable for the crews makes the call.
 - **Reproducibility.** Code, the commands to run it and the data contracts are
   in the repository; anyone can re-download the sources and regenerate every
   number and figure in this report.
-- **Ownership and refresh.** > TODO(C10, #31, v2): owner, retraining schedule,
-  and when to stop trusting the model (for example, if test MAE drifts above
-  B1).
+- **Ownership and refresh.** The model card (`reports/model_card.md`) names
+  an owner for each part: data (role A), model (role B), product and
+  thresholds (role C). The forecast is rerun daily from the latest weather
+  forecast; the model is retrained monthly, when Seoul publishes a new month
+  of rentals. The planner falls back to the B1 calendar if, after a
+  retraining, the model's MAE is no better than B1's, its 80% interval covers
+  fewer than 70% of days, or its share of right flags drops below B1's.
 - **Use of AI.** Claude Code was used for repository scaffolding, code review
   and drafting. Every generated file was read and tested by its owner before
   it was merged, and every number here comes from code we ran.

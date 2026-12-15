@@ -1,0 +1,8 @@
+hypothesis,model,metric,value
+H1,b1_same_weekday_month,mae,21242.3
+H1,b2_same_day_last_week,mae,34861.5
+H1,ridge,mae,20669.9
+H1,boosting,mae,16582.6
+H1,-,n_train_days,1277
+H1,-,n_test_days,365
+H1,-,test_starts,2025-07-01
