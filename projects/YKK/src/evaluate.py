@@ -111,8 +111,94 @@ def windowed_rank_correlation(y_true, y_pred,
 
 
 def errors_by_condition(test: pd.DataFrame, y_pred) -> pd.DataFrame:
-    """MAE split by rain / no rain, freezing / hot, holiday / not."""
-    raise NotImplementedError("B10")
+    """B10: MAE and signed bias by weather condition. Where the model fails.
+
+    Bias matters more than MAE for this decision: a model that runs low on
+    busy days sends too few rebalancing crews, which is the expensive
+    direction.
+    """
+    frame = test.copy()
+    frame["pred"] = np.asarray(y_pred, dtype=float)
+    frame["abs_error"] = (frame["rentals"] - frame["pred"]).abs()
+    frame["error"] = frame["rentals"] - frame["pred"]
+
+    rain = pd.cut(frame["precip_mm"], [-0.01, 0.09, 5, 20, 1e9],
+                  labels=["dry", "0-5mm", "5-20mm", ">20mm"])
+    temp = pd.cut(frame["temp_mean"], [-100, 0, 10, 20, 28, 100],
+                  labels=["<0C", "0-10C", "10-20C", "20-28C", ">28C"])
+    groups = {
+        "rain": rain,
+        "temperature": temp,
+        "holiday": frame["is_holiday"].map({0: "workday", 1: "holiday"}),
+        "weekend": frame["weekday"].ge(5).map({False: "mon-fri", True: "sat-sun"}),
+    }
+
+    rows = []
+    for dimension, key in groups.items():
+        grouped = frame.groupby(key, observed=True)
+        for level, part in grouped:
+            rows.append({
+                "dimension": dimension,
+                "level": str(level),
+                "days": len(part),
+                "mae": round(float(part["abs_error"].mean()), 1),
+                "bias": round(float(part["error"].mean()), 1),
+                "mean_rentals": round(float(part["rentals"].mean()), 1),
+            })
+    return pd.DataFrame(rows)
+
+
+def worst_days(test: pd.DataFrame, y_pred, n: int = 10) -> pd.DataFrame:
+    """B10: the n days the model got most wrong, with the weather that day.
+
+    Role A's A9 flagged 2022-08-09 (the record flood, 482 rentals, service
+    suspended) and six other sub-10k rain days. This is where we find out
+    whether the model sees days like that coming.
+    """
+    frame = test.copy()
+    frame["pred"] = np.round(np.asarray(y_pred, dtype=float)).astype(int)
+    frame["error"] = frame["rentals"] - frame["pred"]
+    frame["abs_error"] = frame["error"].abs()
+    columns = ["date", "rentals", "pred", "error", "precip_mm", "temp_mean",
+               "is_holiday", "weekday"]
+    return (frame.nlargest(n, "abs_error")[columns]
+            .sort_values("date")
+            .reset_index(drop=True))
+
+
+def bias_decomposition(daily: pd.DataFrame) -> pd.DataFrame:
+    """B10: how much of the error is a level offset rather than wrong shape.
+
+    Ridership peaked in 2023 and has fallen since, so a model trained on
+    2022-2025 predicts the test year about 14k rentals a day too high. That is
+    a structural break, not a weather mistake: the model ranks days correctly
+    and sits too high while doing it. Reported because it is the largest single
+    component of the error and the cheapest to remove.
+    """
+    from src import model
+
+    train, test = time_split(daily)
+    y_true = test["rentals"].to_numpy(dtype=float)
+    predicted = model.predict(model.fit_boosting(train), test)
+
+    full = mae(y_true, predicted)
+    offset = float((predicted - y_true).mean())
+    debiased = mae(y_true, predicted - offset)
+
+    rows = [
+        {"hypothesis": "H1", "model": "boosting", "metric": "mean_bias",
+         "value": round(offset, 1)},
+        {"hypothesis": "H1", "model": "boosting", "metric": "mae_after_debias",
+         "value": round(debiased, 1)},
+        {"hypothesis": "H1", "model": "boosting", "metric": "share_of_mae_from_level_pct",
+         "value": round(100 * (full - debiased) / full, 1)},
+    ]
+    for months in (12, 24):
+        recent = train[train["date"] >= train["date"].max() - pd.DateOffset(months=months)]
+        score = mae(y_true, model.predict(model.fit_boosting(recent), test))
+        rows.append({"hypothesis": "H1", "model": f"boosting_last{months}m",
+                     "metric": "mae", "value": round(score, 1)})
+    return pd.DataFrame(rows)
 
 
 def ablation(daily: pd.DataFrame) -> pd.DataFrame:
@@ -285,10 +371,19 @@ def main() -> None:
         print("WARNING: reading SYNTHETIC data - these numbers are not results.")
 
     table = pd.concat([h1_table(daily), decision_table(daily),
-                       interval_calibration(daily), ablation(daily)],
-                      ignore_index=True)
+                       interval_calibration(daily), ablation(daily),
+                       bias_decomposition(daily)], ignore_index=True)
     config.REPORTS.mkdir(parents=True, exist_ok=True)
     table.to_csv(config.REPORTS / "metrics.csv", index=False)
+
+    # B10: the error analysis goes to its own files, it is not one number.
+    train, test = time_split(daily)
+    from src import model as _model
+    predicted = _model.predict(_model.fit_boosting(train), test)
+    errors_by_condition(test, predicted).to_csv(
+        config.REPORTS / "errors_by_condition.csv", index=False)
+    worst_days(test, predicted).to_csv(
+        config.REPORTS / "worst_days.csv", index=False)
 
     # "value" is object dtype because the table also carries a date string.
     scores = table[table["metric"] == "mae"].set_index("model")["value"].astype(float)
