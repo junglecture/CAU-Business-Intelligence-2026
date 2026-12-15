@@ -115,6 +115,55 @@ def errors_by_condition(test: pd.DataFrame, y_pred) -> pd.DataFrame:
     raise NotImplementedError("B10")
 
 
+def ablation(daily: pd.DataFrame) -> pd.DataFrame:
+    """B8 / H2: which feature block carries the gain.
+
+    Refits the same model with features removed, on the same split. The
+    calendar-only row is the sanity check: it should land near baseline B1,
+    because that is essentially what B1 computes.
+    """
+    from sklearn.inspection import permutation_importance
+
+    from src import model
+
+    train, test = time_split(daily)
+    y_true = test["rentals"].to_numpy(dtype=float)
+    temperature = ["temp_mean", "temp_max", "temp_min"]
+
+    variants = {
+        "full": model.FEATURES,
+        "no_temperature": [f for f in model.FEATURES if f not in temperature],
+        "no_rain": [f for f in model.FEATURES if f != "precip_mm"],
+        "no_temp_no_rain": [f for f in model.FEATURES
+                            if f not in temperature + ["precip_mm"]],
+        "calendar_only": model.CALENDAR + ["is_holiday"],
+    }
+
+    rows = []
+    full_mae = None
+    for name, features in variants.items():
+        fitted = model.fit_boosting(train, features=features)
+        predicted = np.asarray(fitted.predict(test[features]), dtype=float)
+        score = mae(y_true, predicted)
+        if name == "full":
+            full_mae = score
+        rows.append({"hypothesis": "H2", "model": f"boosting_{name}",
+                     "metric": "mae", "value": round(score, 1)})
+        rows.append({"hypothesis": "H2", "model": f"boosting_{name}",
+                     "metric": "mae_vs_full_pct",
+                     "value": round(100 * (score - full_mae) / full_mae, 1)})
+
+    fitted = model.fit_boosting(train)
+    importance = permutation_importance(
+        fitted, test[model.FEATURES], y_true,
+        n_repeats=10, random_state=0, scoring="neg_mean_absolute_error")
+    for feature, mean in zip(model.FEATURES, importance.importances_mean):
+        rows.append({"hypothesis": "H2", "model": "boosting",
+                     "metric": f"permutation_importance_{feature}",
+                     "value": round(float(mean), 1)})
+    return pd.DataFrame(rows)
+
+
 def h1_table(daily: pd.DataFrame) -> pd.DataFrame:
     """MAE of both baselines and both weather models on the held-out last year.
 
@@ -236,7 +285,8 @@ def main() -> None:
         print("WARNING: reading SYNTHETIC data - these numbers are not results.")
 
     table = pd.concat([h1_table(daily), decision_table(daily),
-                       interval_calibration(daily)], ignore_index=True)
+                       interval_calibration(daily), ablation(daily)],
+                      ignore_index=True)
     config.REPORTS.mkdir(parents=True, exist_ok=True)
     table.to_csv(config.REPORTS / "metrics.csv", index=False)
 
@@ -251,6 +301,10 @@ def main() -> None:
 
     cov = table[table["metric"] == "interval_coverage_80"]["value"].iloc[0]
     print(f"\n80% interval actually covers {100 * float(cov):.0f}% of the test year")
+
+    print("\nH2 ablation (MAE change when a feature block is removed):")
+    print(table[table["metric"] == "mae_vs_full_pct"]
+          .set_index("model")["value"].to_string())
 
     best_baseline = min(scores["b1_same_weekday_month"], scores["b2_same_day_last_week"])
     best_model = min(scores["ridge"], scores["boosting"])
