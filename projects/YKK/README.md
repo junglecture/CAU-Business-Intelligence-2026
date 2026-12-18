@@ -35,7 +35,7 @@ last 12 months, never shuffled.
 | --- | --- | --- | --- |
 | **A** | Gauthier Fagot | `src/data.py`, `src/features.py` | `data/processed/daily.csv` |
 | **B** | Leo Barbier | `src/baselines.py`, `src/model.py`, `src/evaluate.py` | `data/processed/forecast.csv`, `reports/metrics.csv` |
-| **C** | Thomas Ly Bingler | `app.py`, `src/figures.py`, README, report, video | the demo and the submission |
+| **C** | Thomas Ly Bingler | `app.py`, `src/scenario.py`, `src/figures.py`, README, report, model card, video, slides | the demo and the submission |
 
 No two roles edit the same file. The interfaces between them are two CSV files,
 frozen in [CONTRACTS.md](CONTRACTS.md). `src/config.py` is shared and changes
@@ -79,7 +79,7 @@ exist yet, `config.daily_path()` / `config.forecast_path()` fall back to
 | 3 | `.venv/bin/python -m src.model` | B | `daily.csv` (or mock) | `data/processed/forecast.csv` | works |
 | 4 | `.venv/bin/python -m src.evaluate` | B | `daily.csv` (or mock) | `reports/metrics.csv` | works |
 | 5 | `.venv/bin/python -m src.figures` | C | `daily.csv`, `metrics.csv` | `reports/figures/*.png` | works; figure 2 needs step 4 first |
-| 6 | `.venv/bin/streamlit run app.py` | C | `forecast.csv` (or mock) | the dashboard, on http://localhost:8501 | works |
+| 6 | `.venv/bin/streamlit run app.py` | C | `forecast.csv` (or mock), `daily.csv` | the dashboard, on http://localhost:8501: the 14-day plan, a what-if on the weather, a replay of a past fortnight | works; the what-if fetches the weather of the plan's days from Open-Meteo, climatology if offline |
 
 Steps 1 and 2 need network access. A step marked "not yet" stops with
 `NotImplementedError` and the issue number; the steps after it still run on the
@@ -141,6 +141,20 @@ Those files look real and are not. The dashboard checks both inputs
 (`config.using_mock()`) and shows a red SYNTHETIC DATA banner in either case.
 Delete `data/processed/forecast.csv` and `reports/metrics.csv` after every run
 on mock data, and rerun steps 3 to 5 once `daily.csv` exists.
+
+### Dashboard
+
+- **14-day plan.** The calendar from `forecast.csv`, read as is.
+- **What-if weather (C8).** Sliders shift the temperature (°C) and add rain
+  (mm/day) on the days you pick; the same model and the same thresholds
+  re-flag them, and a changed flag is ringed in yellow. `forecast.csv` is not
+  touched.
+- **Replay a past fortnight (C9).** Any 14 days of the test year, predicted by
+  a model trained on the years before only, set against what happened: flags
+  right, MAE, rank correlation and interval coverage, each against B1.
+
+`python -m src.scenario` prints one what-if and one replay without the
+dashboard. The model card is [`reports/model_card.md`](reports/model_card.md).
 
 ## Data and licensing
 
