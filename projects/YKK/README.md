@@ -69,7 +69,8 @@ nothing below has to be taken on trust.
 | Purpose, limits, owner, refresh schedule, when to stop trusting it | [`reports/model_card.md`](reports/model_card.md) |
 | What we found wrong in the data and what we did about it | [`reports/data_quality.md`](reports/data_quality.md) |
 | The two report figures | [`reports/figures/`](reports/figures/) |
-| The demo | `streamlit run app.py` — three tabs: the 14-day plan, a what-if on the weather, a replay of a past fortnight against what happened |
+| **The demo video** (95 s, no sound, captioned) | [`reports/demo.mp4`](reports/demo.mp4) |
+| The demo, live | `streamlit run app.py` — three tabs: the 14-day plan, a what-if on the weather, a replay of a past fortnight against what happened |
 | Who did what | "Contributions" below, generated from the issues and the git history |
 | How the work was split and tracked | [ROADMAP.md](ROADMAP.md) and the 33 GitHub issues |
 | The interfaces between the three roles | [CONTRACTS.md](CONTRACTS.md) |
