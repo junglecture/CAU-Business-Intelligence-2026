@@ -49,16 +49,20 @@ def fit_ridge(train: pd.DataFrame):
     return pipeline.fit(train[FEATURES], train["rentals"])
 
 
-def fit_boosting(train: pd.DataFrame):
-    """Gradient boosting. sklearn's own - no extra dependency."""
+def fit_boosting(train: pd.DataFrame, features: list[str] | None = None):
+    """Gradient boosting. sklearn's own - no extra dependency.
+
+    `features` defaults to FEATURES; B8's ablation passes a reduced list.
+    """
+    features = FEATURES if features is None else features
     estimator = HistGradientBoostingRegressor(
         max_iter=400,
         learning_rate=0.05,
         min_samples_leaf=10,
-        categorical_features=CALENDAR,
+        categorical_features=[c for c in CALENDAR if c in features],
         random_state=0,
     )
-    return estimator.fit(train[FEATURES], train["rentals"])
+    return estimator.fit(train[features], train["rentals"])
 
 
 def predict(fitted, frame: pd.DataFrame) -> np.ndarray:
