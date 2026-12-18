@@ -1,6 +1,6 @@
 # TripSignal data kit
 
-Seoul cafes, clothing and skincare routes for English and Japanese speakers, built from YouTube travel comments.
+Seoul cafés, clothing and skincare routes for English and Japanese speakers, built from YouTube travel comments.
 
 Everything here uses only Python's standard library (Python 3.9 or newer). Nothing needs installing.
 
@@ -13,6 +13,7 @@ Everything here uses only Python's standard library (Python 3.9 or newer). Nothi
 FEEDBACK.md             requested improvements and their status
 places_seed.csv         starter list: 30 places, EN/JA/KO names and aliases
 queries.csv             24 YouTube searches (12 EN, 12 JA)
+videos_to_add.csv       hand-picked video links to collect (link, lang, category)
 site/index.html         the website (reads site/data.json)
 tools/make_demo_comments.py   synthetic comments for the mock demo
 tools/embed_data.py           puts data.json inside index.html (single-file version)
@@ -20,7 +21,7 @@ tools/import_team_csv.py      loads the team notebook's youtube_comments_clean.c
 tools/find_new_places.py      frequent names not yet in the place list
 ```
 
-## 1. Get the API keys
+## 1. Get the API keys (15 minutes, do this first)
 
 **YouTube Data API v3**
 1. Go to console.cloud.google.com and create a project ("TripSignal").
@@ -71,13 +72,37 @@ python tools/find_new_places.py      # names people mention that aren't in place
 Then continue with step 3. The notebook's "general" category (Seoul travel vlogs) is kept: shop mentions in
 those comments still count.
 
+## 2c. Add more videos to the team dataset
+
+1. Put the videos you picked in `videos_to_add.csv` (open it in VS Code or Excel), one per row:
+   ```
+   link,lang,category
+   https://www.youtube.com/watch?v=XXXXXXXXXXX,en,cafe
+   https://youtu.be/XXXXXXXXXXX,ja,skincare
+   ```
+   - `lang`: `en` or `ja` (the language of the comments you expect)
+   - `category`: `cafe`, `clothing`, `skincare` or `general`
+   - Any link form works: watch, youtu.be, shorts, or the bare 11-character ID.
+2. Collect, clean, then add the team's comments on top:
+   ```powershell
+   $env:PYTHONUTF8="1"
+   $env:YT_API_KEY="your-youtube-key"
+   python 01_collect_youtube.py --videos videos_to_add.csv --skip-team "C:\path\to\youtube_comments_clean.csv"
+   python 02_clean_comments.py
+   python tools/import_team_csv.py "C:\path\to\youtube_comments_clean.csv" --append
+   ```
+   `--skip-team` avoids collecting a video the team already has; `--append` merges and drops duplicates.
+3. Continue with step 3 below (places, scoring, evaluation, website).
+
+Each video costs about 1 quota unit per 100 comments, so even 50 videos with 500 comments each use only ~250 of the 10,000 daily units.
+
 ## 3. Place list (조예진)
 
 ```bash
 python 03_build_places.py --tourapi    # downloads English/Japanese TourAPI listings for Seoul
 ```
 
-1. Open `data/out/tourapi_candidates.csv`. Copy useful cafes and shops into `places_seed.csv`.
+1. Open `data/out/tourapi_candidates.csv`. Copy useful cafés and shops into `places_seed.csv`.
 2. Grow the list to about 15–20 places per category. Skincare and clothing shops are mostly not in TourAPI, so add them by hand.
 3. **Check coordinates.** The starter coordinates are approximate (`coords_checked = no`). Look each place up on Naver or Kakao Map, fix `lat` / `lon`, and set `coords_checked = yes`.
 4. Add the spellings people actually use to `aliases` (separated by `|`), for example `olive young myeongdong|オリーブヤング明洞|올리브영 명동`.

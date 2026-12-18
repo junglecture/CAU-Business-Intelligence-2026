@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-18",
   "demo": false,
   "comments": {
    "en": 5874,
@@ -14,145 +14,15 @@
   "lift_badge": 1.5
  },
  "places": {
-  "oy_seongsu": {
-   "name_en": "Olive Young N Seongsu",
-   "name_ja": "オリーブヤング N聖水",
-   "name_ko": "올리브영N 성수",
+  "seongsu_cafes": {
+   "name_en": "Seongsu-dong cafes",
+   "name_ja": "聖水洞カフェ",
+   "name_ko": "성수동 카페",
    "area": "Seongsu",
-   "category": "skincare",
-   "kind": "shop",
-   "lat": 37.5432,
-   "lon": 127.056
-  },
-  "oy_myeongdong": {
-   "name_en": "Olive Young Myeongdong Town",
-   "name_ja": "オリーブヤング明洞タウン",
-   "name_ko": "올리브영 명동 타운",
-   "area": "Myeongdong",
-   "category": "skincare",
-   "kind": "shop",
-   "lat": 37.5638,
-   "lon": 126.9853
-  },
-  "myeongdong_street": {
-   "name_en": "Myeongdong Shopping Street",
-   "name_ja": "明洞",
-   "name_ko": "명동",
-   "area": "Myeongdong",
-   "category": "clothing",
-   "kind": "area",
-   "lat": 37.5636,
-   "lon": 126.985
-  },
-  "bukchon_cafes": {
-   "name_en": "Bukchon Hanok Village cafes",
-   "name_ja": "北村韓屋村カフェ",
-   "name_ko": "북촌 한옥마을 카페",
-   "area": "Bukchon",
    "category": "cafe",
    "kind": "area",
-   "lat": 37.5826,
-   "lon": 126.983
-  },
-  "onion_anguk": {
-   "name_en": "Onion Anguk",
-   "name_ja": "オニオン安国",
-   "name_ko": "어니언 안국",
-   "area": "Anguk",
-   "category": "cafe",
-   "kind": "shop",
-   "lat": 37.577,
-   "lon": 126.988
-  },
-  "musinsa_hongdae": {
-   "name_en": "Musinsa Standard Hongdae",
-   "name_ja": "ムシンサスタンダード弘大",
-   "name_ko": "무신사 스탠다드 홍대",
-   "area": "Hongdae",
-   "category": "clothing",
-   "kind": "shop",
-   "lat": 37.5555,
-   "lon": 126.9233
-  },
-  "doota": {
-   "name_en": "Doota Mall (Dongdaemun)",
-   "name_ja": "ドゥータモール",
-   "name_ko": "두타몰",
-   "area": "Dongdaemun",
-   "category": "clothing",
-   "kind": "shop",
-   "lat": 37.5693,
-   "lon": 127.0095
-  },
-  "dongdaemun_market": {
-   "name_en": "Dongdaemun Fashion Market",
-   "name_ja": "東大門",
-   "name_ko": "동대문",
-   "area": "Dongdaemun",
-   "category": "clothing",
-   "kind": "area",
-   "lat": 37.5682,
-   "lon": 127.0092
-  },
-  "hongdae_street": {
-   "name_en": "Hongdae Shopping Street",
-   "name_ja": "弘大",
-   "name_ko": "홍대",
-   "area": "Hongdae",
-   "category": "clothing",
-   "kind": "area",
-   "lat": 37.5563,
-   "lon": 126.9236
-  },
-  "ikseondong": {
-   "name_en": "Ikseon-dong Hanok Alley",
-   "name_ja": "益善洞",
-   "name_ko": "익선동",
-   "area": "Ikseon-dong",
-   "category": "cafe",
-   "kind": "area",
-   "lat": 37.5743,
-   "lon": 126.9898
-  },
-  "daiso_myeongdong": {
-   "name_en": "Daiso Myeongdong Station",
-   "name_ja": "ダイソー明洞駅店",
-   "name_ko": "다이소 명동역점",
-   "area": "Myeongdong",
-   "category": "skincare",
-   "kind": "shop",
-   "lat": 37.5607,
-   "lon": 126.9864
-  },
-  "anguk_cafes": {
-   "name_en": "Anguk cafes",
-   "name_ja": "安国カフェ",
-   "name_ko": "안국 카페",
-   "area": "Anguk",
-   "category": "cafe",
-   "kind": "area",
-   "lat": 37.5765,
-   "lon": 126.9855
-  },
-  "goto_mall": {
-   "name_en": "GOTO MALL (Express Bus Terminal)",
-   "name_ja": "ゴートモール",
-   "name_ko": "고투몰",
-   "area": "Express Bus Terminal",
-   "category": "clothing",
-   "kind": "shop",
-   "lat": 37.5045,
-   "lon": 127.005
-  },
-  "sulwhasoo_flagship": {
-   "name_en": "Sulwhasoo Flagship Store",
-   "name_ja": "雪花秀フラッグシップストア",
-   "name_ko": "설화수 플래그십 스토어",
-   "area": "Apgujeong",
-   "category": "skincare",
-   "kind": "shop",
-   "lat": 37.5232,
-   "lon": 127.0355
+   "lat": 37.5446,
+   "lon": 127.0557
   },
   "haus_dosan": {
    "name_en": "Haus Dosan (Gentle Monster)",
@@ -164,35 +34,35 @@
    "lat": 37.5243,
    "lon": 127.0363
   },
-  "london_bagel_anguk": {
-   "name_en": "London Bagel Museum Anguk",
-   "name_ja": "ロンドンベーグルミュージアム安国",
-   "name_ko": "런던베이글뮤지엄 안국",
-   "area": "Anguk",
-   "category": "cafe",
-   "kind": "shop",
-   "lat": 37.5791,
-   "lon": 126.9869
-  },
-  "seongsu_fashion": {
-   "name_en": "Seongsu-dong fashion streets",
-   "name_ja": "聖水洞ファッション街",
-   "name_ko": "성수동 패션 거리",
-   "area": "Seongsu",
+  "hongdae_street": {
+   "name_en": "Hongdae Shopping Street",
+   "name_ja": "弘大",
+   "name_ko": "홍대",
+   "area": "Hongdae",
    "category": "clothing",
    "kind": "area",
-   "lat": 37.5446,
-   "lon": 127.0557
+   "lat": 37.5563,
+   "lon": 126.9236
   },
-  "seongsu_cosmetics": {
-   "name_en": "Seongsu-dong beauty stores",
-   "name_ja": "聖水洞コスメショップ",
-   "name_ko": "성수동 뷰티 매장",
+  "gangnam_fashion": {
+   "name_en": "Gangnam Station shopping",
+   "name_ja": "江南駅ショッピング",
+   "name_ko": "강남역 쇼핑",
+   "area": "Gangnam",
+   "category": "clothing",
+   "kind": "area",
+   "lat": 37.4979,
+   "lon": 127.0276
+  },
+  "oy_seongsu": {
+   "name_en": "Olive Young N Seongsu",
+   "name_ja": "オリーブヤング N聖水",
+   "name_ko": "올리브영N 성수",
    "area": "Seongsu",
    "category": "skincare",
-   "kind": "area",
-   "lat": 37.5446,
-   "lon": 127.0557
+   "kind": "shop",
+   "lat": 37.5432,
+   "lon": 127.056
   },
   "insadong_cafes": {
    "name_en": "Insadong teahouses",
@@ -204,25 +74,155 @@
    "lat": 37.574,
    "lon": 126.985
   },
-  "seongsu_cafes": {
-   "name_en": "Seongsu-dong cafes",
-   "name_ja": "聖水洞カフェ",
-   "name_ko": "성수동 카페",
+  "doota": {
+   "name_en": "Doota Mall (Dongdaemun)",
+   "name_ja": "ドゥータモール",
+   "name_ko": "두타몰",
+   "area": "Dongdaemun",
+   "category": "clothing",
+   "kind": "shop",
+   "lat": 37.5693,
+   "lon": 127.0095
+  },
+  "seongsu_fashion": {
+   "name_en": "Seongsu-dong fashion streets",
+   "name_ja": "聖水洞ファッション街",
+   "name_ko": "성수동 패션 거리",
    "area": "Seongsu",
-   "category": "cafe",
+   "category": "clothing",
    "kind": "area",
    "lat": 37.5446,
    "lon": 127.0557
   },
-  "gangnam_fashion": {
-   "name_en": "Gangnam Station shopping",
-   "name_ja": "江南駅ショッピング",
-   "name_ko": "강남역 쇼핑",
-   "area": "Gangnam",
+  "musinsa_hongdae": {
+   "name_en": "Musinsa Standard Hongdae",
+   "name_ja": "ムシンサスタンダード弘大",
+   "name_ko": "무신사 스탠다드 홍대",
+   "area": "Hongdae",
+   "category": "clothing",
+   "kind": "shop",
+   "lat": 37.5555,
+   "lon": 126.9233
+  },
+  "bukchon_cafes": {
+   "name_en": "Bukchon Hanok Village cafes",
+   "name_ja": "北村韓屋村カフェ",
+   "name_ko": "북촌 한옥마을 카페",
+   "area": "Bukchon",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.5826,
+   "lon": 126.983
+  },
+  "seongsu_cosmetics": {
+   "name_en": "Seongsu-dong beauty stores",
+   "name_ja": "聖水洞コスメショップ",
+   "name_ko": "성수동 뷰티 매장",
+   "area": "Seongsu",
+   "category": "skincare",
+   "kind": "area",
+   "lat": 37.5446,
+   "lon": 127.0557
+  },
+  "goto_mall": {
+   "name_en": "GOTO MALL (Express Bus Terminal)",
+   "name_ja": "ゴートモール",
+   "name_ko": "고투몰",
+   "area": "Express Bus Terminal",
+   "category": "clothing",
+   "kind": "shop",
+   "lat": 37.5045,
+   "lon": 127.005
+  },
+  "daiso_myeongdong": {
+   "name_en": "Daiso Myeongdong Station",
+   "name_ja": "ダイソー明洞駅店",
+   "name_ko": "다이소 명동역점",
+   "area": "Myeongdong",
+   "category": "skincare",
+   "kind": "shop",
+   "lat": 37.5607,
+   "lon": 126.9864
+  },
+  "dongdaemun_market": {
+   "name_en": "Dongdaemun Fashion Market",
+   "name_ja": "東大門",
+   "name_ko": "동대문",
+   "area": "Dongdaemun",
    "category": "clothing",
    "kind": "area",
-   "lat": 37.4979,
-   "lon": 127.0276
+   "lat": 37.5682,
+   "lon": 127.0092
+  },
+  "onion_anguk": {
+   "name_en": "Onion Anguk",
+   "name_ja": "オニオン安国",
+   "name_ko": "어니언 안국",
+   "area": "Anguk",
+   "category": "cafe",
+   "kind": "shop",
+   "lat": 37.577,
+   "lon": 126.988
+  },
+  "anguk_cafes": {
+   "name_en": "Anguk cafes",
+   "name_ja": "安国カフェ",
+   "name_ko": "안국 카페",
+   "area": "Anguk",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.5765,
+   "lon": 126.9855
+  },
+  "sulwhasoo_flagship": {
+   "name_en": "Sulwhasoo Flagship Store",
+   "name_ja": "雪花秀フラッグシップストア",
+   "name_ko": "설화수 플래그십 스토어",
+   "area": "Apgujeong",
+   "category": "skincare",
+   "kind": "shop",
+   "lat": 37.5232,
+   "lon": 127.0355
+  },
+  "oy_myeongdong": {
+   "name_en": "Olive Young Myeongdong Town",
+   "name_ja": "オリーブヤング明洞タウン",
+   "name_ko": "올리브영 명동 타운",
+   "area": "Myeongdong",
+   "category": "skincare",
+   "kind": "shop",
+   "lat": 37.5638,
+   "lon": 126.9853
+  },
+  "london_bagel_anguk": {
+   "name_en": "London Bagel Museum Anguk",
+   "name_ja": "ロンドンベーグルミュージアム安国",
+   "name_ko": "런던베이글뮤지엄 안국",
+   "area": "Anguk",
+   "category": "cafe",
+   "kind": "shop",
+   "lat": 37.5791,
+   "lon": 126.9869
+  },
+  "ikseondong": {
+   "name_en": "Ikseon-dong Hanok Alley",
+   "name_ja": "益善洞",
+   "name_ko": "익선동",
+   "area": "Ikseon-dong",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.5743,
+   "lon": 126.9898
+  },
+  "myeongdong_street": {
+   "name_en": "Myeongdong Shopping Street",
+   "name_ja": "明洞",
+   "name_ko": "명동",
+   "area": "Myeongdong",
+   "category": "clothing",
+   "kind": "area",
+   "lat": 37.5636,
+   "lon": 126.985
   }
  },
  "routes": {
