@@ -1,0 +1,794 @@
+{
+ "meta": {
+  "generated_at": "2026-12-18",
+  "demo": false,
+  "comments": {
+   "en": 5874,
+   "ja": 2350
+  },
+  "mentions": {
+   "en": 142,
+   "ja": 224
+  },
+  "min_mentions": 3,
+  "lift_badge": 1.5
+ },
+ "places": {
+  "seongsu_cafes": {
+   "name_en": "Seongsu-dong cafes",
+   "name_ja": "聖水洞カフェ",
+   "name_ko": "성수동 카페",
+   "area": "Seongsu",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.5446,
+   "lon": 127.0557
+  },
+  "haus_dosan": {
+   "name_en": "Haus Dosan (Gentle Monster)",
+   "name_ja": "ハウスドサン",
+   "name_ko": "하우스 도산",
+   "area": "Apgujeong",
+   "category": "clothing",
+   "kind": "shop",
+   "lat": 37.5243,
+   "lon": 127.0363
+  },
+  "hongdae_street": {
+   "name_en": "Hongdae Shopping Street",
+   "name_ja": "弘大",
+   "name_ko": "홍대",
+   "area": "Hongdae",
+   "category": "clothing",
+   "kind": "area",
+   "lat": 37.5563,
+   "lon": 126.9236
+  },
+  "gangnam_fashion": {
+   "name_en": "Gangnam Station shopping",
+   "name_ja": "江南駅ショッピング",
+   "name_ko": "강남역 쇼핑",
+   "area": "Gangnam",
+   "category": "clothing",
+   "kind": "area",
+   "lat": 37.4979,
+   "lon": 127.0276
+  },
+  "oy_seongsu": {
+   "name_en": "Olive Young N Seongsu",
+   "name_ja": "オリーブヤング N聖水",
+   "name_ko": "올리브영N 성수",
+   "area": "Seongsu",
+   "category": "skincare",
+   "kind": "shop",
+   "lat": 37.5432,
+   "lon": 127.056
+  },
+  "insadong_cafes": {
+   "name_en": "Insadong teahouses",
+   "name_ja": "仁寺洞の伝統茶院",
+   "name_ko": "인사동 전통찻집",
+   "area": "Insadong",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.574,
+   "lon": 126.985
+  },
+  "doota": {
+   "name_en": "Doota Mall (Dongdaemun)",
+   "name_ja": "ドゥータモール",
+   "name_ko": "두타몰",
+   "area": "Dongdaemun",
+   "category": "clothing",
+   "kind": "shop",
+   "lat": 37.5693,
+   "lon": 127.0095
+  },
+  "seongsu_fashion": {
+   "name_en": "Seongsu-dong fashion streets",
+   "name_ja": "聖水洞ファッション街",
+   "name_ko": "성수동 패션 거리",
+   "area": "Seongsu",
+   "category": "clothing",
+   "kind": "area",
+   "lat": 37.5446,
+   "lon": 127.0557
+  },
+  "musinsa_hongdae": {
+   "name_en": "Musinsa Standard Hongdae",
+   "name_ja": "ムシンサスタンダード弘大",
+   "name_ko": "무신사 스탠다드 홍대",
+   "area": "Hongdae",
+   "category": "clothing",
+   "kind": "shop",
+   "lat": 37.5555,
+   "lon": 126.9233
+  },
+  "bukchon_cafes": {
+   "name_en": "Bukchon Hanok Village cafes",
+   "name_ja": "北村韓屋村カフェ",
+   "name_ko": "북촌 한옥마을 카페",
+   "area": "Bukchon",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.5826,
+   "lon": 126.983
+  },
+  "seongsu_cosmetics": {
+   "name_en": "Seongsu-dong beauty stores",
+   "name_ja": "聖水洞コスメショップ",
+   "name_ko": "성수동 뷰티 매장",
+   "area": "Seongsu",
+   "category": "skincare",
+   "kind": "area",
+   "lat": 37.5446,
+   "lon": 127.0557
+  },
+  "goto_mall": {
+   "name_en": "GOTO MALL (Express Bus Terminal)",
+   "name_ja": "ゴートモール",
+   "name_ko": "고투몰",
+   "area": "Express Bus Terminal",
+   "category": "clothing",
+   "kind": "shop",
+   "lat": 37.5045,
+   "lon": 127.005
+  },
+  "daiso_myeongdong": {
+   "name_en": "Daiso Myeongdong Station",
+   "name_ja": "ダイソー明洞駅店",
+   "name_ko": "다이소 명동역점",
+   "area": "Myeongdong",
+   "category": "skincare",
+   "kind": "shop",
+   "lat": 37.5607,
+   "lon": 126.9864
+  },
+  "dongdaemun_market": {
+   "name_en": "Dongdaemun Fashion Market",
+   "name_ja": "東大門",
+   "name_ko": "동대문",
+   "area": "Dongdaemun",
+   "category": "clothing",
+   "kind": "area",
+   "lat": 37.5682,
+   "lon": 127.0092
+  },
+  "onion_anguk": {
+   "name_en": "Onion Anguk",
+   "name_ja": "オニオン安国",
+   "name_ko": "어니언 안국",
+   "area": "Anguk",
+   "category": "cafe",
+   "kind": "shop",
+   "lat": 37.577,
+   "lon": 126.988
+  },
+  "anguk_cafes": {
+   "name_en": "Anguk cafes",
+   "name_ja": "安国カフェ",
+   "name_ko": "안국 카페",
+   "area": "Anguk",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.5765,
+   "lon": 126.9855
+  },
+  "sulwhasoo_flagship": {
+   "name_en": "Sulwhasoo Flagship Store",
+   "name_ja": "雪花秀フラッグシップストア",
+   "name_ko": "설화수 플래그십 스토어",
+   "area": "Apgujeong",
+   "category": "skincare",
+   "kind": "shop",
+   "lat": 37.5232,
+   "lon": 127.0355
+  },
+  "oy_myeongdong": {
+   "name_en": "Olive Young Myeongdong Town",
+   "name_ja": "オリーブヤング明洞タウン",
+   "name_ko": "올리브영 명동 타운",
+   "area": "Myeongdong",
+   "category": "skincare",
+   "kind": "shop",
+   "lat": 37.5638,
+   "lon": 126.9853
+  },
+  "london_bagel_anguk": {
+   "name_en": "London Bagel Museum Anguk",
+   "name_ja": "ロンドンベーグルミュージアム安国",
+   "name_ko": "런던베이글뮤지엄 안국",
+   "area": "Anguk",
+   "category": "cafe",
+   "kind": "shop",
+   "lat": 37.5791,
+   "lon": 126.9869
+  },
+  "ikseondong": {
+   "name_en": "Ikseon-dong Hanok Alley",
+   "name_ja": "益善洞",
+   "name_ko": "익선동",
+   "area": "Ikseon-dong",
+   "category": "cafe",
+   "kind": "area",
+   "lat": 37.5743,
+   "lon": 126.9898
+  },
+  "myeongdong_street": {
+   "name_en": "Myeongdong Shopping Street",
+   "name_ja": "明洞",
+   "name_ko": "명동",
+   "area": "Myeongdong",
+   "category": "clothing",
+   "kind": "area",
+   "lat": 37.5636,
+   "lon": 126.985
+  }
+ },
+ "routes": {
+  "en": {
+   "cafe": [
+    {
+     "id": "seongsu_cafes",
+     "score": 0.11701,
+     "mentions": 18,
+     "positive_rate": 0.923,
+     "lift": 1.86,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "onion_anguk",
+     "score": 0.02347,
+     "mentions": 5,
+     "positive_rate": 0.667,
+     "lift": 2.15,
+     "km": 9.1,
+     "walk_min": 121,
+     "quote": null
+    }
+   ],
+   "clothing": [
+    {
+     "id": "seongsu_fashion",
+     "score": 0.08011,
+     "mentions": 13,
+     "positive_rate": 0.875,
+     "lift": 1.46,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "haus_dosan",
+     "score": 0.02347,
+     "mentions": 4,
+     "positive_rate": 0.833,
+     "lift": 2.58,
+     "km": 3.7,
+     "walk_min": 49,
+     "quote": null
+    },
+    {
+     "id": "myeongdong_street",
+     "score": 0.04695,
+     "mentions": 8,
+     "positive_rate": 0.833,
+     "lift": 1.29,
+     "km": 8.2,
+     "walk_min": 109,
+     "quote": null
+    },
+    {
+     "id": "hongdae_street",
+     "score": 0.06778,
+     "mentions": 11,
+     "positive_rate": 0.875,
+     "lift": 1.23,
+     "km": 7.1,
+     "walk_min": 95,
+     "quote": null
+    }
+   ],
+   "skincare": [
+    {
+     "id": "oy_myeongdong",
+     "score": 0.35493,
+     "mentions": 60,
+     "positive_rate": 0.84,
+     "lift": 1.32,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "daiso_myeongdong",
+     "score": 0.02254,
+     "mentions": 4,
+     "positive_rate": 0.8,
+     "lift": 0.43,
+     "km": 0.5,
+     "walk_min": 6,
+     "quote": null
+    },
+    {
+     "id": "oy_seongsu",
+     "score": 0.00845,
+     "mentions": 3,
+     "positive_rate": 0.4,
+     "lift": 1.29,
+     "km": 8.4,
+     "walk_min": 112,
+     "quote": null
+    }
+   ]
+  },
+  "ja": {
+   "cafe": [
+    {
+     "id": "anguk_cafes",
+     "score": 0.09697,
+     "mentions": 23,
+     "positive_rate": 0.944,
+     "lift": 1.57,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "london_bagel_anguk",
+     "score": 0.02857,
+     "mentions": 8,
+     "positive_rate": 0.8,
+     "lift": 1.63,
+     "km": 0.4,
+     "walk_min": 5,
+     "quote": null
+    },
+    {
+     "id": "bukchon_cafes",
+     "score": 0.0442,
+     "mentions": 11,
+     "positive_rate": 0.9,
+     "lift": 1.5,
+     "km": 0.7,
+     "walk_min": 9,
+     "quote": null
+    },
+    {
+     "id": "ikseondong",
+     "score": 0.0783,
+     "mentions": 19,
+     "positive_rate": 0.923,
+     "lift": 1.55,
+     "km": 1.4,
+     "walk_min": 19,
+     "quote": null
+    }
+   ],
+   "clothing": [
+    {
+     "id": "dongdaemun_market",
+     "score": 0.07143,
+     "mentions": 20,
+     "positive_rate": 0.8,
+     "lift": 1.56,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "myeongdong_street",
+     "score": 0.03061,
+     "mentions": 8,
+     "positive_rate": 0.857,
+     "lift": 0.82,
+     "km": 2.9,
+     "walk_min": 38,
+     "quote": null
+    },
+    {
+     "id": "hongdae_street",
+     "score": 0.04821,
+     "mentions": 12,
+     "positive_rate": 0.9,
+     "lift": 0.85,
+     "km": 7.1,
+     "walk_min": 95,
+     "quote": null
+    },
+    {
+     "id": "seongsu_fashion",
+     "score": 0.03571,
+     "mentions": 10,
+     "positive_rate": 0.8,
+     "lift": 0.71,
+     "km": 15.2,
+     "walk_min": 203,
+     "quote": null
+    }
+   ],
+   "skincare": [
+    {
+     "id": "oy_myeongdong",
+     "score": 0.23562,
+     "mentions": 57,
+     "positive_rate": 0.926,
+     "lift": 0.8,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "daiso_myeongdong",
+     "score": 0.0744,
+     "mentions": 20,
+     "positive_rate": 0.833,
+     "lift": 1.36,
+     "km": 0.5,
+     "walk_min": 6,
+     "quote": null
+    },
+    {
+     "id": "sulwhasoo_flagship",
+     "score": 0.0067,
+     "mentions": 3,
+     "positive_rate": 0.5,
+     "lift": 1.63,
+     "km": 7.8,
+     "walk_min": 104,
+     "quote": null
+    },
+    {
+     "id": "oy_seongsu",
+     "score": 0.0067,
+     "mentions": 3,
+     "positive_rate": 0.5,
+     "lift": 0.82,
+     "km": 3.7,
+     "walk_min": 50,
+     "quote": null
+    }
+   ]
+  },
+  "general": {
+   "cafe": [
+    {
+     "id": "seongsu_cafes",
+     "score": 0.06451,
+     "mentions": 25,
+     "positive_rate": 0.944,
+     "lift": 1.0,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "ikseondong",
+     "score": 0.05074,
+     "mentions": 20,
+     "positive_rate": 0.929,
+     "lift": 1.0,
+     "km": 8.7,
+     "walk_min": 116,
+     "quote": null
+    },
+    {
+     "id": "anguk_cafes",
+     "score": 0.06212,
+     "mentions": 24,
+     "positive_rate": 0.947,
+     "lift": 1.0,
+     "km": 0.6,
+     "walk_min": 8,
+     "quote": null
+    },
+    {
+     "id": "bukchon_cafes",
+     "score": 0.02981,
+     "mentions": 12,
+     "positive_rate": 0.909,
+     "lift": 1.0,
+     "km": 0.9,
+     "walk_min": 12,
+     "quote": null
+    }
+   ],
+   "clothing": [
+    {
+     "id": "hongdae_street",
+     "score": 0.05891,
+     "mentions": 23,
+     "positive_rate": 0.938,
+     "lift": 1.0,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "musinsa_hongdae",
+     "score": 0.00729,
+     "mentions": 4,
+     "positive_rate": 0.667,
+     "lift": 1.0,
+     "km": 0.1,
+     "walk_min": 2,
+     "quote": null
+    },
+    {
+     "id": "dongdaemun_market",
+     "score": 0.0459,
+     "mentions": 21,
+     "positive_rate": 0.8,
+     "lift": 1.0,
+     "km": 10.0,
+     "walk_min": 134,
+     "quote": null
+    },
+    {
+     "id": "seongsu_fashion",
+     "score": 0.05713,
+     "mentions": 23,
+     "positive_rate": 0.909,
+     "lift": 1.0,
+     "km": 6.3,
+     "walk_min": 84,
+     "quote": null
+    }
+   ],
+   "skincare": [
+    {
+     "id": "oy_myeongdong",
+     "score": 0.2877,
+     "mentions": 117,
+     "positive_rate": 0.9,
+     "lift": 1.0,
+     "km": null,
+     "walk_min": null,
+     "quote": null
+    },
+    {
+     "id": "daiso_myeongdong",
+     "score": 0.05683,
+     "mentions": 24,
+     "positive_rate": 0.867,
+     "lift": 1.0,
+     "km": 0.5,
+     "walk_min": 6,
+     "quote": null
+    },
+    {
+     "id": "seongsu_cosmetics",
+     "score": 0.00546,
+     "mentions": 3,
+     "positive_rate": 0.667,
+     "lift": 1.0,
+     "km": 8.3,
+     "walk_min": 110,
+     "quote": null
+    },
+    {
+     "id": "oy_seongsu",
+     "score": 0.00656,
+     "mentions": 6,
+     "positive_rate": 0.4,
+     "lift": 1.0,
+     "km": 0.2,
+     "walk_min": 3,
+     "quote": null
+    }
+   ]
+  }
+ },
+ "ranking": {
+  "en": {
+   "cafe": [
+    {
+     "id": "seongsu_cafes",
+     "score": 0.11701
+    },
+    {
+     "id": "onion_anguk",
+     "score": 0.02347
+    }
+   ],
+   "clothing": [
+    {
+     "id": "seongsu_fashion",
+     "score": 0.08011
+    },
+    {
+     "id": "hongdae_street",
+     "score": 0.06778
+    },
+    {
+     "id": "myeongdong_street",
+     "score": 0.04695
+    },
+    {
+     "id": "haus_dosan",
+     "score": 0.02347
+    },
+    {
+     "id": "goto_mall",
+     "score": 0.01585
+    }
+   ],
+   "skincare": [
+    {
+     "id": "oy_myeongdong",
+     "score": 0.35493
+    },
+    {
+     "id": "daiso_myeongdong",
+     "score": 0.02254
+    },
+    {
+     "id": "oy_seongsu",
+     "score": 0.00845
+    }
+   ]
+  },
+  "ja": {
+   "cafe": [
+    {
+     "id": "anguk_cafes",
+     "score": 0.09697
+    },
+    {
+     "id": "ikseondong",
+     "score": 0.0783
+    },
+    {
+     "id": "bukchon_cafes",
+     "score": 0.0442
+    },
+    {
+     "id": "london_bagel_anguk",
+     "score": 0.02857
+    },
+    {
+     "id": "seongsu_cafes",
+     "score": 0.02679
+    },
+    {
+     "id": "insadong_cafes",
+     "score": 0.01913
+    }
+   ],
+   "clothing": [
+    {
+     "id": "dongdaemun_market",
+     "score": 0.07143
+    },
+    {
+     "id": "hongdae_street",
+     "score": 0.04821
+    },
+    {
+     "id": "seongsu_fashion",
+     "score": 0.03571
+    },
+    {
+     "id": "myeongdong_street",
+     "score": 0.03061
+    },
+    {
+     "id": "musinsa_hongdae",
+     "score": 0.0119
+    }
+   ],
+   "skincare": [
+    {
+     "id": "oy_myeongdong",
+     "score": 0.23562
+    },
+    {
+     "id": "daiso_myeongdong",
+     "score": 0.0744
+    },
+    {
+     "id": "oy_seongsu",
+     "score": 0.0067
+    },
+    {
+     "id": "sulwhasoo_flagship",
+     "score": 0.0067
+    }
+   ]
+  },
+  "general": {
+   "cafe": [
+    {
+     "id": "seongsu_cafes",
+     "score": 0.06451
+    },
+    {
+     "id": "anguk_cafes",
+     "score": 0.06212
+    },
+    {
+     "id": "ikseondong",
+     "score": 0.05074
+    },
+    {
+     "id": "bukchon_cafes",
+     "score": 0.02981
+    },
+    {
+     "id": "london_bagel_anguk",
+     "score": 0.01749
+    },
+    {
+     "id": "onion_anguk",
+     "score": 0.01171
+    },
+    {
+     "id": "insadong_cafes",
+     "score": 0.01171
+    }
+   ],
+   "clothing": [
+    {
+     "id": "hongdae_street",
+     "score": 0.05891
+    },
+    {
+     "id": "seongsu_fashion",
+     "score": 0.05713
+    },
+    {
+     "id": "dongdaemun_market",
+     "score": 0.0459
+    },
+    {
+     "id": "myeongdong_street",
+     "score": 0.03974
+    },
+    {
+     "id": "haus_dosan",
+     "score": 0.00911
+    },
+    {
+     "id": "gangnam_fashion",
+     "score": 0.0082
+    },
+    {
+     "id": "musinsa_hongdae",
+     "score": 0.00729
+    },
+    {
+     "id": "goto_mall",
+     "score": 0.00615
+    },
+    {
+     "id": "doota",
+     "score": 0.00546
+    }
+   ],
+   "skincare": [
+    {
+     "id": "oy_myeongdong",
+     "score": 0.2877
+    },
+    {
+     "id": "daiso_myeongdong",
+     "score": 0.05683
+    },
+    {
+     "id": "oy_seongsu",
+     "score": 0.00656
+    },
+    {
+     "id": "seongsu_cosmetics",
+     "score": 0.00546
+    },
+    {
+     "id": "sulwhasoo_flagship",
+     "score": 0.0041
+    }
+   ]
+  }
+ }
+}

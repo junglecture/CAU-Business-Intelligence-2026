@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripSignal Seoul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Lato:wght@400;700&display=swap">
+<style>
+/* VOICE: friendly travel helper, calm and clear, two taps to an answer
+   IDEA: a Seoul subway line card — your route drawn as stations on one coloured line
+   PICTURE: schematic route map (stations placed by real coordinates) beside the station list
+   COLOUR and TYPE: TripSignal deck colours — deep indigo, coral, teal on soft lavender white; Merriweather titles, Lato text
+   LAYOUT: header with language switch, category tabs, route list + map, compare and survey panels below */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F6FA,#15112B);--card:light-dark(#FFFFFF,#211B3D);--soft:light-dark(#ECEAF3,#2A2350);
+--ink:light-dark(#231B45,#F1EFF8);--muted:light-dark(#5E5880,#B9B3D6);--line:light-dark(#E2DFEC,#3A3263);
+--coral:light-dark(#C2473B,#FF8A7A);--teal:light-dark(#157A6A,#4FD1B8);--indigo:#231B45;--gray:light-dark(#8A84A8,#7D7799)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,"Hiragino Sans","Noto Sans JP","Yu Gothic",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Merriweather,"Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;margin:0;line-height:1.15;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--indigo);color:#F7F6FA}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;display:block}
+.langs{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.langs button{border:0;background:none;color:#F7F6FA;padding:10px 18px;border-radius:999px;min-height:44px;font-weight:700}
+.langs button[aria-pressed=true]{background:#F7F6FA;color:#231B45}
+.demo{background:light-dark(#FFF1D6,#3B2E10);color:light-dark(#6B4A00,#FFD98A);font-size:14px}
+.demo .wrap{padding-block:8px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dots"><i style="background:#E0634F"></i><i style="background:#1F9E89"></i><i style="background:#F2A541"></i></span>TripSignal Seoul</div>
+    <div class="langs" role="group" aria-label="Language">
+      <button id="lang-en" data-lang="en" aria-pressed="true">English</button>
+      <button id="lang-ja" data-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+  </div>
+</header>
+<div class="demo" id="demo-bar" hidden><div class="wrap" id="demo-text"></div></div>
+
+<style>
+.hero{padding-block:clamp(24px,4vw,44px) 8px}
+.hero h1{font-size:clamp(30px,4.2vw,46px)}
+.hero p{color:var(--muted);max-width:62ch;margin:12px 0 0}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 8px}
+.cat{display:flex;align-items:center;gap:14px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 18px;min-height:64px;text-align:left}
+.cat svg{width:34px;height:34px;flex:none;color:var(--muted)}
+.cat b{display:block;font-size:18px}.cat span{font-size:14px;color:var(--muted)}
+.cat[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.cat[aria-pressed=true] svg{color:var(--coral)}
+@media(max-width:600px){.cats{grid-template-columns:1fr}}
+</style>
+<section class="wrap hero">
+  <h1 id="title"></h1>
+  <p id="lede"></p>
+  <div class="cats" role="group" aria-label="Category">
+    <button class="cat" id="cat-cafe" data-cat="cafe" aria-pressed="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h18v8a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M23 14h2a3 3 0 0 1 0 6h-2"/><path d="M11 4c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5"/></svg>
+      <div><b data-t="cafe"></b><span data-t="cafe_sub"></span></div></button>
+    <button class="cat" id="cat-clothing" data-cat="clothing" aria-pressed="false">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9a3 3 0 1 1 3-3M16 9 4 19a2 2 0 0 0 1 4h22a2 2 0 0 0 1-4z"/></svg>
+      <div><b data-t="clothing"></b><span data-t="clothing_sub"></span></div></button>
+    <button class="cat" id="cat-skincare" data-cat="skincare" aria-pressed="false">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="9" y="11" width="14" height="18" rx="3"/><path d="M12 11V7h8v4M13 4h6"/><path d="M13 18h6" stroke-linecap="round"/></svg>
+      <div><b data-t="skincare"></b><span data-t="skincare_sub"></span></div></button>
+  </div>
+</section>
+
+<style>
+.route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;padding-block:16px 8px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.rhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.rhead h2{font-size:24px}
+.rhead small{color:var(--muted);font-size:14px}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stop{position:relative;padding:0 0 4px 52px}
+.stop::before{content:"";position:absolute;left:17px;top:36px;bottom:-4px;width:6px;background:var(--line-c,var(--coral));border-radius:3px}
+.stop:last-child::before{display:none}
+.num{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--card);border:6px solid var(--line-c,var(--coral));display:grid;place-items:center;font-weight:700;font-size:15px}
+.stop h3{font-size:19px;padding-top:6px}
+.ko{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.chip.love{background:light-dark(#DDF3EE,#173F38);color:var(--teal);font-weight:700}
+.quote{margin:4px 0 6px;font-style:italic;color:var(--muted);font-size:15px}
+.quote small{display:block;font-style:normal;font-size:13px}
+.maplink{font-size:14px;color:var(--teal);font-weight:700;text-decoration:none;display:inline-block;padding:6px 0}
+.leg{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.empty{color:var(--muted);padding:24px 0}
+.fig{position:relative;min-height:420px;border-radius:16px;background:var(--soft);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.route{grid-template-columns:1fr}.fig{min-height:320px}}
+</style>
+<section class="wrap route">
+  <div class="panel">
+    <div class="rhead"><h2 id="route-title"></h2><small id="route-sub"></small></div>
+    <ol class="stops" id="stops"></ol>
+  </div>
+  <div>
+    <div class="fig" id="map-fig"><svg id="map" role="img" aria-label="Route map"></svg></div>
+    <p class="figcap" id="map-cap"></p>
+  </div>
+</section>
+
+<style>
+.tools{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn[aria-pressed=true]{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-block:16px}
+.mini li{margin:6px 0}
+.rank{list-style:none;padding:0;margin:0}
+.rank li{display:grid;grid-template-columns:1.6em minmax(0,1fr) 40%;gap:10px;align-items:center;padding:6px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.bar{height:10px;border-radius:5px;background:var(--line-c,var(--coral))}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="tools">
+    <button class="btn" id="btn-compare" aria-pressed="false"></button>
+    <button class="btn" id="btn-survey" aria-pressed="false"></button>
+  </div>
+  <div class="two" id="compare" hidden>
+    <div class="panel"><h3 id="cmp-a-t" style="font-size:19px;margin-bottom:10px"></h3><ol class="mini" id="cmp-a"></ol></div>
+    <div class="panel"><h3 id="cmp-b-t" style="font-size:19px;margin-bottom:10px"></h3><ol class="mini" id="cmp-b"></ol><p class="figcap" id="cmp-note"></p></div>
+  </div>
+  <div class="two">
+    <div class="panel"><h3 id="rank-t" style="font-size:19px;margin-bottom:10px"></h3><ul class="rank" id="rank"></ul></div>
+    <div class="panel"><h3 id="how-t" style="font-size:19px;margin-bottom:10px"></h3><p id="how" style="margin:0;color:var(--muted)"></p></div>
+  </div>
+</section>
+
+<style>
+.survey{border:2px dashed var(--line);border-radius:20px;padding:24px;margin:8px 0 16px}
+.survey h2{font-size:22px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.opt h3{font-size:18px;margin-bottom:8px}
+.stars{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.stars button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.stars button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{font-size:14px;color:var(--muted)}
+textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,Menlo,monospace;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px}
+@media(max-width:700px){.opts{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="survey" hidden>
+  <div class="survey">
+    <h2 id="sv-title"></h2>
+    <p id="sv-intro" style="margin:0;color:var(--muted)"></p>
+    <div class="opts" id="sv-opts"></div>
+    <div class="row" style="margin-bottom:12px"><span id="sv-pref-l" style="font-weight:700"></span>
+      <button class="btn" data-pref="A" id="pref-a">A</button><button class="btn" data-pref="B" id="pref-b">B</button></div>
+    <div class="row"><button class="btn primary" id="sv-save"></button><button class="btn" id="sv-next"></button><button class="btn" id="sv-copy"></button><span class="status" id="sv-status"></span></div>
+    <details style="margin-top:12px"><summary id="sv-raw-l"></summary><textarea id="sv-csv" readonly></textarea></details>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:24px}
+footer .wrap{padding-block:20px;font-size:14px;color:var(--muted)}
+</style>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script type="application/json" id="embedded-data">{"meta":{"generated_at":"2026-12-18","demo":false,"comments":{"en":5874,"ja":2350},"mentions":{"en":142,"ja":224},"min_mentions":3,"lift_badge":1.5},"places":{"seongsu_cafes":{"name_en":"Seongsu-dong cafes","name_ja":"聖水洞カフェ","name_ko":"성수동 카페","area":"Seongsu","category":"cafe","kind":"area","lat":37.5446,"lon":127.0557},"haus_dosan":{"name_en":"Haus Dosan (Gentle Monster)","name_ja":"ハウスドサン","name_ko":"하우스 도산","area":"Apgujeong","category":"clothing","kind":"shop","lat":37.5243,"lon":127.0363},"hongdae_street":{"name_en":"Hongdae Shopping Street","name_ja":"弘大","name_ko":"홍대","area":"Hongdae","category":"clothing","kind":"area","lat":37.5563,"lon":126.9236},"gangnam_fashion":{"name_en":"Gangnam Station shopping","name_ja":"江南駅ショッピング","name_ko":"강남역 쇼핑","area":"Gangnam","category":"clothing","kind":"area","lat":37.4979,"lon":127.0276},"oy_seongsu":{"name_en":"Olive Young N Seongsu","name_ja":"オリーブヤング N聖水","name_ko":"올리브영N 성수","area":"Seongsu","category":"skincare","kind":"shop","lat":37.5432,"lon":127.056},"insadong_cafes":{"name_en":"Insadong teahouses","name_ja":"仁寺洞の伝統茶院","name_ko":"인사동 전통찻집","area":"Insadong","category":"cafe","kind":"area","lat":37.574,"lon":126.985},"doota":{"name_en":"Doota Mall (Dongdaemun)","name_ja":"ドゥータモール","name_ko":"두타몰","area":"Dongdaemun","category":"clothing","kind":"shop","lat":37.5693,"lon":127.0095},"seongsu_fashion":{"name_en":"Seongsu-dong fashion streets","name_ja":"聖水洞ファッション街","name_ko":"성수동 패션 거리","area":"Seongsu","category":"clothing","kind":"area","lat":37.5446,"lon":127.0557},"musinsa_hongdae":{"name_en":"Musinsa Standard Hongdae","name_ja":"ムシンサスタンダード弘大","name_ko":"무신사 스탠다드 홍대","area":"Hongdae","category":"clothing","kind":"shop","lat":37.5555,"lon":126.9233},"bukchon_cafes":{"name_en":"Bukchon Hanok Village cafes","name_ja":"北村韓屋村カフェ","name_ko":"북촌 한옥마을 카페","area":"Bukchon","category":"cafe","kind":"area","lat":37.5826,"lon":126.983},"seongsu_cosmetics":{"name_en":"Seongsu-dong beauty stores","name_ja":"聖水洞コスメショップ","name_ko":"성수동 뷰티 매장","area":"Seongsu","category":"skincare","kind":"area","lat":37.5446,"lon":127.0557},"goto_mall":{"name_en":"GOTO MALL (Express Bus Terminal)","name_ja":"ゴートモール","name_ko":"고투몰","area":"Express Bus Terminal","category":"clothing","kind":"shop","lat":37.5045,"lon":127.005},"daiso_myeongdong":{"name_en":"Daiso Myeongdong Station","name_ja":"ダイソー明洞駅店","name_ko":"다이소 명동역점","area":"Myeongdong","category":"skincare","kind":"shop","lat":37.5607,"lon":126.9864},"dongdaemun_market":{"name_en":"Dongdaemun Fashion Market","name_ja":"東大門","name_ko":"동대문","area":"Dongdaemun","category":"clothing","kind":"area","lat":37.5682,"lon":127.0092},"onion_anguk":{"name_en":"Onion Anguk","name_ja":"オニオン安国","name_ko":"어니언 안국","area":"Anguk","category":"cafe","kind":"shop","lat":37.577,"lon":126.988},"anguk_cafes":{"name_en":"Anguk cafes","name_ja":"安国カフェ","name_ko":"안국 카페","area":"Anguk","category":"cafe","kind":"area","lat":37.5765,"lon":126.9855},"sulwhasoo_flagship":{"name_en":"Sulwhasoo Flagship Store","name_ja":"雪花秀フラッグシップストア","name_ko":"설화수 플래그십 스토어","area":"Apgujeong","category":"skincare","kind":"shop","lat":37.5232,"lon":127.0355},"oy_myeongdong":{"name_en":"Olive Young Myeongdong Town","name_ja":"オリーブヤング明洞タウン","name_ko":"올리브영 명동 타운","area":"Myeongdong","category":"skincare","kind":"shop","lat":37.5638,"lon":126.9853},"london_bagel_anguk":{"name_en":"London Bagel Museum Anguk","name_ja":"ロンドンベーグルミュージアム安国","name_ko":"런던베이글뮤지엄 안국","area":"Anguk","category":"cafe","kind":"shop","lat":37.5791,"lon":126.9869},"ikseondong":{"name_en":"Ikseon-dong Hanok Alley","name_ja":"益善洞","name_ko":"익선동","area":"Ikseon-dong","category":"cafe","kind":"area","lat":37.5743,"lon":126.9898},"myeongdong_street":{"name_en":"Myeongdong Shopping Street","name_ja":"明洞","name_ko":"명동","area":"Myeongdong","category":"clothing","kind":"area","lat":37.5636,"lon":126.985}},"routes":{"en":{"cafe":[{"id":"seongsu_cafes","score":0.11701,"mentions":18,"positive_rate":0.923,"lift":1.86,"km":null,"walk_min":null,"quote":null},{"id":"onion_anguk","score":0.02347,"mentions":5,"positive_rate":0.667,"lift":2.15,"km":9.1,"walk_min":121,"quote":null}],"clothing":[{"id":"seongsu_fashion","score":0.08011,"mentions":13,"positive_rate":0.875,"lift":1.46,"km":null,"walk_min":null,"quote":null},{"id":"haus_dosan","score":0.02347,"mentions":4,"positive_rate":0.833,"lift":2.58,"km":3.7,"walk_min":49,"quote":null},{"id":"myeongdong_street","score":0.04695,"mentions":8,"positive_rate":0.833,"lift":1.29,"km":8.2,"walk_min":109,"quote":null},{"id":"hongdae_street","score":0.06778,"mentions":11,"positive_rate":0.875,"lift":1.23,"km":7.1,"walk_min":95,"quote":null}],"skincare":[{"id":"oy_myeongdong","score":0.35493,"mentions":60,"positive_rate":0.84,"lift":1.32,"km":null,"walk_min":null,"quote":null},{"id":"daiso_myeongdong","score":0.02254,"mentions":4,"positive_rate":0.8,"lift":0.43,"km":0.5,"walk_min":6,"quote":null},{"id":"oy_seongsu","score":0.00845,"mentions":3,"positive_rate":0.4,"lift":1.29,"km":8.4,"walk_min":112,"quote":null}]},"ja":{"cafe":[{"id":"anguk_cafes","score":0.09697,"mentions":23,"positive_rate":0.944,"lift":1.57,"km":null,"walk_min":null,"quote":null},{"id":"london_bagel_anguk","score":0.02857,"mentions":8,"positive_rate":0.8,"lift":1.63,"km":0.4,"walk_min":5,"quote":null},{"id":"bukchon_cafes","score":0.0442,"mentions":11,"positive_rate":0.9,"lift":1.5,"km":0.7,"walk_min":9,"quote":null},{"id":"ikseondong","score":0.0783,"mentions":19,"positive_rate":0.923,"lift":1.55,"km":1.4,"walk_min":19,"quote":null}],"clothing":[{"id":"dongdaemun_market","score":0.07143,"mentions":20,"positive_rate":0.8,"lift":1.56,"km":null,"walk_min":null,"quote":null},{"id":"myeongdong_street","score":0.03061,"mentions":8,"positive_rate":0.857,"lift":0.82,"km":2.9,"walk_min":38,"quote":null},{"id":"hongdae_street","score":0.04821,"mentions":12,"positive_rate":0.9,"lift":0.85,"km":7.1,"walk_min":95,"quote":null},{"id":"seongsu_fashion","score":0.03571,"mentions":10,"positive_rate":0.8,"lift":0.71,"km":15.2,"walk_min":203,"quote":null}],"skincare":[{"id":"oy_myeongdong","score":0.23562,"mentions":57,"positive_rate":0.926,"lift":0.8,"km":null,"walk_min":null,"quote":null},{"id":"daiso_myeongdong","score":0.0744,"mentions":20,"positive_rate":0.833,"lift":1.36,"km":0.5,"walk_min":6,"quote":null},{"id":"sulwhasoo_flagship","score":0.0067,"mentions":3,"positive_rate":0.5,"lift":1.63,"km":7.8,"walk_min":104,"quote":null},{"id":"oy_seongsu","score":0.0067,"mentions":3,"positive_rate":0.5,"lift":0.82,"km":3.7,"walk_min":50,"quote":null}]},"general":{"cafe":[{"id":"seongsu_cafes","score":0.06451,"mentions":25,"positive_rate":0.944,"lift":1.0,"km":null,"walk_min":null,"quote":null},{"id":"ikseondong","score":0.05074,"mentions":20,"positive_rate":0.929,"lift":1.0,"km":8.7,"walk_min":116,"quote":null},{"id":"anguk_cafes","score":0.06212,"mentions":24,"positive_rate":0.947,"lift":1.0,"km":0.6,"walk_min":8,"quote":null},{"id":"bukchon_cafes","score":0.02981,"mentions":12,"positive_rate":0.909,"lift":1.0,"km":0.9,"walk_min":12,"quote":null}],"clothing":[{"id":"hongdae_street","score":0.05891,"mentions":23,"positive_rate":0.938,"lift":1.0,"km":null,"walk_min":null,"quote":null},{"id":"musinsa_hongdae","score":0.00729,"mentions":4,"positive_rate":0.667,"lift":1.0,"km":0.1,"walk_min":2,"quote":null},{"id":"dongdaemun_market","score":0.0459,"mentions":21,"positive_rate":0.8,"lift":1.0,"km":10.0,"walk_min":134,"quote":null},{"id":"seongsu_fashion","score":0.05713,"mentions":23,"positive_rate":0.909,"lift":1.0,"km":6.3,"walk_min":84,"quote":null}],"skincare":[{"id":"oy_myeongdong","score":0.2877,"mentions":117,"positive_rate":0.9,"lift":1.0,"km":null,"walk_min":null,"quote":null},{"id":"daiso_myeongdong","score":0.05683,"mentions":24,"positive_rate":0.867,"lift":1.0,"km":0.5,"walk_min":6,"quote":null},{"id":"seongsu_cosmetics","score":0.00546,"mentions":3,"positive_rate":0.667,"lift":1.0,"km":8.3,"walk_min":110,"quote":null},{"id":"oy_seongsu","score":0.00656,"mentions":6,"positive_rate":0.4,"lift":1.0,"km":0.2,"walk_min":3,"quote":null}]}},"ranking":{"en":{"cafe":[{"id":"seongsu_cafes","score":0.11701},{"id":"onion_anguk","score":0.02347}],"clothing":[{"id":"seongsu_fashion","score":0.08011},{"id":"hongdae_street","score":0.06778},{"id":"myeongdong_street","score":0.04695},{"id":"haus_dosan","score":0.02347},{"id":"goto_mall","score":0.01585}],"skincare":[{"id":"oy_myeongdong","score":0.35493},{"id":"daiso_myeongdong","score":0.02254},{"id":"oy_seongsu","score":0.00845}]},"ja":{"cafe":[{"id":"anguk_cafes","score":0.09697},{"id":"ikseondong","score":0.0783},{"id":"bukchon_cafes","score":0.0442},{"id":"london_bagel_anguk","score":0.02857},{"id":"seongsu_cafes","score":0.02679},{"id":"insadong_cafes","score":0.01913}],"clothing":[{"id":"dongdaemun_market","score":0.07143},{"id":"hongdae_street","score":0.04821},{"id":"seongsu_fashion","score":0.03571},{"id":"myeongdong_street","score":0.03061},{"id":"musinsa_hongdae","score":0.0119}],"skincare":[{"id":"oy_myeongdong","score":0.23562},{"id":"daiso_myeongdong","score":0.0744},{"id":"oy_seongsu","score":0.0067},{"id":"sulwhasoo_flagship","score":0.0067}]},"general":{"cafe":[{"id":"seongsu_cafes","score":0.06451},{"id":"anguk_cafes","score":0.06212},{"id":"ikseondong","score":0.05074},{"id":"bukchon_cafes","score":0.02981},{"id":"london_bagel_anguk","score":0.01749},{"id":"onion_anguk","score":0.01171},{"id":"insadong_cafes","score":0.01171}],"clothing":[{"id":"hongdae_street","score":0.05891},{"id":"seongsu_fashion","score":0.05713},{"id":"dongdaemun_market","score":0.0459},{"id":"myeongdong_street","score":0.03974},{"id":"haus_dosan","score":0.00911},{"id":"gangnam_fashion","score":0.0082},{"id":"musinsa_hongdae","score":0.00729},{"id":"goto_mall","score":0.00615},{"id":"doota","score":0.00546}],"skincare":[{"id":"oy_myeongdong","score":0.2877},{"id":"daiso_myeongdong","score":0.05683},{"id":"oy_seongsu","score":0.00656},{"id":"seongsu_cosmetics","score":0.00546},{"id":"sulwhasoo_flagship","score":0.0041}]}}}</script>
+<script>
+{
+const T={
+ en:{title:"Seoul, the way English speakers recommend it",lede:"Pick what you want to do. We build a half-day route from the places English-language YouTube travel viewers praise most.",
+  cafe:"Cafes",cafe_sub:"Coffee and dessert spots",clothing:"Clothing",clothing_sub:"Fashion streets and stores",skincare:"Skincare",skincare_sub:"Cosmetics and beauty shops",
+  route:k=>`Half-day ${({cafe:"cafe",clothing:"clothing",skincare:"skincare"})[k]} route`,routeL:"Route",routeSub:"Picked by English speakers",pos:p=>`${p}% positive`,men:n=>`${n} mentions`,love:"Especially loved by English speakers",
+  walk:m=>`${m} min walk`,ride:k=>`${k} km · subway or taxi`,map:"Open in Naver Map",quoteSrc:"From a YouTube comment",ko:"Korean",
+  cmpOn:"Hide comparison",cmpOff:"Compare with the general list",cmpA:"Picked by English speakers",cmpB:"General list (same for everyone)",cmpNote:"The general list ranks places by mentions across all languages.",
+  rank:"Top places for English speakers",how:"How places are picked",
+  howText:m=>`Score = share of mentions × positive rate, from English comments on Seoul travel videos. A place needs at least ${m} mentions. “Especially loved” means its share among English comments is at least 1.5× its share overall.`,
+  mapCap:"Stations are placed by real coordinates; lines show the visiting order.",empty:"Not enough mentions yet for this category.",
+  svOn:"Close satisfaction test",svOff:"Satisfaction test (for our user study)",svTitle:"Which route would you rather take?",
+  svIntro:"Two routes for the same category, in random order. Rate each from 1 (would not go) to 5 (would definitely go), then pick one.",
+  rate:"Would you go?",pref:"Overall I prefer:",save:"Save answer",next:"Next category",copy:"Copy all answers (CSV)",saved:n=>`${n} answers saved in this browser`,
+  copied:"Copied",copyFail:"Copy failed — select the text below",raw:"Answers as CSV",need:"Rate both routes and pick one first",
+  demo:"Demo data: generated sample comments to show how the site works. These are not research results.",
+  footDemo:(c,d)=>`Demo build · ${c} generated sample comments · Place data: our starter shop list · ${d}`,
+  foot:(c,d)=>`Based on ${c} YouTube comments in English and Japanese · Place data: our place list (neighborhoods and shops) · Updated ${d}`},
+ ja:{title:"日本語ユーザーがすすめるソウル",lede:"やりたいことを選ぶだけ。日本語のYouTube旅行動画のコメントで評価の高い場所から、半日ルートを作ります。",
+  cafe:"カフェ",cafe_sub:"コーヒー・スイーツ",clothing:"ファッション",clothing_sub:"洋服の店・ショッピング街",skincare:"コスメ",skincare_sub:"スキンケア・コスメの店",
+  route:k=>`半日${({cafe:"カフェ",clothing:"ファッション",skincare:"コスメ"})[k]}ルート`,routeL:"ルート",routeSub:"日本語ユーザーのおすすめ",pos:p=>`好意的 ${p}%`,men:n=>`言及 ${n}件`,love:"日本語ユーザーに特に人気",
+  walk:m=>`徒歩${m}分`,ride:k=>`${k}km・地下鉄かタクシー`,map:"NAVERマップで開く",quoteSrc:"YouTubeコメントより",ko:"韓国語",
+  cmpOn:"比較を閉じる",cmpOff:"一般的なリストと比較",cmpA:"日本語ユーザーのおすすめ",cmpB:"一般的なリスト（全員共通）",cmpNote:"一般的なリストは全言語の言及数で順位を付けています。",
+  rank:"日本語ユーザーの人気スポット",how:"選び方",
+  howText:m=>`スコア＝言及の割合×好意的な割合（ソウル旅行動画への日本語コメントから算出）。言及が${m}件以上の場所が対象です。「特に人気」は日本語コメントでの割合が全体の1.5倍以上の場所です。`,
+  mapCap:"駅の位置は実際の座標、線は回る順番です。",empty:"このカテゴリはまだ言及が足りません。",
+  svOn:"満足度テストを閉じる",svOff:"満足度テスト（ユーザー調査用）",svTitle:"どちらのルートに行きたいですか？",
+  svIntro:"同じカテゴリの2つのルートをランダムな順で表示します。それぞれ1（行かない）〜5（ぜひ行きたい）で評価し、どちらかを選んでください。",
+  rate:"行きたいですか？",pref:"全体として良いのは：",save:"回答を保存",next:"次のカテゴリ",copy:"全回答をコピー（CSV）",saved:n=>`このブラウザに${n}件保存済み`,
+  copied:"コピーしました",copyFail:"コピーできません。下のテキストを選択してください",raw:"回答（CSV）",need:"両方を評価して、どちらかを選んでください",
+  demo:"デモデータ：サイトの動きを見せるための生成サンプルです。調査結果ではありません。",
+  footDemo:(c,d)=>`デモ版・生成サンプルコメント${c}件・場所データ：独自の店舗リスト・${d}`,
+  foot:(c,d)=>`英語・日本語のYouTubeコメント${c}件に基づく・場所データ：独自の場所リスト（エリアと店舗）・更新 ${d}`}
+};
+const CATS=["cafe","clothing","skincare"];
+const LINE={cafe:"#C2473B",clothing:"#157A6A",skincare:"#8E5BB5"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let D=JSON.parse($("embedded-data").textContent||"{}");
+let lang=store.get("ts-lang","en"),cat="cafe",compare=false,survey=false;
+let sv={order:null,ratings:{},pref:null},answers=store.get("ts-answers",[]);
+
+const pname=(id,l=lang)=>{const p=D.places?.[id];if(!p)return id;return l==="ja"?(p.name_ja||p.name_en):p.name_en};
+
+function renderStatic(){
+  const t=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t[el.dataset.t]);
+  $("title").textContent=t.title;$("lede").textContent=t.lede;
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  document.querySelectorAll(".cat").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===cat));
+  $("btn-compare").textContent=compare?t.cmpOn:t.cmpOff;$("btn-compare").setAttribute("aria-pressed",compare);
+  $("btn-survey").textContent=survey?t.svOn:t.svOff;$("btn-survey").setAttribute("aria-pressed",survey);
+  $("demo-bar").hidden=!D.meta?.demo;$("demo-text").textContent=t.demo;
+  const n=Object.values(D.meta?.comments||{}).reduce((a,b)=>a+b,0);
+  $("foot").textContent=(D.meta?.demo?t.footDemo:t.foot)(n.toLocaleString(),D.meta?.generated_at||"");
+  $("map-cap").textContent=t.mapCap;$("rank-t").textContent=t.rank;$("how-t").textContent=t.how;
+  $("how").textContent=t.howText(D.meta?.min_mentions??10);
+}
+
+function legText(s){const t=T[lang];if(s.walk_min==null)return"";return s.walk_min<=25?t.walk(s.walk_min):t.ride(s.km)}
+
+function renderRoute(){
+  const t=T[lang],stops=D.routes?.[lang]?.[cat]||[];
+  document.documentElement.style.setProperty("--line-c",LINE[cat]);
+  $("route-title").textContent=t.route(cat);$("route-sub").textContent=t.routeSub;
+  if(!stops.length){$("stops").innerHTML=`<li class="empty">${esc(t.empty)}</li>`;drawMap();return}
+  $("stops").innerHTML=stops.map((s,i)=>{const p=D.places[s.id];
+    const leg=i<stops.length-1?`<div class="leg">↓ ${esc(legText(stops[i+1]))}</div>`:"";
+    const love=s.lift>=(D.meta?.lift_badge??1.5)?`<span class="chip love">${esc(t.love)}</span>`:"";
+    const q=s.quote?`<p class="quote">“${esc(s.quote)}”<small>${esc(t.quoteSrc)}</small></p>`:"";
+    return `<li class="stop"><span class="num">${i+1}</span><h3>${esc(pname(s.id))}</h3>
+      <div class="ko">${esc(p.area)} · ${esc(t.ko)}: ${esc(p.name_ko)}</div>
+      <div class="chips"><span class="chip">${esc(t.pos(Math.round(s.positive_rate*100)))}</span><span class="chip">${esc(t.men(s.mentions))}</span>${love}</div>
+      ${q}<a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(p.name_ko)}" target="_blank" rel="noopener">${esc(t.map)} →</a>${leg}</li>`}).join("");
+  drawMap();
+}
+
+function drawMap(){
+  const s=$("map"),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const stops=(D.routes?.[lang]?.[cat]||[]).map(x=>x.id);
+  const all=Object.keys(D.places||{}).filter(id=>D.places[id].category===cat);
+  const pts=stops.length?stops:all;if(!pts.length){s.innerHTML="";return}
+  const la=pts.map(id=>+D.places[id].lat),lo=pts.map(id=>+D.places[id].lon);
+  const k=Math.cos(37.55*Math.PI/180),pad=W<520?40:70,minSpan=0.012;
+  let x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la);
+  if(x1-x0<minSpan){const m=(x0+x1)/2;x0=m-minSpan/2;x1=m+minSpan/2}
+  if(y1-y0<minSpan*k){const m=(y0+y1)/2;y0=m-minSpan*k/2;y1=m+minSpan*k/2}
+  const sx=(x1-x0)*k||0.01,sy=(y1-y0)||0.01,sc=Math.min((W-2*pad)/sx,(H-2*pad)/sy);
+  const ox=(W-sx*sc)/2,oy=(H-sy*sc)/2;
+  const P=id=>[ox+(+D.places[id].lon-x0)*k*sc,H-(oy+(+D.places[id].lat-y0)*sc)];
+  const c=LINE[cat],small=W<520;
+  let g=all.filter(id=>!stops.includes(id)).map(id=>{const[x,y]=P(id);if(x<8||x>W-8||y<8||y>H-8)return"";return `<circle cx="${x}" cy="${y}" r="5" fill="var(--gray)" opacity=".45"/>`}).join("");
+  if(stops.length>1)g+=`<polyline points="${stops.map(id=>P(id).join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const boxes=stops.map(id=>{const[x,y]=P(id);return{x0:x-16,x1:x+16,y0:y-16,y1:y+16}});
+  const hitB=(b)=>boxes.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0)||b.x0<4||b.x1>W-4||b.y0<4||b.y1>H-4;
+  g+=stops.map((id,i)=>{const[x,y]=P(id);const name=pname(id).slice(0,26),w=name.length*(lang==="ja"?14:7.6);
+    let lab="";
+    if(!small){const tries=[[22,5,"start"],[-22,5,"end"],[22,-20,"start"],[22,30,"start"],[-22,-20,"end"],[-22,30,"end"]];
+      for(const[dx,dy,an]of tries){const lx=x+dx,ly=y+dy,b={x0:an==="start"?lx:lx-w,x1:an==="start"?lx+w:lx,y0:ly-14,y1:ly+4};
+        if(!hitB(b)){boxes.push(b);lab=`<text x="${lx}" y="${ly}" text-anchor="${an}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--soft)" stroke-width="4" paint-order="stroke">${esc(name)}</text>`;break}}}
+    return `<circle cx="${x}" cy="${y}" r="13" fill="var(--card)" stroke="${c}" stroke-width="6"/>
+    <text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${i+1}</text>${lab}`}).join("");
+  s.innerHTML=g;
+}
+
+function renderCompare(){
+  $("compare").hidden=!compare;if(!compare)return;
+  const t=T[lang];$("cmp-a-t").textContent=t.cmpA;$("cmp-b-t").textContent=t.cmpB;$("cmp-note").textContent=t.cmpNote;
+  const li=arr=>(arr||[]).map(s=>`<li>${esc(pname(s.id))} <span class="ko">· ${esc(D.places[s.id].area)}</span></li>`).join("")||`<li class="empty">${esc(t.empty)}</li>`;
+  $("cmp-a").innerHTML=li(D.routes?.[lang]?.[cat]);$("cmp-b").innerHTML=li(D.routes?.general?.[cat]);
+}
+
+function renderRank(){
+  const r=D.ranking?.[lang]?.[cat]||[],max=Math.max(...r.map(x=>x.score),1e-9);
+  $("rank").innerHTML=r.map((x,i)=>`<li><span>${i+1}</span><span>${esc(pname(x.id))}</span><span class="bar" style="width:${Math.max(4,x.score/max*100)}%"></span></li>`).join("")||`<li class="empty">${esc(T[lang].empty)}</li>`;
+}
+
+function newSurvey(){sv={order:Math.random()<.5?["lang","general"]:["general","lang"],ratings:{},pref:null}}
+function renderSurvey(){
+  $("survey").hidden=!survey;if(!survey)return;
+  const t=T[lang];if(!sv.order)newSurvey();
+  $("sv-title").textContent=`${t.svTitle} — ${t[cat]}`;$("sv-intro").textContent=t.svIntro;$("sv-pref-l").textContent=t.pref;
+  $("sv-save").textContent=t.save;$("sv-next").textContent=t.next;$("sv-copy").textContent=t.copy;$("sv-raw-l").textContent=t.raw;
+  $("sv-opts").innerHTML=sv.order.map((src,i)=>{const L="AB"[i],stops=(src==="lang"?D.routes?.[lang]?.[cat]:D.routes?.general?.[cat])||[];
+    return `<div class="opt"><h3>${esc(t.routeL)} ${L}</h3><ol>${stops.map(s=>`<li>${esc(pname(s.id))} <span class="ko">· ${esc(D.places[s.id].area)}</span></li>`).join("")}</ol>
+    <div style="font-size:14px;font-weight:700">${esc(t.rate)}</div><div class="stars">${[1,2,3,4,5].map(n=>`<button data-opt="${L}" data-n="${n}" aria-pressed="${sv.ratings[L]===n}">${n}</button>`).join("")}</div></div>`}).join("");
+  ["A","B"].forEach(L=>$("pref-"+L.toLowerCase()).setAttribute("aria-pressed",sv.pref===L));
+  $("sv-status").textContent=t.saved(answers.length);$("sv-csv").value=toCSV();
+}
+function toCSV(){return["time,ui_language,category,route_A,route_B,rating_A,rating_B,preferred,preferred_source"].concat(answers.map(a=>[a.time,a.lang,a.cat,a.A,a.B,a.rA,a.rB,a.pref,a.prefSrc].join(","))).join("\n")}
+
+function render(){renderStatic();renderRoute();renderCompare();renderRank();renderSurvey()}
+
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;store.set("ts-lang",lang);newSurvey();render()}));
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.cat;newSurvey();render()}));
+$("btn-compare").addEventListener("click",()=>{compare=!compare;render()});
+$("btn-survey").addEventListener("click",()=>{survey=!survey;if(survey)newSurvey();render();if(survey)$("survey").scrollIntoView({behavior:"smooth"})});
+$("sv-opts").addEventListener("click",e=>{const b=e.target.closest("button[data-opt]");if(!b)return;sv.ratings[b.dataset.opt]=+b.dataset.n;renderSurvey()});
+["a","b"].forEach(x=>$("pref-"+x).addEventListener("click",()=>{sv.pref=x.toUpperCase();renderSurvey()}));
+$("sv-save").addEventListener("click",()=>{const t=T[lang];
+  if(!sv.ratings.A||!sv.ratings.B||!sv.pref){$("sv-status").textContent=t.need;return}
+  const d=new Date(),pad=n=>String(n).padStart(2,"0");
+  answers.push({time:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,lang,cat,A:sv.order[0],B:sv.order[1],rA:sv.ratings.A,rB:sv.ratings.B,pref:sv.pref,prefSrc:sv.order["AB".indexOf(sv.pref)]});
+  store.set("ts-answers",answers);newSurvey();renderSurvey()});
+$("sv-next").addEventListener("click",()=>{cat=CATS[(CATS.indexOf(cat)+1)%3];newSurvey();render()});
+$("sv-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(toCSV());$("sv-status").textContent=T[lang].copied}catch(e){$("sv-status").textContent=T[lang].copyFail;$("sv-csv").closest("details").open=true}});
+const ro=new ResizeObserver(drawMap);ro.observe($("map-fig"));
+
+fetch("data.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.routes){D=j;render()}}).catch(()=>{});
+render();
+}
+</script>
+</body>
+</html>
