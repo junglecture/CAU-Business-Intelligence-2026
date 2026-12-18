@@ -78,10 +78,13 @@ Models and results are written to `outputs/`, which is not on GitHub.
 
 - `src/`: data, model and evaluation scripts
 - `notebooks/`: baseline and final evaluation
-- `docs/`: project plan, data spec, proposal slides
+- `docs/`: project plan, data spec, slides, final report
 - `app.py`: review dashboard
 
 ## Deliverables
 
 - Proposal slides: `docs/proposal_slides.pdf`
-- Final slides, report and demo video: to be added
+- Final slides (open in a browser, arrow keys to move): `docs/final_slides.html`,
+  with the progress page: `docs/final_slides_with_progress.html`
+- Final report: `docs/final_report.docx`
+- Demo video: to be added
