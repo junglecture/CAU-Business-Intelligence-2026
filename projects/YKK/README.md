@@ -109,6 +109,7 @@ git-ignored. Every result we claim is committed as a CSV under `reports/`.
 | To see | Open |
 | --- | --- |
 | The demo video — 95 s, captioned, no sound | [`reports/demo.mp4`](reports/demo.mp4) |
+| The final slides — 14 slides, with speaker notes | [`reports/slides.pptx`](reports/slides.pptx) · [PDF](reports/slides.pdf) |
 | The full report | [`reports/report.md`](reports/report.md) |
 | The headline numbers, as the code produced them | [`reports/metrics.csv`](reports/metrics.csv) |
 | Purpose, limits, owner, when to stop trusting it | [`reports/model_card.md`](reports/model_card.md) |
