@@ -1,109 +1,123 @@
-# YKK — Planning maintenance and rebalancing days
+# Planning maintenance and rebalancing days
 
 **Forecasting Seoul public-bike demand from weather**
 
 Business Intelligence — Fall 2026 · Chung-Ang University · Prof. Jason J. Jung
-Gauthier Fagot · Leo Barbier · Thomas Ly Bingler
+Team YKK — Gauthier Fagot · Leo Barbier · Thomas Ly Bingler
 
 ---
 
-## What this is
+## The project
 
-A Seoul public-bike operator schedules crews two weeks ahead. Maintenance on a
-busy day costs available bikes; a missed rebalancing leaves stations empty or
-full; extra crews on a quiet day is wasted payroll.
+A Seoul public-bike operator schedules crews two weeks ahead. **Maintenance**
+takes bikes out of service, so it belongs on quiet days; **rebalancing** moves
+bikes between empty and full stations, so it is needed most on busy days.
+Getting it wrong costs either available bikes or paid hours.
 
-**Question.** Does a weather model forecast daily Ddareungi rentals better than
-the same-weekday, same-month average of past years?
+The planner already knows the season and the weekday — *"a Tuesday in December
+is usually quiet"*. What they cannot see two weeks out is the weather.
 
-**Answer: yes, by 21.2%** — and, measured against real archived forecasts, for
-about the first four days of the horizon. See "Results" below, in full in
-[`reports/report.md`](reports/report.md).
+> **Our question.** Does a weather model forecast daily Ddareungi rentals
+> better than the same-weekday, same-month average of past years?
+>
+> **Our answer. Yes, by 21.2%** — for about the first four days of the
+> fortnight.
 
-**What it delivers.** A 14-day calendar of expected demand with an 80%
-interval, each day flagged `MAINTAIN`, `NORMAL` or `REINFORCE`. The tool ranks
-the days; the planner decides.
+**What we built.** A 14-day calendar. Each day carries an index (100 = a
+typical day of the past year), an 80% interval and a flag — `MAINTAIN`,
+`NORMAL` or `REINFORCE`. The tool ranks the days; the planner decides. A
+**what-if** re-runs the model on different weather, and a **replay** scores a
+past fortnight against what actually happened.
 
-## Run it in two minutes
+**▶ [Watch the 95-second demo](reports/demo.mp4)** · the full write-up is
+[`reports/report.md`](reports/report.md)
 
-Python 3.13, every command from this folder (`projects/YKK/`). No account, API
-key or credential is needed anywhere in this project.
+### What we found
 
-```bash
-python3.13 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m src.mockdata          # stand-in data, 1 second
-.venv/bin/streamlit run app.py            # the dashboard, http://localhost:8501
-```
+On the 365 days from 1 July 2025, held out of training and never used for tuning.
 
-This opens the real dashboard on **stand-in data**, which is why it shows a red
-`SYNTHETIC DATA` banner. It proves the code runs; it is not our result.
-
-**To reproduce the real numbers** — about 20 minutes, 9.4 GB downloaded from
-Seoul Open Data Plaza, 10 GB free disk needed:
-
-```bash
-.venv/bin/python -m src.data              # rentals, ~15 min, 54 monthly files
-.venv/bin/python -m src.features          # + weather and holidays -> daily.csv
-.venv/bin/python -m src.stations          # + station -> district, for H4
-.venv/bin/python -m src.model             # the 14-day forecast
-.venv/bin/python -m src.evaluate          # reports/metrics.csv — the H1 answer
-.venv/bin/streamlit run app.py            # same dashboard, no banner
-```
-
-`src.data` is resumable: run it again and completed files are skipped. The
-remaining commands (`src.realism`, `src.segments`, `src.quality`, `src.figures`)
-are listed in [DEVELOPMENT.md](DEVELOPMENT.md) with what each one writes.
-
-**Why the data are not in the repository.** They are 9.4 GB and belong to
-Seoul; every reader re-downloads them from the source, and `data/` is
-git-ignored. Every result we claim is committed as a CSV under `reports/`, so
-nothing below has to be taken on trust.
-
-## Where to look
-
-| To see | Open |
-| --- | --- |
-| The full report — question, data, method, results, limitations, implications, ethics, governance | [`reports/report.md`](reports/report.md) |
-| The headline numbers exactly as the code produced them | [`reports/metrics.csv`](reports/metrics.csv) |
-| Purpose, limits, owner, refresh schedule, when to stop trusting it | [`reports/model_card.md`](reports/model_card.md) |
-| What we found wrong in the data and what we did about it | [`reports/data_quality.md`](reports/data_quality.md) |
-| The two report figures | [`reports/figures/`](reports/figures/) |
-| **The demo video** (95 s, no sound, captioned) | [`reports/demo.mp4`](reports/demo.mp4) |
-| The demo, live | `streamlit run app.py` — three tabs: the 14-day plan, a what-if on the weather, a replay of a past fortnight against what happened |
-| Who did what | "Contributions" below, generated from the issues and the git history |
-| How the work was split and tracked | [ROADMAP.md](ROADMAP.md) and the 33 GitHub issues |
-| The interfaces between the three roles | [CONTRACTS.md](CONTRACTS.md) |
-
-## Results
-
-Test year: the 365 days from 1 July 2025, never shuffled, never used for
-tuning. Training: the 1,277 days before it.
-
-| Model | Uses weather | MAE, rentals/day | vs B1 |
+| Model | Uses weather | Error, rentals/day | vs baseline |
 | --- | --- | --- | --- |
 | B1 same weekday and month | no | 21,226 | — |
 | B2 same day last week | no | 34,867 | −64.3% |
 | Ridge | yes | 20,742 | +2.3% |
 | **Gradient boosting** | yes | **16,725** | **+21.2%** |
 
-| | Result |
+| | |
 | --- | --- |
-| **H1** weather beats the baselines | **supported**, +21.2% against B1 |
-| **H2** temperature and rain carry the gain | **supported**: removing rain costs +6.3%, temperature +10.9%, both +33.2% |
-| **H3** the effect differs by rider group | **supported**: +51% for the 40s, +10.9% for the 20s, −35% for `other` pass types |
-| **H4** it transfers to unseen districts | **supported**: beats the district's own baseline in **22 of 25** |
+| **H1** weather beats the baselines | **supported** — 21.2% less error |
+| **H2** temperature and rain carry it | **supported** — removing both costs +33.2% |
+| **H3** the effect differs by rider | **supported** — +51% for the 40s, +11% for the 20s |
+| **H4** it transfers to unseen districts | **supported** — beats the local baseline in 22 of 25 |
 
-On the decision itself — picking days out of a fortnight — the model finds
-**68%** of the truly quietest days and **73%** of the busiest, against **36%**
-and **39%** for B1. Its 80% interval covers 84% of days, calibrated on a
-validation year held out of training.
+On the decision itself — picking days out of a fortnight — it finds **68%** of
+the truly quietest days and **73%** of the busiest, against **36%** and **39%**
+for the baseline.
 
-**Three limitations we measured and did not hide.** The model beats B1 for
-about four days of the fourteen, not all of them; it predicts about 14k
-rentals/day too high, which is 28% of its error; and the flag thresholds track
-the season more than the fortnight. All three are in
-[`reports/report.md`](reports/report.md) section 5, with the numbers behind them.
+**Three limits we measured and did not hide:** against real archived weather
+forecasts the gain lasts about four days, not fourteen; the model predicts
+roughly 14k rentals/day too high, 28% of its error; and the flag thresholds
+track the season more than the fortnight. All three are in
+[section 5 of the report](reports/report.md).
+
+---
+
+## How to run it
+
+Python 3.13, everything from this folder (`projects/YKK/`). No account, API key
+or credential is needed anywhere in this project.
+
+**1. Install.**
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+**2. See the dashboard straight away**, on stand-in data (one second, no
+download). It shows a red `SYNTHETIC DATA` banner, because these are not our
+results — it is there to prove the code runs.
+
+```bash
+.venv/bin/python -m src.mockdata
+.venv/bin/streamlit run app.py            # http://localhost:8501
+```
+
+**3. Reproduce the real numbers.** About 20 minutes, 9.4 GB downloaded from
+Seoul Open Data Plaza, 10 GB of free disk. `src.data` is resumable — run it
+again and finished files are skipped.
+
+```bash
+.venv/bin/python -m src.data              # the rentals, ~15 min
+.venv/bin/python -m src.features          # + weather and holidays -> daily.csv
+.venv/bin/python -m src.stations          # + station -> district, for H4
+.venv/bin/python -m src.model             # the 14-day forecast
+.venv/bin/python -m src.evaluate          # reports/metrics.csv — the H1 answer
+.venv/bin/streamlit run app.py            # the same dashboard, no banner
+```
+
+Four more rebuild the rest of the report — `src.realism` (the horizon curve),
+`src.segments` (H3 and H4), `src.quality` and `src.figures`.
+[DEVELOPMENT.md](DEVELOPMENT.md) says what each one reads and writes.
+
+**Why the data are not in the repository.** They are 9.4 GB and belong to
+Seoul, so every reader re-downloads them from the source and `data/` is
+git-ignored. Every result we claim is committed as a CSV under `reports/`.
+
+## Where to look
+
+| To see | Open |
+| --- | --- |
+| The demo video — 95 s, captioned, no sound | [`reports/demo.mp4`](reports/demo.mp4) |
+| The full report | [`reports/report.md`](reports/report.md) |
+| The headline numbers, as the code produced them | [`reports/metrics.csv`](reports/metrics.csv) |
+| Purpose, limits, owner, when to stop trusting it | [`reports/model_card.md`](reports/model_card.md) |
+| What we found wrong in the data, and what we did | [`reports/data_quality.md`](reports/data_quality.md) |
+| The two report figures | [`reports/figures/`](reports/figures/) |
+| Who did what | "Contributions" below |
+| How the work was split and tracked | [ROADMAP.md](ROADMAP.md) and the 33 GitHub issues |
+| The interfaces between the three roles | [CONTRACTS.md](CONTRACTS.md) |
+| How the pipeline works, step by step | [DEVELOPMENT.md](DEVELOPMENT.md) |
 
 ## Data and licensing
 
