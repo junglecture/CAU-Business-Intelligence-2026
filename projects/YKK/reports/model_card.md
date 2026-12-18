@@ -2,8 +2,8 @@
 
 Business Intelligence, Fall 2026 · Chung-Ang University · team YKK.
 Model card (C10, #31). Every number below comes from `python -m src.evaluate`
-(`reports/metrics.csv`) and the replay in `src/scenario.py`, run on the real
-data on 15 December 2026.
+(`reports/metrics.csv`), `python -m src.realism` and the replay in
+`src/scenario.py`, run on the real data on 18 December 2026.
 
 ## Purpose
 
@@ -39,26 +39,46 @@ data on 15 December 2026.
 
 | Model | Uses weather | MAE (rentals/day) |
 | --- | --- | --- |
-| B1 same weekday and month, past years | no | 21,242 |
-| B2 same day last week | no | 34,862 |
-| Ridge | yes | 20,670 |
-| **Gradient boosting** | yes | **16,583** (−21.9% vs B1) |
+| B1 same weekday and month, past years | no | 21,226 |
+| B2 same day last week | no | 34,867 |
+| Ridge | yes | 20,742 |
+| **Gradient boosting** | yes | **16,725** (−21.2% vs B1) |
 
 Decision-matched, on the 26 non-overlapping fortnights of the test year
 (model trained on the training years only):
 
 | | Gradient boosting | B1 |
 | --- | --- | --- |
-| Days with the right flag | 78.8% | 68.7% |
-| Rank correlation of days within a fortnight (Spearman) | 0.84 | 0.37 |
-| 80% interval coverage | 83.0% | — |
+| Days with the right flag | 78.8% | 68.4% |
+| Rank correlation of days within a fortnight (Spearman) | 0.86 | 0.44 |
+| Quietest fifth of the fortnight found | 68% | 36% |
+| Busiest fifth of the fortnight found | 73% | 39% |
+| 80% interval coverage | 83.5% | — |
 
 ## Limits
 
-- **Observed vs forecast weather.** All numbers above use the weather that
-  happened. The calendar uses a forecast, which degrades with the horizon;
-  the second week is less reliable than the first. These numbers are an
-  upper bound.
+- **Observed vs forecast weather — the model is only better than the baseline
+  for about four days.** All numbers above use the weather that happened.
+  Re-run against Open-Meteo's genuinely archived past forecasts, MAE degrades
+  +7.4% at a 1-day horizon, +24.2% at 4 days and +43.4% at 7 days, **crossing
+  B1 between day 4 and day 5**. Open-Meteo archives nothing beyond 7 days, so
+  days 8 to 14 cannot be measured at all. Read the calendar's first week as a
+  weather forecast and its second week as seasonality.
+- **It predicts about 14 k rentals a day too high.** Ridership peaked near
+  123 k a day in 2023 and the test year averages 99 k; with no trend feature
+  the model overpredicts in every condition except freezing days. That single
+  level offset is 28% of its MAE — removing it drops MAE from 16,725 to
+  11,991, and refitting on the last 12 months alone gives 13,070. Not applied
+  in this version: measured too late to re-validate under the protocol, and
+  recorded as a known defect with a known fix.
+- **Heavy rain is the worst case.** Above 20 mm of rain MAE is 28,226 against
+  14,326 on dry days, and the ten worst days of the test year are all large
+  overpredictions, every one of them with rain. Open-Meteo is gridded at one
+  point for the whole city, so local downpours are smoothed. Public holidays
+  cost 29% more error than workdays (21,219 against 16,464).
+- **The gain is uneven across riders.** Weather helps the 30s–50s most (+50%)
+  and the 20s least (+10.9%), and makes `other` pass types worse (−35.4%).
+  Three of 25 districts are not improved, each by under 3%.
 - **Rentals are not demand.** An empty station hides riders who wanted a bike;
   busy days are underestimated.
 - **Level can be off while the order is right.** In the replay of
@@ -69,6 +89,10 @@ Decision-matched, on the 26 non-overlapping fortnights of the test year
   inputs.
 - **Thresholds by judgement.** 85 and 115 are not optimised; we have no crew
   cost data.
+- **The flags track the season.** The index is relative to the last 365 days,
+  so 75.6% of test-year days fall outside the 85–115 band (January averages 50,
+  June 131) and a whole winter fortnight reads `MAINTAIN`. Use the index order
+  within the fortnight, not the flag alone, to choose between days.
 - **City-wide.** A normal day for the city can be a bad day for one district.
 - **Data lag.** Seoul publishes rentals about five months late, so the model is
   always retrained on history that ends months before the forecast window.
