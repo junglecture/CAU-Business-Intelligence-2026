@@ -89,6 +89,10 @@ Decision-matched, on the 26 non-overlapping fortnights of the test year
   inputs.
 - **Thresholds by judgement.** 85 and 115 are not optimised; we have no crew
   cost data.
+- **The flags track the season.** The index is relative to the last 365 days,
+  so 75.6% of test-year days fall outside the 85–115 band (January averages 50,
+  June 131) and a whole winter fortnight reads `MAINTAIN`. Use the index order
+  within the fortnight, not the flag alone, to choose between days.
 - **City-wide.** A normal day for the city can be a bad day for one district.
 - **Data lag.** Seoul publishes rentals about five months late, so the model is
   always retrained on history that ends months before the forecast window.

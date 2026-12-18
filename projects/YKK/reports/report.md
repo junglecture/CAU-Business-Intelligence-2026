@@ -424,6 +424,18 @@ What the results added to this list:
   city-wide gain is not an even gain across riders.
 - **Three districts are not improved.** Gwanak, Seongbuk and Gangbuk lose to
   their own baseline by under 3% (section 4, H4).
+- **The flags read the season more than the fortnight.** The index compares a
+  day with the mean of the last 365 days, so a whole winter sits below 85 and a
+  whole summer above 115: across the test year **75.6% of days fall outside the
+  `NORMAL` band**, with January averaging an index of 50 and June 131. In
+  late December every one of the next fourteen days is flagged `MAINTAIN` or
+  `NORMAL`, which is true but tells the planner little about *which* of those
+  days to choose. The ranking inside the fortnight carries the information
+  (section 4), and the dashboard shows the index on every day, so the planner
+  can still order them; but the flag alone, with these thresholds, is close to
+  a seasonal thermometer. The one-line fix — score each day against the mean of
+  its own fortnight rather than the year — changes the contract between roles B
+  and C and was not made this close to submission.
 
 ## 6. Implications
 
