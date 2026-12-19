@@ -3,6 +3,20 @@
 Business Intelligence, Fall 2026, Chung-Ang University
 Nelson Gaume (team leader) · Wael Gazel · Yoran Emmanuel Adjavon · Florian Luximon
 
+## Final deliverables
+
+| Deliverable | File |
+| --- | --- |
+| Source code | `notebooks/` (01–04, with outputs), `app/app.py` |
+| Demo video (72 s) | [`demo/Team_ESILV_demo.mp4`](demo/Team_ESILV_demo.mp4) |
+| Dashboard, no installation needed | [`app/hotel_dashboard_team_esilv.html`](app/hotel_dashboard_team_esilv.html): download it and open it in any browser |
+| Final report | [`docs/final_report.pdf`](docs/final_report.pdf) |
+| Final presentation (Dec 18) | [`docs/final_presentation_slides.pdf`](docs/final_presentation_slides.pdf) |
+| Progress update (Dec 8) | [`docs/progress_update_slides_dec8.pdf`](docs/progress_update_slides_dec8.pdf) |
+| Proposal | [`docs/proposal_slides.pdf`](docs/proposal_slides.pdf) |
+| Results tables | `results/` |
+| Contributions | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
+
 ## Project overview
 
 A hotel's average score tells the manager *how* unhappy guests are, not *why*. Two hotels at 8.1/10 can have
@@ -122,8 +136,10 @@ The model finds more complaints (recall +5 points) for a small loss in precision
 (F1 0.66 → 0.73), staff (0.77 → 0.80) and facilities (0.70 → 0.74), where people describe the problem without the
 obvious keyword. Location stays the weakest topic (F1 0.65).
 
-**Can a manager use it?** Planned before the final: 5 people do Sophie's task on the dashboard; we measure the time,
-whether they find the correct top 3, and a 1–5 usefulness rating.
+**Can a manager use it?** We built a user test on a web version of the dashboard: 3 tasks (find a hotel's first
+issue and its cost, read the trend, choose between a frequency ranking and our ranking shown in random order) and
+five 1–5 ratings, with answers and task times recorded. It was designed for 5 people in moderated sessions but was
+**not run before the submission**, so no user-test results are reported.
 
 ## How to run
 
@@ -144,6 +160,9 @@ The results used in this README are already in `results/`.
 
 Dashboard:
 
+- Easiest: download `app/hotel_dashboard_team_esilv.html` and open it in a browser (data included, works offline).
+- Streamlit version:
+
 ```bash
 streamlit run app/app.py
 ```
@@ -152,8 +171,10 @@ streamlit run app/app.py
 
 ```
 app/app.py          Streamlit dashboard (reads results/)
+app/hotel_dashboard_team_esilv.html   same dashboard as one HTML file (data included)
+demo/               demo video
 data/               ids of the 300 sampled reviews and their topic labels
-docs/               proposal slides
+docs/               proposal, progress and final slides, final report (PDF)
 notebooks/          01 data, 02 topics, 03 impact/priorities/evaluation, 04 label evaluation (with outputs)
 results/            all tables used in the report and the dashboard
 ```
@@ -165,6 +186,7 @@ results/            all tables used in the report and the dashboard
 - The topic model learns from keyword labels, so it inherits some of their mistakes.
 - Points lost per topic are an association, not a causal effect.
 - Nationality is shown as a market view, not as a cultural profile.
+- The user test was designed but not run before the submission.
 
 ## AI use
 
