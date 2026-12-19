@@ -1,0 +1,22 @@
+Class Name,reviews,not_recommended,not_rec_rate,avg_rating,low_sample_flag
+Trend,118,30,0.2542,3.8390,
+Swim,330,68,0.2061,4.1667,
+Sweaters,1380,280,0.2029,4.1688,
+Dresses,6144,1196,0.1947,4.1392,
+Blouses,2983,577,0.1934,4.1428,
+Outerwear,319,60,0.1881,4.1818,
+Knits,4625,868,0.1877,4.1455,
+Pants,1350,226,0.1674,4.2615,
+Fine gauge,1058,177,0.1673,4.2372,
+Shorts,304,49,0.1612,4.2533,
+Skirts,903,143,0.1584,4.2292,
+Jackets,683,107,0.1567,4.2884,
+Legwear,158,23,0.1456,4.2468,
+Sleep,214,31,0.1449,4.2944,
+Intimates,147,21,0.1429,4.2789,
+Lounge,668,95,0.1422,4.3009,
+Layering,132,16,0.1212,4.3485,
+Jeans,1103,133,0.1206,4.3472,
+Chemises,1,0,0.0000,4.0000,< 50 reviews
+Casual bottoms,1,0,0.0000,4.0000,< 50 reviews
+Unknown,13,0,0.0000,5.0000,< 50 reviews

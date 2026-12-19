@@ -1,0 +1,7 @@
+# Pinned to the environment that trained and saved models/team_model.joblib
+# (Python 3.13.0). Load the model with the same scikit-learn version.
+scikit-learn==1.9.1
+scipy==1.18.1
+pandas==3.0.6
+numpy==2.5.4
+joblib==1.6.0

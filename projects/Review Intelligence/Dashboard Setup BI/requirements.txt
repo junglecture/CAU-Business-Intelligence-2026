@@ -1,0 +1,11 @@
+# Python 3.13 (the version the model was trained with; 3.12 also works).
+# Pins below match models/model_settings.json, so team_model.joblib loads reliably.
+scikit-learn==1.9.1
+scipy==1.18.1
+pandas==3.0.6
+numpy==2.5.4
+joblib==1.6.0
+# Dashboard
+streamlit>=1.40
+matplotlib==3.11.2
+seaborn==0.13.2

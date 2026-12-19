@@ -1,0 +1,4 @@
+,TP,FP,FN,TN,Accuracy,Precision,Recall,F1,Macro-F1
+Majority-class baseline,0,0,410,1854,0.8189,0.0000,0.0000,0.0000,0.4502
+TF-IDF + LR (threshold 0.5),257,44,153,1810,0.9130,0.8538,0.6268,0.7229,0.8357
+TF-IDF + LR (threshold 0.29),346,137,64,1717,0.9112,0.7164,0.8439,0.7749,0.8598
