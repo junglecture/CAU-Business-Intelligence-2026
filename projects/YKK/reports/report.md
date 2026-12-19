@@ -149,9 +149,10 @@ holiday flag.
   thinks in, and is not dominated by a few extreme days.
 - **Decision-matched metrics (v2).** Average error is not the decision. We
   also measure: the share of days flagged as quietest or busiest 20% that
-  really were; whether the 80% interval covers 80% of actual days; and the
-  rank correlation of days within each 14-day window, since the planner
-  orders days rather than reading levels.
+  really were — precision@K, with K the extreme fifth of each 14-day
+  window; whether the 80% interval covers 80% of actual days; and the rank
+  correlation of days within each window, since the planner orders days
+  rather than reading levels.
 - **Where it fails (v2).** MAE split by rain, freezing days, heat and
   holidays.
 
@@ -486,6 +487,18 @@ fortnight (the extreme-day hit rate and the rank correlation of section 3.3).
 And because it recommends rather than decides, the planner keeps the final
 say: the system narrows a choice of fourteen days to a few candidates, and
 the person accountable for the crews makes the call.
+
+### 6.1 Remaining risks and next steps
+
+Five risks survive this work, and each has a next step attached.
+
+| Risk | Next step |
+| --- | --- |
+| The model only beats B1 for about four days ahead; beyond that a real forecast is too uncertain (section 5). | A horizon-aware calendar: serve days 1–4 from the model and fall back to B1 from day 5. Not done here — it would mix two scales inside one 14-day ranking, so the flag thresholds and precision@K would have to be redefined first, and on our own numbers it gains only about 2.5% of MAE over a full fortnight against B1 alone (20,689 against 21,226). |
+| Rentals are not demand: a rider who finds an empty station is never counted, so the quietest days may be partly unmet demand. | Join station-level occupancy, so a station that sits empty can be told apart from a station nobody wanted. |
+| The flags compare a day to the whole past year, so 75.6% of test-year days fall outside the 85–115 band and the flag tracks the season (section 5). | Score each day against its own fortnight instead of the year. One line in `src/model.py`, but it changes the B→C contract, so it is not a last-day change. |
+| The model reads about 13,953 rentals a day too high, 28% of its MAE, because ridership has fallen since 2023 and there is no trend feature (section 5). | Retrain on a recent window — the last 12 months alone give MAE 13,070 — and validate it on a test year that does not overlap the fit. |
+| One city, no event data, and no district-level reporting of the gain. | Report the benefit district by district, so no neighbourhood is quietly skipped by the rebalancing schedule (section 4, H4). |
 
 ## 7. Ethics
 

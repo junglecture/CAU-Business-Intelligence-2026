@@ -109,7 +109,7 @@ git-ignored. Every result we claim is committed as a CSV under `reports/`.
 | To see | Open |
 | --- | --- |
 | The demo video — 95 s, captioned, no sound | [`reports/demo.mp4`](reports/demo.mp4) |
-| The final slides — 14 slides, with speaker notes | [`reports/slides.pptx`](reports/slides.pptx) · [PDF](reports/slides.pdf) |
+| The final slides — 16 slides, ~10 min, with speaker notes | [`reports/slides.pptx`](reports/slides.pptx) · [PDF](reports/slides.pdf) |
 | The full report | [`reports/report.md`](reports/report.md) |
 | The headline numbers, as the code produced them | [`reports/metrics.csv`](reports/metrics.csv) |
 | Purpose, limits, owner, when to stop trusting it | [`reports/model_card.md`](reports/model_card.md) |
@@ -149,12 +149,20 @@ trace is read or stored, so no person can be identified.
 
 ## Feedback reflection
 
-_One row per improvement asked for in the 25–27 November meeting, with its
-status._
+_One row per improvement asked for in the 25–27 November feedback meeting,
+with its status. Recorded at the 8 December checkpoint and closed since._
 
 | Asked | What we did | Status |
 | --- | --- | --- |
-| | | |
+| The demand index was unclear — what does `100` mean? | Every day now shows the expected rentals under the index, the page states that `100` is the mean of the last 365 days, and the legend gives both thresholds. | Done |
+| The calendar was hard to read on a projector | Dashboard colours throughout, every flag written as a word and not only a colour, and text contrast measured at 5.3:1 or better on all three flags. | Done |
+| Add a service scenario | One planning morning end to end — user need, system decision, user outcome — in `reports/report.md` §6 and on slide 15 of `reports/slides.pptx`. | Done |
+
+Source of the requests: the 25–27 November online meeting, recorded in the
+8 December checkpoint deck. The professor's 1 December review also asked every
+team to tie the service to a course concept, compare against an existing
+service or baseline, and state remaining risks and next steps — §6, §3.1 and
+§5 of the report, and slides 4, 10 and 16 of the deck.
 
 ## Contributions
 

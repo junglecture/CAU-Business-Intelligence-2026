@@ -5,3 +5,8 @@ __pycache__/
 .ipynb_checkpoints/
 .streamlit/
 issues.draft.md
+
+# The speaking notes live in the speaker notes of reports/slides.pptx,
+# never as a standalone file in the repository.
+reports/script.*
+.~lock.*#

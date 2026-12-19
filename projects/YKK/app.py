@@ -20,7 +20,8 @@ COLOUR = {
     "NORMAL": ("#f1f1f1", "#555555"),      # muted, so flagged days stand out
     "REINFORCE": ("#6b2b1b", "#f0a68e"),   # busy - add rebalancing
 }
-LABEL = {"MAINTAIN": "MAINTAIN", "NORMAL": "", "REINFORCE": "REINFORCE"}
+# A word on every day, so the flag survives a projector that washes out colour.
+LABEL = {"MAINTAIN": "MAINTAIN", "NORMAL": "NORMAL", "REINFORCE": "REINFORCE"}
 
 st.set_page_config(page_title="Seoul bike - 14-day plan", layout="wide")
 
@@ -92,9 +93,10 @@ def cell(row: pd.Series, note: str = "", outline: bool = False) -> None:
     # One line: a blank line inside the HTML would end it as Markdown.
     st.markdown(
         f'<div style="background:{bg};color:{fg};border-radius:8px;{ring}'
-        f'padding:10px;text-align:center;min-height:118px">'
+        f'padding:10px;text-align:center;min-height:134px">'
         f'<div style="font-size:12px;opacity:.75">{row["date"]:%a %d %b}</div>'
-        f'<div style="font-size:30px;font-weight:600;line-height:1.3">{row["index"]}</div>'
+        f'<div style="font-size:30px;font-weight:600;line-height:1.15">{row["index"]}</div>'
+        f'<div style="font-size:12px">{row["yhat"]:,} rentals</div>'
         f'<div style="font-size:11px;opacity:.75">80%: {row["lo80"]:,}–{row["hi80"]:,}</div>'
         f'<div style="font-size:11px;font-weight:600;margin-top:4px">{LABEL[row["flag"]]}</div>'
         f'{extra}</div>',
