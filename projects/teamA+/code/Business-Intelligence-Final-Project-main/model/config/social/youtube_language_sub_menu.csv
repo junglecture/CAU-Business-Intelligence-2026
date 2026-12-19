@@ -1,0 +1,127 @@
+﻿language_group,menu,sub,n,sub_ko
+기타·판별불가,esth,esth_facial,3,페이셜
+기타·판별불가,esth,esth_skin_care,1,피부관리
+기타·판별불가,hair,hair_cut,10,컷
+기타·판별불가,hair,hair_color,2,염색·탈색
+기타·판별불가,hair,hair_perm,1,펌
+기타·판별불가,hair,hair_styling,1,스타일링
+기타·판별불가,makeup,makeup_idol,2,아이돌·연예인 메이크업
+기타·판별불가,makeup,makeup_photo_event,2,촬영·행사
+기타·판별불가,nail,nail_gel_art,79,손 네일
+기타·판별불가,nail,nail_pedicure,3,페디큐어
+기타·판별불가,pc,pc_diagnosis,5,퍼스널컬러 진단
+기타·판별불가,pc,pc_tone,3,웜/쿨 톤
+기타·판별불가,spa,spa_headspa,6,헤드스파
+기타·판별불가,spa,spa_scalp,6,두피 케어
+기타·판별불가,spa,spa_body,1,바디스파
+베트남어,esth,esth_skin_care,13,피부관리
+베트남어,hair,hair_cut,45,컷
+베트남어,hair,hair_color,24,염색·탈색
+베트남어,hair,hair_perm,8,펌
+베트남어,makeup,makeup_photo_event,17,촬영·행사
+베트남어,makeup,makeup_lesson,4,레슨·배우기
+베트남어,makeup,makeup_idol,2,아이돌·연예인 메이크업
+베트남어,nail,nail_gel_art,54,손 네일
+베트남어,nail,nail_lash,1,속눈썹
+베트남어,nail,nail_pedicure,1,페디큐어
+베트남어,pc,pc_diagnosis,31,퍼스널컬러 진단
+베트남어,pc,pc_tone,19,웜/쿨 톤
+베트남어,spa,spa_scalp,2,두피 케어
+영어,esth,esth_facial,44,페이셜
+영어,esth,esth_skin_care,10,피부관리
+영어,esth,esth_face_massage,3,얼굴 마사지
+영어,hair,hair_cut,235,컷
+영어,hair,hair_color,78,염색·탈색
+영어,hair,hair_perm,30,펌
+영어,hair,hair_treatment,19,관리(클리닉)
+영어,hair,hair_styling,6,스타일링
+영어,hair,hair_straight,1,매직·스트레이트
+영어,makeup,makeup_idol,22,아이돌·연예인 메이크업
+영어,makeup,makeup_lesson,13,레슨·배우기
+영어,makeup,makeup_photo_event,7,촬영·행사
+영어,nail,nail_gel_art,1160,손 네일
+영어,nail,nail_pedicure,26,페디큐어
+영어,nail,nail_lash,3,속눈썹
+영어,pc,pc_diagnosis,315,퍼스널컬러 진단
+영어,pc,pc_tone,70,웜/쿨 톤
+영어,pc,pc_body_face_image,1,골격·얼굴형·이미지
+영어,spa,spa_scalp,246,두피 케어
+영어,spa,spa_headspa,66,헤드스파
+영어,spa,spa_body,12,바디스파
+영어,spa,spa_foot,4,풋스파
+영어,spa,spa_scrub,1,세신
+인도네시아·말레이어,esth,esth_facial,1,페이셜
+인도네시아·말레이어,esth,esth_skin_care,1,피부관리
+인도네시아·말레이어,hair,hair_cut,10,컷
+인도네시아·말레이어,hair,hair_color,4,염색·탈색
+인도네시아·말레이어,hair,hair_styling,2,스타일링
+인도네시아·말레이어,hair,hair_perm,1,펌
+인도네시아·말레이어,hair,hair_treatment,1,관리(클리닉)
+인도네시아·말레이어,makeup,makeup_idol,22,아이돌·연예인 메이크업
+인도네시아·말레이어,makeup,makeup_photo_event,3,촬영·행사
+인도네시아·말레이어,nail,nail_gel_art,5,손 네일
+인도네시아·말레이어,pc,pc_diagnosis,45,퍼스널컬러 진단
+인도네시아·말레이어,pc,pc_tone,14,웜/쿨 톤
+인도네시아·말레이어,spa,spa_headspa,3,헤드스파
+인도네시아·말레이어,spa,spa_scalp,3,두피 케어
+일본어,esth,esth_skin_care,12,피부관리
+일본어,esth,esth_face_massage,6,얼굴 마사지
+일본어,esth,esth_facial,5,페이셜
+일본어,hair,hair_cut,52,컷
+일본어,hair,hair_color,25,염색·탈색
+일본어,hair,hair_perm,19,펌
+일본어,hair,hair_straight,17,매직·스트레이트
+일본어,hair,hair_styling,13,스타일링
+일본어,hair,hair_treatment,3,관리(클리닉)
+일본어,makeup,makeup_idol,74,아이돌·연예인 메이크업
+일본어,makeup,makeup_photo_event,7,촬영·행사
+일본어,makeup,makeup_lesson,1,레슨·배우기
+일본어,nail,nail_gel_art,281,손 네일
+일본어,nail,nail_pedicure,3,페디큐어
+일본어,nail,nail_lash,1,속눈썹
+일본어,pc,pc_tone,515,웜/쿨 톤
+일본어,pc,pc_diagnosis,146,퍼스널컬러 진단
+일본어,pc,pc_body_face_image,41,골격·얼굴형·이미지
+일본어,spa,spa_scalp,19,두피 케어
+일본어,spa,spa_headspa,17,헤드스파
+중국어 간체,esth,esth_skin_care,2,피부관리
+중국어 간체,hair,hair_cut,10,컷
+중국어 간체,hair,hair_color,3,염색·탈색
+중국어 간체,hair,hair_styling,2,스타일링
+중국어 간체,hair,hair_perm,1,펌
+중국어 간체,makeup,makeup_photo_event,8,촬영·행사
+중국어 간체,makeup,makeup_idol,1,아이돌·연예인 메이크업
+중국어 간체,nail,nail_gel_art,17,손 네일
+중국어 간체,pc,pc_diagnosis,4,퍼스널컬러 진단
+중국어 간체,spa,spa_body,1,바디스파
+중국어 번체,esth,esth_skin_care,2,피부관리
+중국어 번체,esth,esth_face_massage,1,얼굴 마사지
+중국어 번체,hair,hair_styling,7,스타일링
+중국어 번체,hair,hair_cut,6,컷
+중국어 번체,hair,hair_color,1,염색·탈색
+중국어 번체,makeup,makeup_photo_event,30,촬영·행사
+중국어 번체,makeup,makeup_idol,4,아이돌·연예인 메이크업
+중국어 번체,makeup,makeup_lesson,4,레슨·배우기
+중국어 번체,nail,nail_gel_art,32,손 네일
+중국어 번체,nail,nail_lash,1,속눈썹
+중국어 번체,pc,pc_diagnosis,17,퍼스널컬러 진단
+중국어 번체,pc,pc_tone,10,웜/쿨 톤
+중국어 번체,pc,pc_body_face_image,1,골격·얼굴형·이미지
+중국어 번체,spa,spa_scalp,11,두피 케어
+중국어 번체,spa,spa_foot,1,풋스파
+타갈로그어,hair,hair_cut,1,컷
+타갈로그어,nail,nail_gel_art,4,손 네일
+타갈로그어,pc,pc_diagnosis,1,퍼스널컬러 진단
+태국어,esth,esth_facial,2,페이셜
+태국어,esth,esth_skin_care,1,피부관리
+태국어,hair,hair_cut,43,컷
+태국어,hair,hair_color,24,염색·탈색
+태국어,hair,hair_perm,2,펌
+태국어,hair,hair_straight,2,매직·스트레이트
+태국어,makeup,makeup_lesson,17,레슨·배우기
+태국어,makeup,makeup_idol,4,아이돌·연예인 메이크업
+태국어,makeup,makeup_photo_event,2,촬영·행사
+태국어,nail,nail_gel_art,164,손 네일
+태국어,pc,pc_diagnosis,11,퍼스널컬러 진단
+태국어,pc,pc_tone,3,웜/쿨 톤
+태국어,spa,spa_body,1,바디스파

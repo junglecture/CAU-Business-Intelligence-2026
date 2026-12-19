@@ -1,0 +1,499 @@
+﻿라벨,언어,키워드,종류
+hair,en,hair salon,core
+hair,en,haircut,core
+hair,en,hair cut,core
+hair,en,hairdresser,core
+hair,en,hair stylist,core
+hair,en,perm,core
+hair,en,hair color,core
+hair,en,hair colour,core
+hair,en,hair dye,core
+hair,en,balayage,core
+hair,en,hairstyle,core
+hair,en,hush cut,core
+hair,en,c-curl,core
+hair,en,s-curl,core
+hair,en,layered cut,core
+hair,en,korean perm,core
+hair,en,down perm,core
+hair,en,digital perm,core
+hair,en,hair clinic,core
+hair,en,hair treatment,core
+hair,en,hair extension,core
+hair,en,bangs,match
+hair,en,bleach,match
+hair,en,blowout,match
+hair,en,dyed,match
+hair,en,trim,match
+hair,en,highlights,match
+hair,ja,美容室,core
+hair,ja,美容院,core
+hair,ja,ヘアサロン,core
+hair,ja,パーマ,core
+hair,ja,ヘアカラー,core
+hair,ja,縮毛矯正,core
+hair,ja,髪型,core
+hair,ja,ヘアスタイル,core
+hair,ja,美容師,core
+hair,ja,レイヤーカット,core
+hair,ja,韓国パーマ,core
+hair,ja,ストレートパーマ,core
+hair,ja,ヘアセット,core
+hair,ja,カット,match
+hair,ja,前髪,match
+hair,ja,ブリーチ,match
+hair,ja,カラーリング,match
+hair,zh-Hant,剪髮,core
+hair,zh-Hant,燙髮,core
+hair,zh-Hant,染髮,core
+hair,zh-Hant,髮廊,core
+hair,zh-Hant,美髮,core
+hair,zh-Hant,髮型,core
+hair,zh-Hant,護髮,core
+hair,zh-Hant,髮型師,core
+hair,zh-Hant,漂髮,core
+hair,zh-Hant,瀏海,match
+hair,zh-Hant,頭髮,match
+hair,zh-Hans,剪发,core
+hair,zh-Hans,烫发,core
+hair,zh-Hans,染发,core
+hair,zh-Hans,理发,core
+hair,zh-Hans,美发,core
+hair,zh-Hans,发型,core
+hair,zh-Hans,护发,core
+hair,zh-Hans,发型师,core
+hair,zh-Hans,漂发,core
+hair,zh-Hans,刘海,match
+hair,zh-Hans,头发,match
+hair,th,ตัดผม,core
+hair,th,ทำผม,core
+hair,th,ดัดผม,core
+hair,th,ทำสีผม,core
+hair,th,ย้อมผม,core
+hair,th,ร้านทำผม,core
+hair,th,ทรงผม,core
+hair,th,ยืดผม,core
+hair,th,หน้าม้า,match
+hair,th,สีผม,match
+hair,vi,cắt tóc,core
+hair,vi,uốn tóc,core
+hair,vi,nhuộm tóc,core
+hair,vi,làm tóc,core
+hair,vi,tiệm tóc,core
+hair,vi,salon tóc,core
+hair,vi,kiểu tóc,core
+hair,vi,duỗi tóc,core
+hair,vi,tẩy tóc,core
+hair,vi,tóc mái,match
+hair,vi,tóc,match
+hair,id,potong rambut,core
+hair,id,keriting rambut,core
+hair,id,cat rambut,core
+hair,id,warna rambut,core
+hair,id,salon rambut,core
+hair,id,gaya rambut,core
+hair,id,model rambut,core
+hair,id,smoothing,core
+hair,id,rebonding,core
+hair,id,poni,match
+hair,id,rambut,match
+spa,en,head spa,core
+spa,en,headspa,core
+spa,en,scalp care,core
+spa,en,scalp treatment,core
+spa,en,scalp scaling,core
+spa,en,scalp massage,core
+spa,en,head massage,core
+spa,en,scalp spa,core
+spa,en,foot spa,core
+spa,en,foot massage,core
+spa,en,foot reflexology,core
+spa,en,reflexology,core
+spa,en,body spa,core
+spa,en,body massage,core
+spa,en,full body massage,core
+spa,en,aroma massage,core
+spa,en,massage,match
+spa,en,spa,match
+spa,en,scalp,match
+spa,ja,ヘッドスパ,core
+spa,ja,頭皮ケア,core
+spa,ja,頭皮マッサージ,core
+spa,ja,スカルプケア,core
+spa,ja,ドライヘッドスパ,core
+spa,ja,フットスパ,core
+spa,ja,足つぼ,core
+spa,ja,足湯,core
+spa,ja,フットマッサージ,core
+spa,ja,ボディスパ,core
+spa,ja,ボディケア,core
+spa,ja,全身マッサージ,core
+spa,ja,アロママッサージ,core
+spa,ja,あかすり,core
+spa,ja,マッサージ,match
+spa,ja,スパ,match
+spa,ja,頭皮,match
+spa,zh-Hant,頭皮護理,core
+spa,zh-Hant,頭皮SPA,core
+spa,zh-Hant,頭療,core
+spa,zh-Hant,頭部按摩,core
+spa,zh-Hant,頭皮按摩,core
+spa,zh-Hant,頭皮清潔,core
+spa,zh-Hant,足部按摩,core
+spa,zh-Hant,足療,core
+spa,zh-Hant,泡腳,core
+spa,zh-Hant,足浴,core
+spa,zh-Hant,腳底按摩,core
+spa,zh-Hant,身體SPA,core
+spa,zh-Hant,全身按摩,core
+spa,zh-Hant,精油按摩,core
+spa,zh-Hant,搓澡,core
+spa,zh-Hant,按摩,match
+spa,zh-Hant,SPA,match
+spa,zh-Hant,洗頭,match
+spa,zh-Hans,头皮护理,core
+spa,zh-Hans,头皮spa,core
+spa,zh-Hans,头疗,core
+spa,zh-Hans,头部按摩,core
+spa,zh-Hans,头皮按摩,core
+spa,zh-Hans,头皮清洁,core
+spa,zh-Hans,足疗,core
+spa,zh-Hans,足部按摩,core
+spa,zh-Hans,泡脚,core
+spa,zh-Hans,足浴,core
+spa,zh-Hans,脚底按摩,core
+spa,zh-Hans,身体spa,core
+spa,zh-Hans,全身按摩,core
+spa,zh-Hans,精油按摩,core
+spa,zh-Hans,搓澡,core
+spa,zh-Hans,按摩,match
+spa,zh-Hans,spa,match
+spa,zh-Hans,洗头,match
+spa,th,เฮดสปา,core
+spa,th,สปาหัว,core
+spa,th,นวดหัว,core
+spa,th,ดูแลหนังศีรษะ,core
+spa,th,นวดศีรษะ,core
+spa,th,นวดเท้า,core
+spa,th,สปาเท้า,core
+spa,th,แช่เท้า,core
+spa,th,สปาตัว,core
+spa,th,นวดตัว,core
+spa,th,นวดน้ำมัน,core
+spa,th,นวดอโรมา,core
+spa,th,ขัดตัว,core
+spa,th,นวด,match
+spa,th,สปา,match
+spa,th,หนังศีรษะ,match
+spa,vi,head spa,core
+spa,vi,gội đầu dưỡng sinh,core
+spa,vi,chăm sóc da đầu,core
+spa,vi,massage đầu,core
+spa,vi,mát xa đầu,core
+spa,vi,massage chân,core
+spa,vi,spa chân,core
+spa,vi,ngâm chân,core
+spa,vi,massage body,core
+spa,vi,spa body,core
+spa,vi,massage toàn thân,core
+spa,vi,gội đầu,match
+spa,vi,massage,match
+spa,vi,mát xa,match
+spa,vi,spa,match
+spa,id,head spa,core
+spa,id,creambath,core
+spa,id,perawatan kulit kepala,core
+spa,id,pijat kepala,core
+spa,id,pijat kaki,core
+spa,id,refleksi,core
+spa,id,spa kaki,core
+spa,id,rendam kaki,core
+spa,id,spa badan,core
+spa,id,pijat badan,core
+spa,id,lulur,core
+spa,id,pijat,match
+spa,id,spa,match
+spa,id,kulit kepala,match
+esth,en,skin management,core
+esth,en,skin care center,core
+esth,en,aqua peel,core
+esth,en,hydrafacial,core
+esth,en,esthetic,core
+esth,en,face massage,core
+esth,en,facial massage,core
+esth,en,pore care,core
+esth,en,facial,match
+esth,en,pores,match
+esth,en,glass skin,match
+esth,ja,エステ,core
+esth,ja,フェイシャル,core
+esth,ja,肌管理,core
+esth,ja,皮膚管理,core
+esth,ja,韓国エステ,core
+esth,ja,毛穴ケア,core
+esth,ja,アクアピール,core
+esth,ja,小顔マッサージ,core
+esth,ja,毛穴,match
+esth,ja,美肌,match
+esth,ja,小顔,match
+esth,zh-Hant,皮膚管理,core
+esth,zh-Hant,臉部護理,core
+esth,zh-Hant,做臉,core
+esth,zh-Hant,美容護膚,core
+esth,zh-Hant,護膚療程,core
+esth,zh-Hant,臉部按摩,core
+esth,zh-Hant,毛孔,match
+esth,zh-Hant,小臉,match
+esth,zh-Hans,皮肤管理,core
+esth,zh-Hans,面部护理,core
+esth,zh-Hans,做脸,core
+esth,zh-Hans,护肤疗程,core
+esth,zh-Hans,脸部按摩,core
+esth,zh-Hans,面部按摩,core
+esth,zh-Hans,毛孔,match
+esth,zh-Hans,小脸,match
+esth,th,ทำหน้า,core
+esth,th,ดูแลผิวหน้า,core
+esth,th,ทรีทเมนต์หน้า,core
+esth,th,เฟเชียล,core
+esth,th,นวดหน้า,core
+esth,th,รูขุมขน,match
+esth,th,ผิวหน้า,match
+esth,vi,chăm sóc da mặt,core
+esth,vi,làm da mặt,core
+esth,vi,facial,core
+esth,vi,massage mặt,core
+esth,vi,spa da mặt,core
+esth,vi,chăm sóc da,match
+esth,vi,lỗ chân lông,match
+esth,id,facial,core
+esth,id,perawatan wajah,core
+esth,id,pijat wajah,core
+esth,id,perawatan kulit,match
+esth,id,pori-pori,match
+makeup,en,makeup artist,core
+makeup,en,makeup class,core
+makeup,en,makeup lesson,core
+makeup,en,idol makeup,core
+makeup,en,k-pop makeup,core
+makeup,en,kpop makeup,core
+makeup,en,makeover,core
+makeup,en,makeup,match
+makeup,en,make up,match
+makeup,en,make-up,match
+makeup,ja,アイドルメイク,core
+makeup,ja,メイクレッスン,core
+makeup,ja,メイク体験,core
+makeup,ja,メイクアップ,core
+makeup,ja,ヘアメイク,core
+makeup,ja,メイク,match
+makeup,ja,化粧,match
+makeup,zh-Hant,偶像妝,core
+makeup,zh-Hant,化妝師,core
+makeup,zh-Hant,妝髮,core
+makeup,zh-Hant,化妝體驗,core
+makeup,zh-Hant,化妝,match
+makeup,zh-Hant,妝容,match
+makeup,zh-Hant,彩妝,match
+makeup,zh-Hant,韓妝,match
+makeup,zh-Hans,爱豆妆,core
+makeup,zh-Hans,偶像妆,core
+makeup,zh-Hans,化妆师,core
+makeup,zh-Hans,妆发,core
+makeup,zh-Hans,化妆体验,core
+makeup,zh-Hans,化妆,match
+makeup,zh-Hans,妆容,match
+makeup,zh-Hans,彩妆,match
+makeup,zh-Hans,韩妆,match
+makeup,th,แต่งหน้าไอดอล,core
+makeup,th,ช่างแต่งหน้า,core
+makeup,th,คลาสแต่งหน้า,core
+makeup,th,แต่งหน้า,match
+makeup,th,เมคอัพ,match
+makeup,th,เมกอัพ,match
+makeup,vi,trang điểm idol,core
+makeup,vi,thợ trang điểm,core
+makeup,vi,học trang điểm,core
+makeup,vi,trang điểm,match
+makeup,vi,makeup,match
+makeup,vi,make up,match
+makeup,id,makeup idol,core
+makeup,id,makeup artist,core
+makeup,id,kelas makeup,core
+makeup,id,makeup,match
+makeup,id,make up,match
+makeup,id,riasan,match
+makeup,id,merias,match
+pc,en,personal color,core
+pc,en,personal colour,core
+pc,en,color analysis,core
+pc,en,colour analysis,core
+pc,en,color test,core
+pc,en,seasonal color,core
+pc,en,spring warm,core
+pc,en,summer cool,core
+pc,en,autumn warm,core
+pc,en,winter cool,core
+pc,en,color draping,core
+pc,en,image consulting,core
+pc,en,warm tone,match
+pc,en,cool tone,match
+pc,en,undertone,match
+pc,en,draping,match
+pc,ja,パーソナルカラー,core
+pc,ja,カラー診断,core
+pc,ja,イエベ,core
+pc,ja,ブルベ,core
+pc,ja,骨格診断,core
+pc,ja,顔タイプ診断,core
+pc,ja,ドレーピング,core
+pc,ja,春タイプ,match
+pc,ja,夏タイプ,match
+pc,ja,秋タイプ,match
+pc,ja,冬タイプ,match
+pc,zh-Hant,個人色彩,core
+pc,zh-Hant,色彩診斷,core
+pc,zh-Hant,色彩分析,core
+pc,zh-Hant,形象諮詢,core
+pc,zh-Hant,冷色調,match
+pc,zh-Hant,暖色調,match
+pc,zh-Hant,冷皮,match
+pc,zh-Hant,暖皮,match
+pc,zh-Hant,季型,match
+pc,zh-Hans,个人色彩,core
+pc,zh-Hans,色彩诊断,core
+pc,zh-Hans,色彩分析,core
+pc,zh-Hans,形象咨询,core
+pc,zh-Hans,冷色调,match
+pc,zh-Hans,暖色调,match
+pc,zh-Hans,冷皮,match
+pc,zh-Hans,暖皮,match
+pc,zh-Hans,季型,match
+pc,th,personal color,core
+pc,th,วิเคราะห์สีผิว,core
+pc,th,หาโทนสีผิว,core
+pc,th,โทนสีผิว,match
+pc,th,ผิวโทนเย็น,match
+pc,th,ผิวโทนอุ่น,match
+pc,vi,personal color,core
+pc,vi,màu sắc cá nhân,core
+pc,vi,phân tích màu,core
+pc,vi,tìm tông màu,core
+pc,vi,tông da,match
+pc,vi,tone lạnh,match
+pc,vi,tone ấm,match
+pc,id,personal color,core
+pc,id,analisis warna,core
+pc,id,tes warna kulit,core
+pc,id,undertone,match
+pc,id,warna kulit,match
+nail,en,nail salon,core
+nail,en,nail art,core
+nail,en,manicure,core
+nail,en,pedicure,core
+nail,en,gel nail,core
+nail,en,gel nails,core
+nail,en,eyelash extension,core
+nail,en,lash extension,core
+nail,en,lash lift,core
+nail,en,nails,match
+nail,en,nail,match
+nail,ja,ネイルサロン,core
+nail,ja,ジェルネイル,core
+nail,ja,ネイル,core
+nail,ja,マニキュア,core
+nail,ja,ペディキュア,core
+nail,ja,まつエク,core
+nail,ja,まつげパーマ,core
+nail,ja,爪,match
+nail,zh-Hant,美甲,core
+nail,zh-Hant,光療,core
+nail,zh-Hant,凝膠甲,core
+nail,zh-Hant,美睫,core
+nail,zh-Hant,接睫毛,core
+nail,zh-Hant,指甲,match
+nail,zh-Hans,美甲,core
+nail,zh-Hans,光疗,core
+nail,zh-Hans,美睫,core
+nail,zh-Hans,接睫毛,core
+nail,zh-Hans,指甲,match
+nail,th,ทำเล็บ,core
+nail,th,เล็บเจล,core
+nail,th,ต่อขนตา,core
+nail,th,เล็บ,match
+nail,vi,làm nail,core
+nail,vi,làm móng,core
+nail,vi,sơn móng,core
+nail,vi,nối mi,core
+nail,vi,uốn mi,core
+nail,vi,nail,match
+nail,vi,móng tay,match
+nail,id,nail art,core
+nail,id,nail salon,core
+nail,id,manikur,core
+nail,id,pedikur,core
+nail,id,sambung bulu mata,core
+nail,id,eyelash extension,core
+nail,id,kuku,match
+medical,en,dermatology,core
+medical,en,dermatologist,core
+medical,en,botox,core
+medical,en,filler,core
+medical,en,rejuran,core
+medical,en,skin booster,core
+medical,en,ulthera,core
+medical,en,thermage,core
+medical,en,plastic surgery,core
+medical,en,potenza,core
+medical,en,laser treatment,core
+medical,en,laser,match
+medical,en,surgery,match
+medical,en,injection,match
+medical,ja,皮膚科,core
+medical,ja,美容皮膚科,core
+medical,ja,ボトックス,core
+medical,ja,ヒアルロン酸,core
+medical,ja,リジュラン,core
+medical,ja,整形,core
+medical,ja,ポテンツァ,core
+medical,ja,水光注射,core
+medical,ja,レーザー,core
+medical,ja,ピコ,match
+medical,ja,注射,match
+medical,zh-Hant,皮膚科,core
+medical,zh-Hant,醫美,core
+medical,zh-Hant,雷射,core
+medical,zh-Hant,肉毒,core
+medical,zh-Hant,玻尿酸,core
+medical,zh-Hant,整形,core
+medical,zh-Hant,水光針,core
+medical,zh-Hant,皮秒,core
+medical,zh-Hant,注射,match
+medical,zh-Hans,皮肤科,core
+medical,zh-Hans,医美,core
+medical,zh-Hans,激光,core
+medical,zh-Hans,肉毒,core
+medical,zh-Hans,玻尿酸,core
+medical,zh-Hans,整形,core
+medical,zh-Hans,水光针,core
+medical,zh-Hans,皮秒,core
+medical,zh-Hans,注射,match
+medical,th,คลินิกผิวหนัง,core
+medical,th,เลเซอร์,core
+medical,th,โบท็อกซ์,core
+medical,th,ฟิลเลอร์,core
+medical,th,ศัลยกรรม,core
+medical,th,ฉีด,match
+medical,vi,da liễu,core
+medical,vi,laser,core
+medical,vi,botox,core
+medical,vi,filler,core
+medical,vi,phẫu thuật thẩm mỹ,core
+medical,vi,tiêm,match
+medical,id,dermatologi,core
+medical,id,klinik kulit,core
+medical,id,botox,core
+medical,id,filler,core
+medical,id,operasi plastik,core
+medical,id,laser,core
+medical,id,suntik,match

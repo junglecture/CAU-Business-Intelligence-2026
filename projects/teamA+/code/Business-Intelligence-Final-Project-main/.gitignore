@@ -1,0 +1,17 @@
+# 팀 내부 자료 (재배포 금지 / 서비스 데이터)
+data/private/
+KBeauty_PublicEvidence*/
+*.zip
+WVS_*.csv
+youtube_comments*.csv
+
+# 결과물
+outputs/
+
+# 파이썬
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,3 @@
+prior,data_type,file,note
+public_fallback,public,model/config/popularity_public_fallback.csv,공개 수치 + 가정 (hair 56% / pc 21% / spa 14% / 나머지 3%씩). 확정 사항 2번에 맞는 사전값
+service_korea,service,model/config/popularity_service_korea.csv (저장소 밖),서비스 한국인 클릭 비율. 확정 사항 2번(사전값은 공개 데이터로만)을 바꾸는 값이라 팀 결정 전에는 참고 결과로만 보고

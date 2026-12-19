@@ -1,0 +1,2 @@
+# Only for the embedding rows of scripts/train_classifier.py (CPU is enough).
+sentence-transformers>=3.0

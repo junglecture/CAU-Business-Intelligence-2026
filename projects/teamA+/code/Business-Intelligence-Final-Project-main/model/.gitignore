@@ -1,0 +1,10 @@
+# Team-internal data: never commit (YouTube comments, service clicks, public bundle).
+# Put the bundles here locally:
+#   model/data/KBeauty_PublicEvidence_v3/
+#   model/data/KBeauty_labeling_final/
+#   model/data/service/
+data
+# Service numbers (Korean users' click shares). Shared privately, not in the repo.
+config/popularity_service_korea.csv
+outputs/
+__pycache__/

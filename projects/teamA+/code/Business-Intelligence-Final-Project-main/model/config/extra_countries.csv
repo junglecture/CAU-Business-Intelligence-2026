@@ -1,0 +1,2 @@
+국가,ISO3,hofstede_code,country,pdi,idv,mas,uai,lto,ivr,비고
+네덜란드,NLD,NET,Netherlands,38,80,14,53,67,68,"공개 뷰티 통계가 전혀 없는 나라의 예시로 추가. 점수는 번들 4_reference/hofstede_6d_2015.csv의 NET 행. 뷰티·의료 공개 통계 없음 (문화 점수만으로 이웃을 찾음)"

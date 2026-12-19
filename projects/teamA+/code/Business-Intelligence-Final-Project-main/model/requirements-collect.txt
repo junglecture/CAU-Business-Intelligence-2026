@@ -1,0 +1,2 @@
+# Only for scripts/collect_youtube.py (language detection of new comments).
+langdetect>=1.0.9
