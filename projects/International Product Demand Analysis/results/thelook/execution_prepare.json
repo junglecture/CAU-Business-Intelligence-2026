@@ -1,0 +1,9 @@
+{
+  "command": "python -m scripts.prepare_data --dataset thelook --local-source <local-source>",
+  "started_at_utc": "2026-12-07T05:38:08.666161+00:00",
+  "dataset_id": "thelook",
+  "exit_code": 0,
+  "outcome": "available",
+  "runtime_seconds": 49.34130099997856,
+  "finished_at_utc": "2026-12-07T05:38:58.007556+00:00"
+}

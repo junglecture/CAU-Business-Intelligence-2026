@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-07T12:14:52.093434+00:00",
+  "dataset_id": "uci",
+  "origin_id": "UCI-1",
+  "country": "France",
+  "manual_hit_numerator": 19,
+  "manual_order_denominator": 46,
+  "manual_hit_rate": 0.41304347826086957,
+  "stored_hit_rate": 0.41304347826086957,
+  "manual_check": "Direct set intersections over every target basket; no evaluation helper used",
+  "export_rows": 10,
+  "export_sha256": "cab711815200579effe414c4ab05256c2a93454d257e929851d88ab17a8d949d",
+  "export_matches_source": true,
+  "hybrid_refit_reproduced": true,
+  "future_mutation_preserves_fit_input": true,
+  "source_checksum": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa"
+}

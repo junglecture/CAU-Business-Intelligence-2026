@@ -1,0 +1,12 @@
+{
+  "full_rows": 14182682,
+  "published_rows": 578461,
+  "anchor_contexts": 24219,
+  "rules_per_anchor_limit": 30,
+  "full_sha256": "c461aee02a3389675aaca5ff1f272475706e29f621a1fe48d52e03953b313887",
+  "published_sha256": "f2f6fe6b771ac017cc5512e03aa8c8daea18a97db9e8b881803dacad48c87316",
+  "full_table": "results/private/uci/associations_full.parquet",
+  "evaluation_changed": false,
+  "top5_predictions_preserved": true,
+  "publication_rule": "Exact confidence/lift/count/product-id top-30 per historical origin, market and anchor; all eligible anchors retained."
+}

@@ -1,0 +1,22 @@
+{
+  "attempts": [
+    {
+      "status": "stopped_for_output_equivalent_optimization",
+      "recorded_at": "2026-12-07T05:53:25.169779+00:00",
+      "stage": "test",
+      "result_artifacts_written": false,
+      "test_results_inspected": false,
+      "reason": "Vectorized eligible-item filtering replaces full-catalog Python loops; rankings, parameters and targets unchanged.",
+      "commit": "d785bad",
+      "regression_tests": "75 passed in 4.29 seconds; restart all origins."
+    },
+    {
+      "status": "stopped_for_output_equivalent_optimization",
+      "recorded_at": "2026-12-07T05:56:33.095654+00:00",
+      "stage": "test",
+      "result_artifacts_written": false,
+      "test_results_inspected": false,
+      "reason": "Cache fixed personal global/local/customer score ordering across budgets and repeat/novel tasks. Scores, eligibility, rankings and targets unchanged."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-07T12:15:19.793273+00:00",
+  "dataset_id": "thelook",
+  "origin_id": "THELOOK-1",
+  "country": "France",
+  "manual_hit_numerator": 0,
+  "manual_order_denominator": 126,
+  "manual_hit_rate": 0.0,
+  "stored_hit_rate": 0.0,
+  "manual_check": "Direct set intersections over every target basket; no evaluation helper used",
+  "export_rows": 10,
+  "export_sha256": "5f448e8bc45fb584564848e5ab641a537e2e8f013ab1297c29b5a6b8c99cd330",
+  "export_matches_source": true,
+  "hybrid_refit_reproduced": true,
+  "future_mutation_preserves_fit_input": true,
+  "source_checksum": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa"
+}

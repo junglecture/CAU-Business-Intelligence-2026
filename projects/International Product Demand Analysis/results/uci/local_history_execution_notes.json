@@ -1,0 +1,14 @@
+{
+  "dataset_id": "uci",
+  "resumptions": [
+    {
+      "recorded_at": "2026-12-07T06:51:27.419319+00:00",
+      "completed_cells_preserved": 5,
+      "reason": "Increase parallelism within the available-memory guard; atomic checkpoint retained.",
+      "sample_sizes_or_seeds_reduced": false,
+      "requested_workers": 2,
+      "actual_workers": 2,
+      "prior_invocation_status": "Interrupted for a resource change; completed checkpoint cells preserved."
+    }
+  ]
+}

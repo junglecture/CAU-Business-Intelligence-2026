@@ -1,0 +1,36 @@
+{
+  "requested_workers": 5,
+  "actual_workers": 4,
+  "available_bytes_at_start": 4336594944,
+  "reserved_bytes_per_worker": 1073741824,
+  "feasible_remaining_cells": 375,
+  "infeasible_cells": 0,
+  "sizes": [
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "sampling_reduced": false,
+  "observed_worker_peak_bytes": [
+    571035648,
+    571822080,
+    575098880,
+    575275008
+  ],
+  "memory_observed_at": "2026-12-07T10:23:15.216439+00:00",
+  "memory_observation_scope": "Peak working sets of all active workers, observed during this invocation; not a whole-machine maximum."
+}

@@ -1,0 +1,10 @@
+{
+  "dataset_id": "uci",
+  "exit_code": 0,
+  "command": "python -m scripts.association_fallbacks --dataset uci",
+  "runtime_seconds": 67.54523609997705,
+  "completed_at": "2026-12-07T07:53:24.817679+00:00",
+  "rules_source_sha256": "f2f6fe6b771ac017cc5512e03aa8c8daea18a97db9e8b881803dacad48c87316",
+  "exact_top5_preserved": true,
+  "definition": "All target markets; baskets need two distinct items and at least one historical anchor. Unseen hidden targets retained. Anchor metrics averaged within basket."
+}

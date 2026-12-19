@@ -1,0 +1,21 @@
+{
+  "dataset_id": "thelook",
+  "command": "python -m scripts.audit_secondary_tasks --dataset thelook",
+  "completed_at": "2026-12-07T12:07:11.318794+00:00",
+  "runtime_seconds": 133.13446219998877,
+  "status": "passed",
+  "personalized_aggregate_rows_checked": 108,
+  "separate_task_denominators_verified": true,
+  "raw_delivered_lines_reconstructed": 63841,
+  "raw_delivered_orders_reconstructed": 43884,
+  "independent_max_availability_time_matches": true,
+  "final_status_or_returns_used": false,
+  "implementation_sha256": "556455c84127df287e749dd2adaf112643cee76ff3398d3677905b9895ee45f0",
+  "canonical_sha256": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+  "personalized_evaluation_sha256": "c3aa58689abc51442fd5d3a3761e9cf110f6e0fbdf9b8642220522d88ee24366",
+  "fitted_model_sources": {
+    "src/recommendations/models.py": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392",
+    "src/analytics/demand.py": "14f4e9ca30282ad5f851ab008eda782d419678c770809bae88305de974c3048c",
+    "src/common.py": "4864dcbaa3f5f20c76ff8a07d17d031c3cb1c194286f4f38665592ce22743c9b"
+  }
+}

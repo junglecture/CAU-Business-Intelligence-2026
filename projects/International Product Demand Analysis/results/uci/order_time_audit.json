@@ -1,0 +1,19 @@
+{
+  "dataset_id": "uci",
+  "canonical_orders": 39516,
+  "source_invoice_ranges_checked": 39516,
+  "invoice_ranges_with_several_timestamps": 82,
+  "boundaries_crossed": {
+    "2009-12-01": 0,
+    "2010-12-01": 0,
+    "2011-02-01": 0,
+    "2011-04-01": 0,
+    "2011-06-01": 0,
+    "2011-08-01": 0,
+    "2011-10-01": 0,
+    "2011-12-01": 0
+  },
+  "all_orders_stay_within_origin_partitions": true,
+  "audit_scope": "Original timestamps of every source line belonging to a retained invoice, including excluded lines; this conservatively bounds the valid-purchase timestamp range.",
+  "canonical_rule": "Earliest timestamp within the complete stable order key; original-time ranges do not cross any experimental boundary."
+}

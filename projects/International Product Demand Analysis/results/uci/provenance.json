@@ -1,0 +1,81 @@
+{
+  "dataset_id": "uci",
+  "source": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "download_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "retrieved_at_utc": "2026-12-06T15:10:10.860599+00:00",
+  "license": "CC BY 4.0",
+  "citation": "Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. DOI: 10.24432/C5CG6D.",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "archive_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "archive_members": [
+    "online_retail_II.xlsx"
+  ],
+  "archive_bytes": 45622418,
+  "workbook_bytes": 45622278,
+  "verification": "SHA-256 recorded; ZIP CRC and extracted workbook verified against archive. Configured source SHA-256 is enforced when present.",
+  "time_convention": "UCI source timestamps are timezone-naive; retained without invented timezone conversion.",
+  "is_fixture": false,
+  "worksheets": {
+    "Year 2009-2010": {
+      "rows": 525461,
+      "columns": [
+        "Invoice",
+        "StockCode",
+        "Description",
+        "Quantity",
+        "InvoiceDate",
+        "Price",
+        "Customer ID",
+        "Country"
+      ],
+      "first_timestamp": "2009-12-01 07:45:00",
+      "last_timestamp": "2010-12-09 20:01:00",
+      "dtypes": {
+        "Invoice": "object",
+        "StockCode": "object",
+        "Description": "object",
+        "Quantity": "int64",
+        "InvoiceDate": "datetime64[ns]",
+        "Price": "float64",
+        "Customer ID": "float64",
+        "Country": "object"
+      }
+    },
+    "Year 2010-2011": {
+      "rows": 541910,
+      "columns": [
+        "Invoice",
+        "StockCode",
+        "Description",
+        "Quantity",
+        "InvoiceDate",
+        "Price",
+        "Customer ID",
+        "Country"
+      ],
+      "first_timestamp": "2010-12-01 08:26:00",
+      "last_timestamp": "2011-12-09 12:50:00",
+      "dtypes": {
+        "Invoice": "object",
+        "StockCode": "object",
+        "Description": "object",
+        "Quantity": "int64",
+        "InvoiceDate": "datetime64[ns]",
+        "Price": "float64",
+        "Customer ID": "float64",
+        "Country": "object"
+      }
+    }
+  },
+  "canonical_sha256": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa",
+  "canonical_rows": 1003357,
+  "preparation_versions": {
+    "python": "3.12.10",
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "pyarrow": "20.0.0",
+    "excel_engine": "calamine",
+    "excel_engine_version": "0.3.2"
+  }
+}

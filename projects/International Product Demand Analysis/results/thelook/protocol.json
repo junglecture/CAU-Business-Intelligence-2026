@@ -1,0 +1,289 @@
+{
+  "frozen_at": "2026-12-07T05:57:00.526797+00:00",
+  "dataset_id": "thelook",
+  "config": {
+    "schema_version": 1,
+    "seed": 42,
+    "workers": 2,
+    "budgets": [
+      5,
+      10,
+      20
+    ],
+    "max_ranking": 50,
+    "local_min_orders": 50,
+    "eligibility_sensitivity": [
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "behavioral": {
+      "min_orders": 200,
+      "min_customers": 30,
+      "min_identified_orders": 50,
+      "clusters": [
+        4,
+        8,
+        12
+      ],
+      "components": 50,
+      "n_init": 10,
+      "silhouette_sample": 2000,
+      "min_cluster_size": 10,
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "hybrid": {
+      "weights": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "taus": [
+        50,
+        200,
+        500,
+        1000
+      ],
+      "default_tau": 200
+    },
+    "strategy": {
+      "threshold": 0.01,
+      "sensitivity": [
+        0,
+        0.005,
+        0.02,
+        0.05
+      ],
+      "min_validation": 50,
+      "min_month": 20,
+      "complexity": [
+        "global",
+        "local",
+        "hybrid",
+        "behavioral"
+      ]
+    },
+    "associations": {
+      "min_global": 10,
+      "min_local": 5,
+      "min_baskets": 200,
+      "min_lift": 1,
+      "k": 5
+    },
+    "collaborative": {
+      "min_cointeraction": 3,
+      "neighbors": 100
+    },
+    "transfer": {
+      "neighbors": 3,
+      "min_orders": 50
+    },
+    "robustness": {
+      "process_workers": 3,
+      "quantile": 0.99,
+      "recency_days": 90,
+      "local_sizes": [
+        50,
+        100,
+        200,
+        500,
+        1000
+      ],
+      "local_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "bootstrap_replicates": 1000
+    },
+    "datasets": {
+      "uci": {
+        "currency": "GBP",
+        "reference": "United Kingdom",
+        "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+        "license": "CC BY 4.0",
+        "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+      },
+      "thelook": {
+        "currency": "USD",
+        "source": "bigquery-public-data.thelook_ecommerce",
+        "status": "Complete",
+        "max_bytes_billed": 0
+      }
+    }
+  },
+  "config_id": "a4bd2d23663bbbf1bfa0b07ce613a739c524cbfe0de1cf381ee6cfdf8fd68c54",
+  "origins": [
+    {
+      "origin_id": "THELOOK-1",
+      "start": "2022-01-01",
+      "validation_start": "2023-01-01",
+      "test_start": "2023-03-01",
+      "end": "2023-05-01"
+    },
+    {
+      "origin_id": "THELOOK-2",
+      "start": "2022-01-01",
+      "validation_start": "2023-05-01",
+      "test_start": "2023-07-01",
+      "end": "2023-09-01"
+    },
+    {
+      "origin_id": "THELOOK-3",
+      "start": "2022-01-01",
+      "validation_start": "2023-09-01",
+      "test_start": "2023-11-01",
+      "end": "2024-01-01"
+    }
+  ],
+  "source_checksum": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+  "source_files": {
+    "src/__init__.py": "c5537f693e60977c3fc2138bbb1aa0340cd04c1886e6a5792589af234936b876",
+    "src/analytics/__init__.py": "d7c5124c486c7c2b3142e9e406f8a57eeeb9bf832af10f092df07a7391a74920",
+    "src/analytics/associations.py": "626bb2558cf1ba3056b9720113a10f3a145d08d617f52a5bab52a8479a450fd9",
+    "src/analytics/demand.py": "14f4e9ca30282ad5f851ab008eda782d419678c770809bae88305de974c3048c",
+    "src/analytics/market_similarity.py": "29b27f5f7f5aa4759e3d3d34d3705716ac9dedc72f9f0b594843c2c3e01ffd16",
+    "src/artifacts.py": "fc544ae630d1dd56126209c57953271504e97872456ddeeeb7f304e94ecb59f4",
+    "src/common.py": "4864dcbaa3f5f20c76ff8a07d17d031c3cb1c194286f4f38665592ce22743c9b",
+    "src/data/__init__.py": "88c0d6fa8a28168731c40e0d22d6e755fbd4de24cfd2e6ce3278f0168bb09db5",
+    "src/data/download.py": "fab2c18d1b636d042c5396c3be132a44934dc5951f1408e722e1cd100b747fe5",
+    "src/data/local_thelook.py": "7868eb62ed8de4cbb4260b1ea0f3472794f734b9d39764030ea7e767295b12c0",
+    "src/data/preprocessing.py": "2900eb987648f0c15b1e446c48fe91913dc56a1964884388faf2c9f95413c773",
+    "src/data/schema.py": "80d14969834d05d0f01e2cbb1ee5db6449e2010d5eb13243b5848c1064cf05e8",
+    "src/data/thelook.py": "43bc85948f84368bc1115c680d36a763f9beccedbd9ff0ddb01980eddab1c4a0",
+    "src/evaluation/__init__.py": "553f60d1f3727ba6974a774343acff09580767f81b5fb996682e47b36f78e1ee",
+    "src/evaluation/experiments.py": "f4ae8981dd0324172f3feb9db0f30e74dd353b5119e911944856d0def6fa89a7",
+    "src/evaluation/metrics.py": "e28da824dfa346200176357f7b6b9f1c564587a37a1c61e9ef5fbaa9d372ba3d",
+    "src/evaluation/personalized.py": "a234952794524a0a79e9d39a421ed272a24a7a5fa4cacaa40dd0bdeaabf3bb39",
+    "src/evaluation/robustness.py": "e76a51ce45b3d68f8889f2861d48b24e9f693857c29d1f166a4cdfcf842c2451",
+    "src/evaluation/split.py": "63096d217316a74d2e73a99becf46b9b7b2512f731f2c6d1cbca54f14b085915",
+    "src/evaluation/target.py": "60d0b51efba2c775bf11f48366ed15a9d468e726df032e4328a850ba61de9e3a",
+    "src/evaluation/uncertainty.py": "a7601fae65c1b017d4a414326fdb9621024203f19773a7428d4a6fa364bf3f74",
+    "src/recommendations/__init__.py": "dc316bfe2c2aedec2fad330e4135fdb5dfc351d49a733f17f41cce917d30d5ff",
+    "src/recommendations/models.py": "b2e7b15599ae2ca736de65badca91f329de72944f6ca8c9a77fa5dfaaeb63116",
+    "src/strategy/__init__.py": "62d21ba284193b010e66f50204f4d6c39df8a4c57c06899faa13ce4cdc395eca",
+    "src/strategy/selection.py": "59ad35f1f0a7723458b12071c12ee3700939ac98420f88701cb47e1b10cffed8",
+    "src/strategy/shrinkage.py": "0400dc5b4aef8e38677aaeda2e4215e13f3528efd1fa44d0a747bca1fb505ffa",
+    "config/origins.yaml": "9a38ec67b90975f66064cf84448c170fd51e69816ace33e04f9daba2954d74be",
+    "config/settings.yaml": "31fe8a6c5d69d741b768fa1e1cd21b824a4f59c83df20d9ad89e32a1aca961d1"
+  },
+  "validation_artifacts": {
+    "selection_validation.parquet": "7cdceecbe818b75d0f8a246dabfd434d1c3540e498bf08ce5d41a5bc63b3f875",
+    "validation.parquet": "6ec0f749f323493f817bcbe4a6ba6de6d2b0f0911945c88912f2ef0c5969e701",
+    "hybrid_validation.parquet": "963ef585edc681cf905922421761d5b39aaf2bb8cc18003e5585da4d70e3d389"
+  },
+  "base_commit": "5bdbe245ed5cac2aa52a784b21f919bf0375f744",
+  "test_results_opened": true,
+  "human_approval": "Not asserted; technical execution authorized by project request",
+  "robustness_protocol": "All configured scenarios and local-history cells use the same validation/refit algorithm; settings selected without test outcomes.",
+  "preprocessing_fingerprint": "9ea38abdbc88eedb16d0da74f89d3326da4b1017460592da3a3e9a50abb3275b",
+  "category_mapping_checksum": "46bf3b24aa5ecd1d4daad928fdf533fb7fd7939160fe3cc3a6b5f3d13587b638",
+  "completed_at": "2026-12-07T06:07:47.132810+00:00",
+  "effective_source_files": {
+    "src/__init__.py": "c5537f693e60977c3fc2138bbb1aa0340cd04c1886e6a5792589af234936b876",
+    "src/analytics/__init__.py": "d7c5124c486c7c2b3142e9e406f8a57eeeb9bf832af10f092df07a7391a74920",
+    "src/analytics/associations.py": "626bb2558cf1ba3056b9720113a10f3a145d08d617f52a5bab52a8479a450fd9",
+    "src/analytics/demand.py": "14f4e9ca30282ad5f851ab008eda782d419678c770809bae88305de974c3048c",
+    "src/analytics/market_similarity.py": "29b27f5f7f5aa4759e3d3d34d3705716ac9dedc72f9f0b594843c2c3e01ffd16",
+    "src/artifacts.py": "fc544ae630d1dd56126209c57953271504e97872456ddeeeb7f304e94ecb59f4",
+    "src/common.py": "4864dcbaa3f5f20c76ff8a07d17d031c3cb1c194286f4f38665592ce22743c9b",
+    "src/data/__init__.py": "88c0d6fa8a28168731c40e0d22d6e755fbd4de24cfd2e6ce3278f0168bb09db5",
+    "src/data/download.py": "fab2c18d1b636d042c5396c3be132a44934dc5951f1408e722e1cd100b747fe5",
+    "src/data/local_thelook.py": "7868eb62ed8de4cbb4260b1ea0f3472794f734b9d39764030ea7e767295b12c0",
+    "src/data/preprocessing.py": "1b66bd2a24294f97ba5c9eab5b08d80f3a32ee36792059e9b6d6cb47d27e184c",
+    "src/data/schema.py": "80d14969834d05d0f01e2cbb1ee5db6449e2010d5eb13243b5848c1064cf05e8",
+    "src/data/thelook.py": "43bc85948f84368bc1115c680d36a763f9beccedbd9ff0ddb01980eddab1c4a0",
+    "src/evaluation/__init__.py": "553f60d1f3727ba6974a774343acff09580767f81b5fb996682e47b36f78e1ee",
+    "src/evaluation/experiments.py": "cbd325002866d658f1c70a5e2fe87b2d4c4c5ff07c705f3795ace8d17044af64",
+    "src/evaluation/metrics.py": "e28da824dfa346200176357f7b6b9f1c564587a37a1c61e9ef5fbaa9d372ba3d",
+    "src/evaluation/personalized.py": "7b2d367027fe0f89052f2545237166f12a3a36f67b2bb129047f301335c89b03",
+    "src/evaluation/robustness.py": "d544c1512e554178ffc2e983edbb9546d12d6a7df192c79d8911d2170e3b6f6d",
+    "src/evaluation/split.py": "63096d217316a74d2e73a99becf46b9b7b2512f731f2c6d1cbca54f14b085915",
+    "src/evaluation/target.py": "60d0b51efba2c775bf11f48366ed15a9d468e726df032e4328a850ba61de9e3a",
+    "src/evaluation/uncertainty.py": "4e335eb693b089dd95d32dffda9dcba40e423832bbb77478b9de2948acfae3f3",
+    "src/recommendations/__init__.py": "dc316bfe2c2aedec2fad330e4135fdb5dfc351d49a733f17f41cce917d30d5ff",
+    "src/recommendations/models.py": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392",
+    "src/strategy/__init__.py": "62d21ba284193b010e66f50204f4d6c39df8a4c57c06899faa13ce4cdc395eca",
+    "src/strategy/selection.py": "59ad35f1f0a7723458b12071c12ee3700939ac98420f88701cb47e1b10cffed8",
+    "src/strategy/shrinkage.py": "af46abc8c8e76418d7b5d7faeafbe8aa4336685b2218fd6175b5ba07411810a4",
+    "config/origins.yaml": "9a38ec67b90975f66064cf84448c170fd51e69816ace33e04f9daba2954d74be",
+    "config/settings.yaml": "31fe8a6c5d69d741b768fa1e1cd21b824a4f59c83df20d9ad89e32a1aca961d1"
+  },
+  "code_updates": [
+    {
+      "recorded_at": "2026-12-07T06:14:26.276027+00:00",
+      "kind": "Output-equivalent bootstrap summation optimization",
+      "reason": "Replace integer-count vector dot products with elementwise sums to avoid threaded BLAS overhead in large customer-cluster samples.",
+      "predictions_parameters_targets_changed": false,
+      "resampling_weights_or_seeds_changed": false,
+      "verification": "Identical complete bootstrap receipts on 20,000 rows / 15,000 possible customer clusters, both micro and macro; 50 regression tests passed.",
+      "affected_output": "Uncertainty calculation runtime only; original primary metrics retained. TheLook extended summary rerun with identical weights."
+    },
+    {
+      "recorded_at": "2026-12-07T06:20:44.400042+00:00",
+      "kind": "Reporting metadata correction",
+      "reason": "Unseen-market validation evidence is unavailable rather than copied from another market; duplicate-retention metadata distinguishes detected from removed lines.",
+      "predictions_parameters_metrics_changed": false,
+      "canonical_data_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T06:30:54.820377+00:00",
+      "kind": "Statistical reporting correction and output-equivalent ranking optimization",
+      "reason": "Macro bootstrap replicates must retain the fixed market universe; a replicate missing a market is undefined rather than averaging a different set. Low-support interval bounds are withheld. Ranking output reuses fixed hybrid/local evidence vectors instead of recomputing them for each product.",
+      "predictions_policies_point_estimates_changed": false,
+      "interval_availability_changed": true,
+      "validation_or_policy_parameters_changed": false,
+      "verification": "All ten ranking methods matched exactly on both real historical datasets; 80 regression tests passed. Regenerate uncertainty only from saved complete paired records."
+    },
+    {
+      "recorded_at": "2026-12-07T06:34:03.459383+00:00",
+      "kind": "Privacy presentation correction",
+      "reason": "Personalized examples now omit individual historical product lists at generation, as well as at publication.",
+      "predictions_metrics_or_policy_parameters_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T06:36:36.751620+00:00",
+      "kind": "Checkpoint dependency refinement",
+      "reason": "Separate-task uncertainty/personalized/reporting modules no longer invalidate local-history fits; resolved config, source/preprocessing fingerprints, relevant analytical code, seeds, dates and validation evidence remain dependencies.",
+      "predictions_metrics_or_policy_parameters_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T07:49:31.579925+00:00",
+      "kind": "Terminology clarification",
+      "reason": "The fixed support-based mean shrinkage is described as a mean-only sensitivity, not a fitted Bayesian posterior. Numerical settings and decisions are unchanged.",
+      "predictions_metrics_or_policy_parameters_changed": false,
+      "local_history_affected": false
+    },
+    {
+      "recorded_at": "2026-12-07T08:38:38.985134+00:00",
+      "kind": "Dataset-specific worker memory reservation",
+      "reason": "Observed TheLook workers peak at 407 MiB; reserve 1 GiB each, retaining 2 GiB for the larger UCI models. Scheduler only; raw/configuration, dates, numerical fits, predictions, seeds and target cells unchanged.",
+      "predictions_metrics_or_policy_parameters_changed": false,
+      "checkpoint_identity_preserved": true,
+      "verification": "Normalized complete-module AST equality; exact effective-source compatibility mapping rejects subsequent unapproved hashes."
+    }
+  ],
+  "local_history_source_compatibility": {
+    "src/evaluation/robustness.py": {
+      "effective_sha256": "d544c1512e554178ffc2e983edbb9546d12d6a7df192c79d8911d2170e3b6f6d",
+      "compatible_sha256": "2449f767a80225ca4c2451501930c67424b3e7b90e49a5620f5d47a69a98bd9a",
+      "verification": "Full module AST identical after removing only worker-count/reservation statements and exact-hash compatibility handling; analytical functions unchanged."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "dataset_id": "uci",
+  "generated_at": "2026-12-07T09:58:16.503925+00:00",
+  "base_protocol_checksum": "f33dbba437b00f682bb6ebdbca352663b9b33bbd62d587dff49567823aa4d2d1",
+  "source_checksum": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa",
+  "prior_clusters": 50,
+  "uncertainty_penalty_standard_errors": 1,
+  "practical_margin": 0.005,
+  "minimum_validation_clusters": 10,
+  "parameters_selected_from_test": false,
+  "interpretation": "Revised, prespecified sensitivity analysis informed by earlier UCI findings; not untouched independent confirmation.",
+  "oracle": "Best global/local/hybrid per test market/origin/K; unattainable hindsight upper bound",
+  "duplicate_association_invariance": "Exact duplicate retention leaves binary order-product pairs unchanged; support/confidence/lift invariant when basket universe unchanged.",
+  "intervals": "Paired customer clusters across origins; fixed market universe in macro replicates; sparse/undefined bounds withheld; pointwise exploratory intervals.",
+  "implementation_sha256": "48d62ab896eb89f88d0f348c38e5deacb7f75ea79205eb5cf4b7034ac261f94a",
+  "unseen": "All target markets included operationally. Fully hidden-country history uses only other markets and their catalog."
+}

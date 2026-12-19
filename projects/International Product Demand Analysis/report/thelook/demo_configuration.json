@@ -1,0 +1,10 @@
+{
+  "dataset_id": "thelook",
+  "origin_id": "THELOOK-3",
+  "market_a": "China",
+  "market_b": "Colombia",
+  "k": 10,
+  "selection_rule": "Evidence-aware validation choices; illustrative storytelling only",
+  "method": "policy_shrinkage",
+  "actual_video_recorded": true
+}

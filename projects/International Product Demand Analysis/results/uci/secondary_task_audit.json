@@ -1,0 +1,17 @@
+{
+  "dataset_id": "uci",
+  "command": "python -m scripts.audit_secondary_tasks --dataset uci",
+  "completed_at": "2026-12-07T12:06:27.246806+00:00",
+  "runtime_seconds": 89.05765499995323,
+  "status": "passed",
+  "personalized_aggregate_rows_checked": 108,
+  "separate_task_denominators_verified": true,
+  "implementation_sha256": "556455c84127df287e749dd2adaf112643cee76ff3398d3677905b9895ee45f0",
+  "canonical_sha256": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa",
+  "personalized_evaluation_sha256": "001baae855e61aab8000a6c67fd81a3b39327ca7902b2c9b8d8186bf5b5ecedf",
+  "fitted_model_sources": {
+    "src/recommendations/models.py": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392",
+    "src/analytics/demand.py": "14f4e9ca30282ad5f851ab008eda782d419678c770809bae88305de974c3048c",
+    "src/common.py": "4864dcbaa3f5f20c76ff8a07d17d031c3cb1c194286f4f38665592ce22743c9b"
+  }
+}
