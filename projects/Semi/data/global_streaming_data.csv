@@ -1,0 +1,11 @@
+country,action_pct,comedy_pct,drama_pct,scifi_pct,anime_pct,avg_weekly_hours,foreign_content_share_pct,primary_export_genre
+France,21,29,29,20,12,9.4,78,Blockbuster
+Denmark,25,20,18,17,28,9.7,61,Blockbuster
+South Korea,26,15,16,21,6,9.5,81,Drama/Thriller
+China,26,26,24,21,4,8.0,62,Blockbuster
+United States,19,28,21,14,10,5.9,23,Blockbuster
+Japan,28,27,23,19,25,7.0,87,Anime
+United Kingdom,29,16,26,22,9,5.7,73,Blockbuster
+Spain,31,13,32,17,5,7.5,65,Blockbuster
+Brazil,24,13,32,19,3,8.1,73,Blockbuster
+Germany,30,24,22,23,8,8.9,80,Blockbuster
