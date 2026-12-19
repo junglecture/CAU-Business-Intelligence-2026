@@ -149,20 +149,29 @@ trace is read or stored, so no person can be identified.
 
 ## Feedback reflection
 
-_One row per improvement asked for in the 25–27 November feedback meeting,
-with its status. Recorded at the 8 December checkpoint and closed since._
+### Asked in the 25–27 November meeting
 
-| Asked | What we did | Status |
-| --- | --- | --- |
-| The demand index was unclear — what does `100` mean? | Every day now shows the expected rentals under the index, the page states that `100` is the mean of the last 365 days, and the legend gives both thresholds. | Done |
-| The calendar was hard to read on a projector | Dashboard colours throughout, every flag written as a word and not only a colour, and text contrast measured at 5.3:1 or better on all three flags. | Done |
-| Add a service scenario | One planning morning end to end — user need, system decision, user outcome — in `reports/report.md` §6 and on slide 15 of `reports/slides.pptx`. | Done |
+_Three improvements were requested. All three are in the running tool, not on a
+plan: open the dashboard and you are looking at the changed version._
 
-Source of the requests: the 25–27 November online meeting, recorded in the
-8 December checkpoint deck. The professor's 1 December review also asked every
-team to tie the service to a course concept, compare against an existing
-service or baseline, and state remaining risks and next steps — §6, §3.1 and
-§5 of the report, and slides 4, 10 and 16 of the deck.
+| Asked | What we changed | Where to check it | Status |
+| --- | --- | --- | --- |
+| The demand index was unclear — what does `100` mean? | Every day now shows the expected rentals under the index; the page states that `100` is the mean of the last 365 days, and the legend gives both thresholds. | The 14-day plan in the dashboard; `app.py`, the `cell` function and the caption under the title | Done |
+| The calendar was hard to read on a projector | Dashboard colours throughout, every flag written as a word and not only a colour — `NORMAL` days had none before — and text contrast measured at 5.3:1 or better on all three flags. | Any calendar view; `COLOUR` and `LABEL` in `app.py` | Done |
+| Add a service scenario | One planning morning end to end: user need → system decision → user outcome. | [`reports/report.md`](reports/report.md) §6, and slide 15 of the deck | Done |
+
+The three requests come from the 25–27 November online meeting and were recorded
+with their status in our 8 December checkpoint deck. Slide 14 of
+[`reports/slides.pptx`](reports/slides.pptx) carries the same three rows.
+
+### Asked of every team in the 1 December review
+
+| Asked | Where it is |
+| --- | --- |
+| Tie the service to a course concept | Recommendation as shared experience — report §6, deck slide 15 |
+| Compare against an existing service or baseline | Two baselines, one of them the planner's own rule — report §3.1 and §4, deck slides 4, 7 and 8 |
+| Show the full user journey | Report §6, deck slide 15 |
+| State remaining risks and next steps | Report §6.1 (five risks, each with its next step), deck slides 10 and 16 |
 
 ## Contributions
 
