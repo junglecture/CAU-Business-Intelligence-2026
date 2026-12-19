@@ -14,5 +14,11 @@
 - Dec 2: full pipeline (notebooks 01–04) implemented and run on Kaggle, dashboard written, Notion task board and
   feedback log set up, 50 labels checked by hand (Florian, with AI assistance, see README).
 - Dec 2: project uploaded to GitHub (Nelson).
+- Dec 7: folder structure fixed on GitHub, Pull Request #9 opened (Florian, Nelson).
+- Dec 8: progress update presented to Prof. Jung (Yoran).
+- Dec 17: final slides, final report, demo video, standalone dashboard file and user-test page prepared
+  (Florian, with AI assistance, see README).
+- Dec 18: final presentation to Prof. Jung (Yoran).
+- Dec 20: final submission (Nelson).
 
 Each member updates this log with their own work before the final submission.
