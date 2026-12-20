@@ -1,0 +1,16 @@
+horizon,mae,vs_observed_pct,days,source
+0,16724.9,0.0,365,observed weather (upper bound)
+1,17954.2,7.4,365,archived forecast (measured)
+2,18295.1,9.4,365,archived forecast (measured)
+3,20367.5,21.8,365,archived forecast (measured)
+4,20770.9,24.2,365,archived forecast (measured)
+5,23218.6,38.8,365,archived forecast (measured)
+6,22738.1,36.0,365,archived forecast (measured)
+7,23980.3,43.4,365,archived forecast (measured)
+8,,51.3,0,"EXTRAPOLATED, not measured"
+9,,57.7,0,"EXTRAPOLATED, not measured"
+10,,64.0,0,"EXTRAPOLATED, not measured"
+11,,70.4,0,"EXTRAPOLATED, not measured"
+12,,76.8,0,"EXTRAPOLATED, not measured"
+13,,83.1,0,"EXTRAPOLATED, not measured"
+14,,89.5,0,"EXTRAPOLATED, not measured"
