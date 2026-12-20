@@ -1,0 +1,8 @@
+Department Name,reviews,not_recommended,not_rec_rate,avg_rating,low_sample_flag
+Trend,118,30,0.2542,3.8390,
+Dresses,6144,1196,0.1947,4.1392,
+Tops,10046,1902,0.1893,4.1576,
+Jackets,1002,167,0.1667,4.2545,
+Intimate,1650,254,0.1539,4.2697,
+Bottoms,3661,551,0.1505,4.2786,
+Unknown,13,0,0.0000,5.0000,< 50 reviews

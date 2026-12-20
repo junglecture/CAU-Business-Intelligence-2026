@@ -1,0 +1,5 @@
+Division Name,reviews,not_recommended,not_rec_rate,avg_rating,low_sample_flag
+General,13363,2492,0.1865,4.1654,
+General Petite,7835,1391,0.1775,4.1964,
+Initmates,1423,217,0.1525,4.2741,
+Unknown,13,0,0.0000,5.0000,< 50 reviews

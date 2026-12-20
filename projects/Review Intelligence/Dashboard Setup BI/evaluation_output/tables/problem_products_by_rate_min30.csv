@@ -1,0 +1,16 @@
+Clothing ID,department,cls,reviews,not_recommended,not_rec_rate,avg_rating,helpful_votes_on_negatives
+986,Jackets,Jackets,31,12,0.387,3.419,206
+844,Tops,Blouses,50,19,0.380,3.660,47
+937,Tops,Sweaters,43,16,0.372,3.907,26
+1088,Dresses,Dresses,30,11,0.367,3.567,30
+818,Tops,Blouses,52,19,0.365,3.712,89
+1079,Dresses,Dresses,59,21,0.356,3.559,147
+870,Tops,Knits,51,18,0.353,3.608,30
+838,Tops,Blouses,37,13,0.351,3.595,70
+1087,Dresses,Dresses,124,42,0.339,3.726,53
+921,Tops,Sweaters,30,10,0.333,3.767,33
+1075,Dresses,Dresses,69,23,0.333,3.754,42
+840,Tops,Blouses,58,18,0.310,3.810,45
+1076,Dresses,Dresses,46,14,0.304,3.674,36
+941,Tops,Sweaters,81,24,0.296,3.975,34
+1084,Dresses,Dresses,72,21,0.292,3.458,103

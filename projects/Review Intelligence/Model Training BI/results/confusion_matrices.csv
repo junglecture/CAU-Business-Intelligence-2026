@@ -1,0 +1,3 @@
+,TP,FP,FN,TN
+Majority-class baseline,0,0,410,1854
+TF-IDF + Logistic Regression,346,137,64,1717

@@ -1,0 +1,6 @@
+total reviews: 22634
+train: 18107 reviews (80.0%), not recommended 18.11%, missing titles 2352
+validation: 2263 reviews (10.0%), not recommended 18.12%, missing titles 302
+test: 2264 reviews (10.0%), not recommended 18.11%, missing titles 311
+labels are 0/1 only; no missing review text; no review text shared between files
+checks passed: stratified 80/10/10 split, no leakage

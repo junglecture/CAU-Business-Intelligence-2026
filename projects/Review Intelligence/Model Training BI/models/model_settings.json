@@ -1,0 +1,36 @@
+{
+  "positive_class": "not recommended (Recommended IND = 0)",
+  "input_files": "data/train.csv, data/validation.csv, data/test.csv (Data Engineer's split, unchanged)",
+  "text_preprocessing": "Title + ' ' + Review Text; missing parts treated as empty (Khayala's model-input step)",
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "stop_words": null
+  },
+  "logistic_regression": {
+    "C": 3.0,
+    "class_weight": null,
+    "max_iter": 2000
+  },
+  "decision_threshold": 0.29,
+  "threshold_rule": "maximizes F1 (not recommended) on validation",
+  "rows": {
+    "train": 18107,
+    "validation": 2263,
+    "test": 2264
+  },
+  "majority_class": 1,
+  "environment": {
+    "python": "3.13.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  }
+}
