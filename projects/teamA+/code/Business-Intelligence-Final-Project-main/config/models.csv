@@ -1,0 +1,5 @@
+model,code,role,description
+Popularity,B0,baseline,전체 인기순. 모든 나라에 같은 순서
+Country-Evidence,B1,model,국적 정보만: 그 나라 공개 근거를 0 쪽으로 축소
+Cultural-Neighbor,B2,model,국적 + 문화 가설: 그 나라 근거를 문화·행동이 비슷한 나라 쪽으로 축소. 근거가 없으면 이웃에서 빌림
+Social-Signal,B2S,extension,Cultural-Neighbor + 유튜브 댓글 근거 (선택 확장. 관심 지표이지 이용 지표가 아님)

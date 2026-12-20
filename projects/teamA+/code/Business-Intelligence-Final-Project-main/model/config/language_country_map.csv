@@ -1,0 +1,13 @@
+language_group,iso3,se_floor,note
+일본어,JPN,0.70,"one language, one country"
+베트남어,VNM,0.70,"one language, one country"
+태국어,THA,0.70,"one language, one country"
+중국어 번체,TWN,1.00,"Traditional Chinese is shared by Taiwan and Hong Kong: group-level number copied to both"
+중국어 번체,HKG,1.00,"see TWN"
+중국어 간체,CHN,1.00,"YouTube is blocked in mainland China; Simplified comments may come from overseas Chinese"
+인도네시아·말레이어,IDN,1.00,"shared by Indonesia and Malaysia"
+인도네시아·말레이어,MYS,1.00,"see IDN"
+영어,USA,1.00,"English comments come from many countries; copied to the main English-speaking markets"
+영어,GBR,1.00,"see USA"
+영어,CAN,1.00,"see USA"
+영어,AUS,1.00,"see USA"

@@ -1,0 +1,13 @@
+menu_code,menu_ko,group,eval_target,aliases,note
+hair,헤어,비의료,Y,HAIR,추천·평가 대상 (라벨링 기준 v2.2)
+makeup,메이크업,비의료,Y,MAKEUP,추천·평가 대상
+nail,네일·속눈썹,비의료,Y,NAIL_LASH|NAIL,추천·평가 대상
+esth,에스테틱·피부관리,비의료,Y,SKINCARE_SPA|ESTHETIC,추천·평가 대상. 공개·유튜브 근거 모두 없음 (순위는 해석 주의)
+spa,스파·헤드스파,비의료,Y,HEADSPA|SPA,추천·평가 대상
+pc,퍼스널컬러·이미지 진단,비의료,Y,PERSONAL_COLOR|PERSONALCOLOR,추천·평가 대상
+photo,프로필·증명사진,비의료,N,PHOTO,모델 출력에 없음. 서비스 정답에 있으면 평가에서 제외
+skin_derm,피부시술(피부과),의료,N,SKIN_DERM,모델 입력(인접 근거)으로만 사용. 추천·평가 대상 아님
+plastic,성형(성형외과),의료,N,PLASTIC,모델 입력(인접 근거)으로만 사용. 추천·평가 대상 아님
+vision,시력교정(안과),의료,N,VISION,모델 입력(인접 근거)으로만 사용. 추천·평가 대상 아님
+checkup,건강검진·내과,의료,N,CHECKUP,모델 입력(인접 근거)으로만 사용. 추천·평가 대상 아님
+other,기타,기타,N,OTHER,분석 제외

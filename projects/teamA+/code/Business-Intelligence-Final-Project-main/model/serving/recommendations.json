@@ -1,0 +1,1267 @@
+{
+  "updated_at": "2026-12-11T06:48:13Z",
+  "code_version": "676b1c1",
+  "top_k": 3,
+  "recommended_model": "Cultural-Neighbor",
+  "models": [
+    "Cultural-Neighbor",
+    "Social-Signal"
+  ],
+  "prior": "service",
+  "menus": {
+    "hair": "Hair",
+    "makeup": "Makeup",
+    "nail": "Nail",
+    "esth": "Skin care",
+    "spa": "Spa",
+    "pc": "Personal color"
+  },
+  "evidence_labels": {
+    "observed": "the country's own public figures",
+    "social": "YouTube comments in its language only",
+    "borrowed": "similar countries",
+    "popularity": "no country-specific evidence"
+  },
+  "default": [
+    "hair",
+    "nail",
+    "esth"
+  ],
+  "youtube": {
+    "collected_through": "2026-11-20T00:00:00Z",
+    "daily_runs": 0,
+    "periods_after_baseline": 0,
+    "menu_mentions_baseline": 9547,
+    "menu_mentions_added": 0
+  },
+  "by_country": {
+    "CHN": {
+      "name": "China",
+      "language_group": "중국어 간체",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "esth",
+          "makeup"
+        ],
+        "evidence": [
+          "social",
+          "popularity",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "esth",
+          "makeup",
+          "spa",
+          "nail",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 1.31,
+        "makeup": 1.17,
+        "nail": 0.48,
+        "spa": 0.59,
+        "pc": 0.21
+      }
+    },
+    "JPN": {
+      "name": "Japan",
+      "language_group": "일본어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "makeup",
+          "spa"
+        ],
+        "evidence": [
+          "borrowed",
+          "observed",
+          "observed"
+        ],
+        "order": [
+          "hair",
+          "makeup",
+          "spa",
+          "pc",
+          "nail",
+          "esth"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "makeup",
+          "pc"
+        ],
+        "evidence": [
+          "social",
+          "observed",
+          "observed"
+        ],
+        "order": [
+          "hair",
+          "makeup",
+          "pc",
+          "spa",
+          "nail",
+          "esth"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.59,
+        "makeup": 0.85,
+        "nail": 1.27,
+        "spa": 0.65,
+        "pc": 2.78
+      }
+    },
+    "TWN": {
+      "name": "Taiwan",
+      "language_group": "중국어 번체",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "esth",
+          "makeup"
+        ],
+        "evidence": [
+          "social",
+          "popularity",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "esth",
+          "makeup",
+          "spa",
+          "nail",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 1.2,
+        "makeup": 1.23,
+        "nail": 0.32,
+        "spa": 0.8,
+        "pc": 0.39
+      }
+    },
+    "USA": {
+      "name": "United States",
+      "language_group": "영어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.56,
+        "makeup": 0.59,
+        "nail": 2.16,
+        "spa": 3.88,
+        "pc": 1.14
+      }
+    },
+    "THA": {
+      "name": "Thailand",
+      "language_group": "태국어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "esth",
+          "nail"
+        ],
+        "evidence": [
+          "social",
+          "popularity",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "esth",
+          "nail",
+          "makeup",
+          "spa",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.81,
+        "makeup": 0.99,
+        "nail": 2.05,
+        "spa": 0.14,
+        "pc": 0.29
+      }
+    },
+    "SGP": {
+      "name": "Singapore",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "makeup",
+          "pc",
+          "nail"
+        ]
+      }
+    },
+    "HKG": {
+      "name": "Hong Kong",
+      "language_group": "중국어 번체",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "social",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "makeup",
+          "nail",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 1.2,
+        "makeup": 1.23,
+        "nail": 0.32,
+        "spa": 0.8,
+        "pc": 0.39
+      }
+    },
+    "VNM": {
+      "name": "Vietnam",
+      "language_group": "베트남어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "esth",
+          "spa"
+        ],
+        "evidence": [
+          "social",
+          "popularity",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "esth",
+          "spa",
+          "makeup",
+          "nail",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 2.23,
+        "makeup": 0.58,
+        "nail": 0.65,
+        "spa": 0.41,
+        "pc": 0.7
+      }
+    },
+    "IDN": {
+      "name": "Indonesia",
+      "language_group": "인도네시아·말레이어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "makeup",
+          "esth"
+        ],
+        "evidence": [
+          "social",
+          "social",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "makeup",
+          "esth",
+          "spa",
+          "pc",
+          "nail"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.3,
+        "makeup": 1.59,
+        "nail": 0.08,
+        "spa": 0.53,
+        "pc": 1.5
+      }
+    },
+    "MYS": {
+      "name": "Malaysia",
+      "language_group": "인도네시아·말레이어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "esth",
+          "makeup"
+        ],
+        "evidence": [
+          "social",
+          "popularity",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "esth",
+          "makeup",
+          "spa",
+          "pc",
+          "nail"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.3,
+        "makeup": 1.59,
+        "nail": 0.08,
+        "spa": 0.53,
+        "pc": 1.5
+      }
+    },
+    "PHL": {
+      "name": "Philippines",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "makeup",
+          "pc",
+          "nail"
+        ]
+      }
+    },
+    "RUS": {
+      "name": "Russia",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "esth",
+          "makeup"
+        ],
+        "evidence": [
+          "borrowed",
+          "popularity",
+          "borrowed"
+        ],
+        "order": [
+          "hair",
+          "esth",
+          "makeup",
+          "spa",
+          "nail",
+          "pc"
+        ]
+      }
+    },
+    "CAN": {
+      "name": "Canada",
+      "language_group": "영어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.56,
+        "makeup": 0.59,
+        "nail": 2.16,
+        "spa": 3.88,
+        "pc": 1.14
+      }
+    },
+    "AUS": {
+      "name": "Australia",
+      "language_group": "영어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "pc",
+          "makeup"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.56,
+        "makeup": 0.59,
+        "nail": 2.16,
+        "spa": 3.88,
+        "pc": 1.14
+      }
+    },
+    "GBR": {
+      "name": "United Kingdom",
+      "language_group": "영어",
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "social"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "youtube_lift": {
+        "hair": 0.56,
+        "makeup": 0.59,
+        "nail": 2.16,
+        "spa": 3.88,
+        "pc": 1.14
+      }
+    },
+    "FRA": {
+      "name": "France",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "borrowed"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      }
+    },
+    "DEU": {
+      "name": "Germany",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "observed",
+          "observed",
+          "borrowed"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      }
+    },
+    "IND": {
+      "name": "India",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "makeup",
+          "nail",
+          "pc"
+        ]
+      }
+    },
+    "BRA": {
+      "name": "Brazil",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "makeup",
+          "nail",
+          "pc"
+        ]
+      }
+    },
+    "MEX": {
+      "name": "Mexico",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "nail",
+          "makeup",
+          "pc"
+        ]
+      }
+    },
+    "TUR": {
+      "name": "Turkey",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "makeup",
+          "nail",
+          "pc"
+        ]
+      }
+    },
+    "SAU": {
+      "name": "Saudi Arabia",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "nail",
+          "makeup",
+          "pc"
+        ]
+      }
+    },
+    "ARE": {
+      "name": "United Arab Emirates",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "esth"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "esth",
+          "makeup",
+          "nail",
+          "pc"
+        ]
+      }
+    },
+    "MNG": {
+      "name": "Mongolia",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "nail",
+          "esth"
+        ],
+        "evidence": [
+          "popularity",
+          "popularity",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "nail",
+          "esth",
+          "makeup",
+          "spa",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "nail",
+          "esth"
+        ],
+        "evidence": [
+          "popularity",
+          "popularity",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "nail",
+          "esth",
+          "makeup",
+          "spa",
+          "pc"
+        ]
+      }
+    },
+    "KAZ": {
+      "name": "Kazakhstan",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "nail",
+          "esth"
+        ],
+        "evidence": [
+          "popularity",
+          "popularity",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "nail",
+          "esth",
+          "makeup",
+          "spa",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "nail",
+          "esth"
+        ],
+        "evidence": [
+          "popularity",
+          "popularity",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "nail",
+          "esth",
+          "makeup",
+          "spa",
+          "pc"
+        ]
+      }
+    },
+    "NLD": {
+      "name": "Netherlands",
+      "language_group": null,
+      "Cultural-Neighbor": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "popularity"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      },
+      "Social-Signal": {
+        "top": [
+          "hair",
+          "spa",
+          "nail"
+        ],
+        "evidence": [
+          "borrowed",
+          "borrowed",
+          "borrowed"
+        ],
+        "order": [
+          "hair",
+          "spa",
+          "nail",
+          "esth",
+          "makeup",
+          "pc"
+        ]
+      }
+    }
+  }
+}

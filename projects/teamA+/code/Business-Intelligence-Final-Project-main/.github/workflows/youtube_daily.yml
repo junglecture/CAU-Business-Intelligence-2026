@@ -1,0 +1,71 @@
+# Once a day: count the YouTube comments posted since the last run, rebuild the
+# recommendations and publish them on the `serving` branch, where the booking
+# service reads model/serving/recommendations.json.
+#
+# Needs one repository secret: YOUTUBE_API_KEY (YouTube Data API v3).
+# Optional secret SERVICE_PRIOR_CSV: the content of model/config/popularity_service_korea.csv.
+# Without it the public fallback prior is used and the JSON says "prior": "public_fallback".
+#
+# The job never stores comment text: only counts per language, menu and video are committed.
+name: Daily YouTube refresh
+
+on:
+  schedule:
+    - cron: "0 18 * * *"      # 03:00 in Korea
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-daily
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore the counts accumulated so far
+        run: |
+          if git ls-remote --exit-code --heads origin serving >/dev/null; then
+            git fetch origin serving
+            for f in model/config/social/youtube_video_menu_counts.csv model/config/social/collect_state.json; do
+              git checkout origin/serving -- "$f" 2>/dev/null || echo "not on serving yet: $f"
+            done
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r model/requirements.txt -r model/requirements-collect.txt
+
+      - name: Service prior (optional)
+        env:
+          SERVICE_PRIOR_CSV: ${{ secrets.SERVICE_PRIOR_CSV }}
+        run: |
+          if [ -n "$SERVICE_PRIOR_CSV" ]; then
+            printf '%s\n' "$SERVICE_PRIOR_CSV" > model/config/popularity_service_korea.csv
+          fi
+
+      - name: Collect new comments
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python model/scripts/collect_youtube.py
+
+      - name: Rebuild recommendations
+        run: python model/scripts/export_serving.py
+
+      - name: Publish on the serving branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/config/social/youtube_video_menu_counts.csv model/config/social/collect_state.json model/serving/recommendations.json
+          git commit -m "Daily refresh $(date -u +%F)" || echo "nothing changed"
+          git push --force origin HEAD:serving

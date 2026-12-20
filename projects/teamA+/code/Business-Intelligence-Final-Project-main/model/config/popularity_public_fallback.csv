@@ -1,0 +1,7 @@
+menu,share,derivation
+hair,0.56,"Creatrip: hair salons ~70% of beauty transaction value (CT18). Head spa's share inside hair is not published; assumed 20%, so 0.70 x 0.8"
+spa,0.14,"0.70 x 0.2 (assumed split, see hair). Foot/body spa and scrub have no public share and are not added"
+pc,0.21,"Non-hair beauty ~30%. Personal color was ~80% of beauty-shop value in 2024 H1 (CT12), but skincare/nail/esthetic were 80% a year earlier, so 70% is assumed: 0.30 x 0.7"
+makeup,0.03,"No public share. Remaining 0.09 of non-hair beauty split evenly over makeup, nail, esth (assumption)"
+nail,0.03,"No public share (see makeup)"
+esth,0.03,"No public share (see makeup)"

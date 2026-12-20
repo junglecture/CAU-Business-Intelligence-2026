@@ -1,0 +1,27 @@
+﻿국가,ISO3,hofstede_code,country,pdi,idv,mas,uai,lto,ivr,비고
+한국(기준),KOR,KOR,Korea South,60,18,39,85,100,29,
+중국,CHN,CHI,China,80,20,66,30,87,24,
+일본,JPN,JPN,Japan,54,46,95,92,88,42,
+대만,TWN,TAI,Taiwan,58,17,45,69,93,49,
+미국,USA,USA,U.S.A.,40,91,62,46,26,68,
+태국,THA,THA,Thailand,64,20,34,64,32,45,
+싱가포르,SGP,SIN,Singapore,74,20,48,8,72,46,
+홍콩,HKG,HOK,Hong Kong,68,25,57,29,61,17,
+베트남,VNM,VIE,Vietnam,70,20,40,30,57,35,
+인도네시아,IDN,IDO,Indonesia,78,14,46,48,62,38,
+말레이시아,MYS,MAL,Malaysia,104,26,50,36,41,57,
+필리핀,PHL,PHI,Philippines,94,32,64,44,27,42,
+러시아,RUS,RUS,Russia,93,39,36,95,81,20,
+캐나다,CAN,CAN,Canada,39,80,52,48,36,68,
+호주,AUS,AUL,Australia,38,90,61,51,21,71,
+영국,GBR,GBR,Great Britain,35,89,66,35,51,69,
+프랑스,FRA,FRA,France,68,71,43,86,63,48,
+독일,DEU,GER,Germany,35,67,66,65,83,40,
+인도,IND,IND,India,77,48,56,40,51,26,
+브라질,BRA,BRA,Brazil,69,38,49,76,44,59,
+멕시코,MEX,MEX,Mexico,81,30,69,82,24,97,
+튀르키예,TUR,TUR,Turkey,66,37,45,85,46,49,
+사우디아라비아,SAU,SAU,Saudi Arabia,,,,,36,52,PDI·IDV·MAS·UAI 없음(LTO·IVR만)
+아랍권(UAE 대용),,ARA,Arab countries,80,38,53,68,23,34,UAE 개별 점수 없음 → 아랍권 지역 점수로 대체
+몽골,MNG,,,,,,,,,Hofstede 데이터에 없음
+카자흐스탄,KAZ,,,,,,,,,Hofstede 데이터에 없음
