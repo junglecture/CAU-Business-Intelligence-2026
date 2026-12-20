@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzz vs Intent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a full-bleed language chooser that swaps for a single-column
+   results panel. Palette is a muted pine/clay pair on warm paper. */
+:root{
+  --paper:#F6F4EF; --card:#FFFFFF; --edge:#E4DFD5;
+  --ink:#1E2321; --mute:#6F726C; --faint:#9A9C96;
+  --pine:#1F6F62; --pine-soft:#DCEBE6; --clay:#C1642F; --clay-soft:#FBEADD;
+  --shadow:0 1px 2px rgba(30,35,33,.05),0 8px 24px rgba(30,35,33,.06);
+  --display:'Fraunces',Georgia,serif;
+  --body:'Inter',-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#151816; --card:#1D211F; --edge:#2E3330;
+    --ink:#ECEEEA; --mute:#9DA19B; --faint:#6E726C;
+    --pine:#5FB5A1; --pine-soft:#1C332E; --clay:#E09156; --clay-soft:#36261B;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#151816; --card:#1D211F; --edge:#2E3330;
+  --ink:#ECEEEA; --mute:#9DA19B; --faint:#6E726C;
+  --pine:#5FB5A1; --pine-soft:#1C332E; --clay:#E09156; --clay-soft:#36261B;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- chooser ---------- */
+#chooser{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:48px 0 64px}
+.kick{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);font-weight:600}
+#chooser h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:.5rem 0 .6rem;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:52ch;font-size:1.02rem}
+.pick{margin:38px 0 0;font-size:.9rem;color:var(--faint);letter-spacing:.02em}
+.langs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+@media(max-width:900px){.langs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.langs{grid-template-columns:repeat(2,1fr)}}
+.lang{
+  background:var(--card);border:1px solid var(--edge);border-radius:14px;
+  padding:18px 18px 16px;text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.lang:hover{transform:translateY(-3px);border-color:var(--pine);box-shadow:var(--shadow)}
+.lang .tag{font-size:.68rem;letter-spacing:.12em;color:var(--pine);font-weight:600}
+.lang .nm{font-family:var(--display);font-size:1.3rem;font-weight:700;margin:.25rem 0 .3rem}
+.lang .sub{font-size:.8rem;color:var(--mute);line-height:1.35}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:22px;border-top:1px solid var(--edge)}
+.fact b{font-family:var(--display);font-size:1.5rem;display:block;line-height:1.1}
+.fact span{font-size:.78rem;color:var(--faint)}
+
+/* ---------- results ---------- */
+#view{display:none;padding:26px 0 72px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.back{background:none;border:0;color:var(--mute);font-size:.86rem;padding:6px 2px}
+.back:hover{color:var(--pine)}
+.switch{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{
+  background:var(--card);border:1px solid var(--edge);border-radius:999px;
+  padding:6px 14px;font-size:.84rem;color:var(--mute);transition:all .12s;
+}
+.chip:hover{border-color:var(--pine);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff;font-weight:500}
+#view h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.015em;margin-bottom:.3rem}
+.sub2{color:var(--mute);font-size:.94rem;max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:24px 0}
+.tile{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:14px 16px}
+.tile b{font-family:var(--display);font-size:1.7rem;display:block;line-height:1.1}
+.tile span{font-size:.75rem;color:var(--faint);display:block;margin-top:2px}
+.tile.hl b{color:var(--clay)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:18px 18px 14px}
+.panel h3{font-size:.95rem;font-family:var(--body);font-weight:600;margin-bottom:2px}
+.panel .note{font-size:.78rem;color:var(--faint);margin-bottom:14px}
+.row{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:5px 0}
+.rank{font-size:.72rem;color:var(--faint);text-align:right}
+.barwrap{min-width:0}
+.nm2{font-size:.86rem;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:7px;background:var(--pine-soft);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--pine);border-radius:4px;transition:width .4s ease}
+.row.only .fill{background:var(--clay)}
+.row.only .track{background:var(--clay-soft)}
+.row.only .nm2{font-weight:600}
+.val{font-size:.8rem;color:var(--mute);white-space:nowrap}
+.legend{font-size:.76rem;color:var(--faint);margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.verdict{background:var(--pine-soft);border-radius:12px;padding:16px 18px;margin:18px 0;font-size:.92rem}
+.verdict b{font-weight:600}
+.warn{background:var(--clay-soft);border-left:3px solid var(--clay);border-radius:8px;padding:12px 15px;margin:16px 0;font-size:.85rem;color:var(--ink)}
+#gist{margin:0 0 16px}
+.gistline{margin:0 0 10px;font-size:.95rem;line-height:1.45}
+.themes{display:flex;flex-wrap:wrap;gap:6px}
+.theme{background:var(--pine-soft);color:var(--ink);border-radius:999px;
+  padding:4px 11px;font-size:.78rem;white-space:nowrap}
+.gistn{margin:10px 0 0;font-size:.76rem;color:var(--faint);
+  padding-bottom:12px;border-bottom:1px solid var(--edge)}
+.quote{border-left:2px solid var(--edge);padding:2px 0 2px 14px;margin:12px 0}
+.quote p{margin:0;font-size:.9rem}
+.quote .gloss{font-size:.8rem;color:var(--faint);margin-top:3px}
+details{margin-top:16px;border-top:1px solid var(--edge);padding-top:12px}
+summary{cursor:pointer;font-size:.88rem;color:var(--pine);font-weight:600;padding:4px 0;list-style:none;display:flex;align-items:center;gap:7px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+summary:hover{color:var(--pine)}
+details .inner{padding-top:12px;font-size:.86rem;color:var(--mute)}
+details .inner li{margin-bottom:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.ev{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--edge);font-size:.86rem}
+.ev:last-child{border:0}
+.ev .k{color:var(--mute)}
+.ev .v{font-variant-numeric:tabular-nums;font-weight:500}
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--edge);font-size:.78rem;color:var(--faint)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pair{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;font-size:.8rem}
+.pair b{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<section id="chooser">
+  <div class="wrap">
+    <p class="kick">Seoul travel comments · 2024–2026</p>
+    <h1>The places people talk about<br>are not the places they visit</h1>
+    <p class="lede">We read 45,539 YouTube comments on Seoul travel videos and
+      sorted every one into hype, visit intention, practical friction, or
+      a visit that already happened. Then we asked a simple question: does any
+      of it predict who actually shows up?</p>
+
+    <p class="pick">Pick a language to explore</p>
+    <div class="langs" id="langs"></div>
+
+    <div class="facts">
+      <div class="fact"><b class="num">45,539</b><span>comments read</span></div>
+      <div class="fact"><b class="num">34</b><span>places in Seoul</span></div>
+      <div class="fact"><b class="num">5</b><span>language markets</span></div>
+      <div class="fact"><b class="num">400</b><span>labelled by hand, three times over</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="view">
+  <div class="wrap">
+    <div class="bar">
+      <button class="back" id="back">← all languages</button>
+      <div class="switch" id="switch"></div>
+    </div>
+
+    <h2 id="title">—</h2>
+    <p class="sub2" id="sub">—</p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="cols">
+      <div class="panel">
+        <h3>If you rank by visit intention</h3>
+        <p class="note">Share of comments where someone says they plan to go</p>
+        <div id="listIntent"></div>
+        <div class="legend">
+          <span><span class="swatch" style="background:var(--clay)"></span>only this ranking finds it</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>If you rank by mention count</h3>
+        <p class="note">How the guide is built today</p>
+        <div id="listMention"></div>
+        <div class="legend">
+          <span><span class="swatch" style="background:var(--clay)"></span>only this ranking finds it</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict"></div>
+
+    <div class="cols">
+      <div class="panel">
+        <h3>What to warn this audience about</h3>
+        <p class="note">Share of comments reporting a practical obstacle</p>
+        <div id="listFriction"></div>
+        <div id="concWarn"></div>
+      </div>
+      <div class="panel">
+        <h3 id="exTitle">In their own words</h3>
+        <p class="note" id="exNote">Comments the classifier marked as friction</p>
+        <div id="gist"></div>
+        <div id="examples"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>How much do the guides overlap?</h3>
+      <p class="note">Places shared between this top ten and each other language's</p>
+      <div class="pairs" id="pairs"></div>
+    </div>
+
+    <details>
+      <summary>How we know this holds up</summary>
+      <div class="inner">
+        <ul>
+          <li><b>The labels.</b> Three of us labelled the same 400 comments
+            independently, after agreeing 13 boundary rules in advance.
+            Fleiss' kappa 0.935 to 0.978. The classifier matches that standard
+            at macro-F1 0.684.</li>
+          <li><b>Intention is not just loudness, but the result is borderline.</b>
+            A viral video lifts every kind of comment at once. In a Poisson
+            regression across all 97 place-and-language cells, intention still
+            predicts later post-visit comments after mention volume is
+            controlled for: coefficient +3.53, p = 0.014 with robust standard
+            errors. Each place appears in several languages, so those rows are
+            not independent; clustering the standard errors by place gives
+            p = 0.050. We report both and call it borderline rather than
+            significant.</li>
+          <li><b>The honest catch.</b> Mention count still predicts total
+            post-visit comments better overall. Intention adds information that
+            volume does not carry, but it does not replace it. Read both columns.</li>
+          <li><b>Language is not nationality.</b> We group by the language
+            someone chose to write in. English spans many countries and many
+            non-native speakers.</li>
+          <li><b>Periods.</b> Intention measured Nov 2024 to Dec 2025, visits
+            counted Jan to Oct 2026. A place needs 20 comments in that language
+            to be ranked.</li>
+        </ul>
+      </div>
+    </details>
+
+    <p class="foot">Business Intelligence team project, Chung-Ang University,
+      Fall 2026. Comments are public YouTube comments, shown without author
+      names.</p>
+  </div>
+</section>
+</main>
+<script>
+const DATA={"languages":[{"code":"en","name":"English","tag":"EN","places":29,"comments":8094,"byIntent":[{"place":"Seoul Forest","pct":18.9,"n":122,"only":true},{"place":"Cheonggyecheon","pct":18.6,"n":140,"only":true},{"place":"Bukhansan","pct":18.1,"n":105,"only":true},{"place":"Dongdaemun","pct":17.1,"n":164,"only":true},{"place":"National Museum of Korea","pct":15.9,"n":346,"only":false},{"place":"Myeongdong","pct":15.2,"n":211,"only":false},{"place":"Hangang Park","pct":13.5,"n":37,"only":true},{"place":"Changdeokgung","pct":13.3,"n":30,"only":true},{"place":"Ikseon-dong","pct":13.3,"n":45,"only":true},{"place":"Starfield Library","pct":10.5,"n":38,"only":true}],"byMention":[{"place":"Seongsu-dong","n":1874,"only":true},{"place":"Hongdae","n":1773,"only":true},{"place":"Lotte World","n":1104,"only":true},{"place":"Gwangjang Market","n":400,"only":true},{"place":"National Museum of Korea","n":346,"only":false},{"place":"Gyeongbokgung","n":300,"only":true},{"place":"Mangwon Market","n":288,"only":true},{"place":"Myeongdong","n":211,"only":false},{"place":"Bukchon Hanok Village","n":176,"only":true},{"place":"Inwangsan","n":170,"only":true}],"differ":8,"capped":false,"evidence":{"rho_intent":0.37,"rho_mention":0.68,"p10_intent":0.4,"p10_mention":0.8,"post2":267},"friction":[{"place":"Gwangjang Market","pct":17.2,"n":400},{"place":"Bukchon Hanok Village","pct":17.0,"n":176},{"place":"Myeongdong","pct":10.0,"n":211},{"place":"Itaewon","pct":6.8,"n":44},{"place":"Bukhansan","pct":6.7,"n":105},{"place":"Namdaemun Market","pct":6.7,"n":60}],"frictionTop":"Gwangjang Market","frictionConc":0.3,"examples":[{"text":"Avoid Gwangjang Market It’s dirty, overpriced, and even Koreans don’t go there anymore. Gwangjang market reuses food. YouTubers, don't promote Gwangjang Market.","en":null},{"text":"Please avoid this market at all cost It’s absolutely nothing but a tourist trap with ridiculously overpriced food and mediocre taste","en":null},{"text":"Avoid Gwangjang Market. It’s dirty, overpriced, and even Koreans don’t go there anymore.","en":null},{"text":"Don’t go to gwang jang market , people serving food are rude and tends to upcharge 10 to 20 percent more , go to other markets less known , less price and better service","en":null}],"summary":{"line":"Repeated warnings to stay away: overpriced, dirty, and rude. Several are written by Koreans.","themes":["Called a tourist trap","Prices marked up for visitors","Hygiene and reused food"],"n":69},"exVideos":4},{"code":"ja","name":"Japanese","tag":"JA","places":16,"comments":2560,"byIntent":[{"place":"Dongdaemun","pct":50.0,"n":40,"only":true},{"place":"Insadong","pct":31.5,"n":54,"only":true},{"place":"Namdaemun Market","pct":27.2,"n":235,"only":false},{"place":"Starfield Library","pct":27.0,"n":63,"only":false},{"place":"Garosu-gil","pct":26.9,"n":26,"only":true},{"place":"Mangwon Market","pct":24.9,"n":221,"only":false},{"place":"Gyeongbokgung","pct":24.1,"n":54,"only":false},{"place":"Itaewon","pct":18.4,"n":38,"only":true},{"place":"Hongdae","pct":17.0,"n":329,"only":false},{"place":"Gwangjang Market","pct":16.1,"n":279,"only":false}],"byMention":[{"place":"Myeongdong","n":785,"only":true},{"place":"Hongdae","n":329,"only":false},{"place":"Gwangjang Market","n":279,"only":false},{"place":"Namdaemun Market","n":235,"only":false},{"place":"Mangwon Market","n":221,"only":false},{"place":"Lotte World","n":199,"only":true},{"place":"Bukhansan","n":113,"only":true},{"place":"Starfield Library","n":63,"only":false},{"place":"Euljiro","n":54,"only":true},{"place":"Gyeongbokgung","n":54,"only":false}],"differ":4,"capped":false,"evidence":{"rho_intent":0.33,"rho_mention":0.46,"p10_intent":0.6,"p10_mention":0.7,"post2":356},"friction":[{"place":"Gwangjang Market","pct":20.4,"n":279},{"place":"Garosu-gil","pct":15.4,"n":26},{"place":"Lotte World Tower","pct":14.0,"n":50},{"place":"Namdaemun Market","pct":9.8,"n":235},{"place":"Mangwon Market","pct":9.0,"n":221},{"place":"Bukhansan","pct":8.0,"n":113}],"frictionTop":"Gwangjang Market","frictionConc":0.81,"examples":[{"text":"皆さん注意してくださいね。韓国のレバーは特に臭みが強いてす。独特な臭みですので人を選ぶかもしれないです。私はレバ刺しが好きだったけどこのレバ刺しは食べられなかった。別の店でリベンジしたけどダメでユッケだけ食べて帰国しました。","en":"A warning: Korean liver has a very strong smell. I like raw liver but I could not eat this one. I tried another shop and still could not, so I just had yukhoe and went home."},{"text":"ここは外国人がよく訪れる市場です。商人たちがぼったくりをして正常な価格を受け取らないことで有名で、ニュースにもよく出ます。それで韓国人は行きません。 外国人の方ももう行かないでください. 税金も払わないように現金だけもらって、カードは使えないというところが広蔵市場の商人たちです。とても悪いです","en":"This market is known for vendors overcharging, and it is often in the news, so Koreans do not go. Please stop going. They take cash only so they do not pay tax, and claim cards do not work."},{"text":"牛は必ず菌を持ってますので 気をつけて下さい。 加熱殺菌は必須です。 臭いがある＝菌有りです 思い出して下さい。 ユッケでo157感染→死亡 ゆえに日本で食べれなく なったんですから。 まして韓国で感染なんて…。 想像すると恐ろしいです。","en":"Beef always carries bacteria, so be careful. Heat it. A smell means bacteria. Remember the O157 deaths from yukhoe, which is why we cannot eat it in Japan any more. Getting infected in Korea does not bear thinking about."},{"text":"韓国の生レバーに憧れて何軒か行ったんですけど、私は独特の臭みで食べられませんでした…😅 日本でレバー食べられなくなっちゃったのが悔し過ぎます…😢","en":"I had wanted to try Korean raw liver and went to several places, but the smell was too much for me."}],"summary":{"line":"Food safety above all, especially raw liver. Overcharging comes second.","themes":["Raw liver smell and infection risk","Cash only, cards refused","Vendors overcharging"],"n":57},"exVideos":3},{"code":"ko","name":"Korean","tag":"KO","places":25,"comments":5757,"byIntent":[{"place":"Lotte World","pct":13.9,"n":137,"only":false},{"place":"Dongdaemun","pct":13.8,"n":58,"only":true},{"place":"Tongin Market","pct":12.7,"n":1105,"only":false},{"place":"Bukhansan","pct":8.6,"n":232,"only":false},{"place":"Starfield Library","pct":8.5,"n":71,"only":true},{"place":"Inwangsan","pct":8.3,"n":48,"only":true},{"place":"National Museum of Korea","pct":8.2,"n":1566,"only":false},{"place":"Seongsu-dong","pct":7.9,"n":63,"only":true},{"place":"Changdeokgung","pct":6.7,"n":30,"only":true},{"place":"Myeongdong","pct":6.0,"n":50,"only":true}],"byMention":[{"place":"National Museum of Korea","n":1566,"only":false},{"place":"Tongin Market","n":1105,"only":false},{"place":"Cheonggyecheon","n":737,"only":true},{"place":"N Seoul Tower","n":427,"only":true},{"place":"Gyeongbokgung","n":357,"only":true},{"place":"Namdaemun Market","n":240,"only":true},{"place":"Bukhansan","n":232,"only":false},{"place":"Lotte World","n":137,"only":false},{"place":"Mangwon Market","n":105,"only":true},{"place":"Gwangjang Market","n":103,"only":true}],"differ":6,"capped":false,"evidence":{"rho_intent":0.33,"rho_mention":0.2,"p10_intent":0.5,"p10_mention":0.6,"post2":305},"friction":[{"place":"Gwangjang Market","pct":32.0,"n":103},{"place":"Itaewon","pct":25.0,"n":20},{"place":"Myeongdong","pct":24.0,"n":50},{"place":"Cheonggyecheon","pct":21.6,"n":737},{"place":"Namdaemun Market","pct":20.8,"n":240},{"place":"Ikseon-dong","pct":20.0,"n":70}],"frictionTop":"Gwangjang Market","frictionConc":0.39,"examples":[{"text":"광장시장은 멍청한 외국인들 사기치는 곳입니다. 가지마세요. 그 시간에 다른 좋은 곳으로 가세요. 너무 비싸고 불친절합니다.","en":"Gwangjang Market is a place for cheating clueless foreigners. Do not go. Spend that time somewhere better. Too expensive and unfriendly."},{"text":"같은 한국인한테도 바가지씌우고 위생도 더럽고, 불친절한데 언어가 통하지 않은 외국인 한테는 오죽할까 ??? 😡 \" DON 'T GO GWANGJANG MARKET \"","en":"They overcharge even fellow Koreans, it is dirty and unfriendly, so imagine how it is for foreigners who cannot speak the language."},{"text":"광장시장은 가지 마세요. 너무 비싸고 불친절해요.","en":"Do not go to Gwangjang Market. Too expensive and unfriendly."},{"text":"한국인입니다. 카드결제도 안되고 가격도 너무 비싸게 받아서 안갑니다. 우리나라는 조금만 사람이 많으면 뭐든 비싸게 받으려고 해서 국내관광지를 조금 기피하는 경향이 있습니다. 관광객이 많아서 안가는게 아닙니다.","en":"I am Korean. Cards are not accepted and prices are far too high, so I do not go. Here, the moment a place gets busy everything gets expensive, which is why locals avoid our own tourist spots."}],"summary":{"line":"Koreans telling visitors not to come. 바가지, overcharging, is named in almost every comment.","themes":["바가지 overcharging, locals included","Cash only, no cards","Unhygienic handling"],"n":33},"exVideos":4},{"code":"vi","name":"Vietnamese","tag":"VI","places":11,"comments":1132,"byIntent":[{"place":"Namdaemun Market","pct":20.8,"n":48,"only":false},{"place":"Gwangjang Market","pct":8.3,"n":24,"only":true},{"place":"Lotte World","pct":8.1,"n":62,"only":false},{"place":"Mangwon Market","pct":6.5,"n":31,"only":false},{"place":"Myeongdong","pct":6.1,"n":261,"only":false},{"place":"Dongdaemun","pct":5.7,"n":35,"only":false},{"place":"Hongdae","pct":5.0,"n":120,"only":false},{"place":"Bukhansan","pct":4.4,"n":45,"only":false},{"place":"Gyeongbokgung","pct":2.4,"n":167,"only":false},{"place":"Starfield Library","pct":2.2,"n":89,"only":false}],"byMention":[{"place":"Myeongdong","n":261,"only":false},{"place":"N Seoul Tower","n":250,"only":true},{"place":"Gyeongbokgung","n":167,"only":false},{"place":"Hongdae","n":120,"only":false},{"place":"Starfield Library","n":89,"only":false},{"place":"Lotte World","n":62,"only":false},{"place":"Namdaemun Market","n":48,"only":false},{"place":"Bukhansan","n":45,"only":false},{"place":"Dongdaemun","n":35,"only":false},{"place":"Mangwon Market","n":31,"only":false}],"differ":1,"capped":false,"evidence":null,"friction":[{"place":"Myeongdong","pct":22.2,"n":261},{"place":"Hongdae","pct":5.0,"n":120},{"place":"Gyeongbokgung","pct":4.8,"n":167},{"place":"Gwangjang Market","pct":4.2,"n":24},{"place":"Bukhansan","pct":2.2,"n":45},{"place":"Namdaemun Market","pct":2.1,"n":48}],"frictionTop":"Myeongdong","frictionConc":0.97,"examples":[{"text":"Đã đến đây và ăn vài thứ. Ôi nó mắc quá chời mắc. 1 ng bạn của tui còn mua củ khoai lang 5k won .","en":"I went and ate a few things. So expensive. A friend of mine paid 5,000 won for one sweet potato."},{"text":"Mang tiếng ăn đồ lề đường nhưng giá không hề lề đường chút nào 😂","en":"Called street food, but the prices are nothing like street food."},{"text":"Mấy món ăn vặt mà 680k.ở vn làm bữa lẩu quá ngon😂😂😂","en":"680,000 dong for snacks. In Vietnam that buys a very good hotpot meal."},{"text":"Cái gì cũng 200k hết, hơi căng 🥹","en":"Everything is 200,000 dong. A bit much."}],"summary":{"line":"Price, and nothing else. Every figure gets converted back into dong.","themes":["Street food at restaurant prices","Compared with Vietnamese prices","680,000 dong for snacks"],"n":58,"note":"Nearly all of these come from one video, so read them as one audience reacting, not a market-wide pattern."},"exVideos":1},{"code":"zh","name":"Chinese","tag":"ZH","places":16,"comments":4821,"byIntent":[{"place":"Hangang Park","pct":30.4,"n":23,"only":true},{"place":"Myeongdong","pct":29.7,"n":1405,"only":false},{"place":"Hongdae","pct":29.6,"n":371,"only":false},{"place":"Bukchon Hanok Village","pct":27.4,"n":73,"only":false},{"place":"Noryangjin Fish Market","pct":20.0,"n":25,"only":true},{"place":"Namdaemun Market","pct":18.3,"n":235,"only":false},{"place":"Seongsu-dong","pct":16.7,"n":24,"only":true},{"place":"Dongdaemun","pct":16.0,"n":564,"only":false},{"place":"Starfield Library","pct":15.7,"n":51,"only":true},{"place":"Lotte World","pct":14.6,"n":41,"only":true}],"byMention":[{"place":"Myeongdong","n":1405,"only":false},{"place":"Gwangjang Market","n":1276,"only":true},{"place":"Dongdaemun","n":564,"only":false},{"place":"Lotte World Tower","n":374,"only":true},{"place":"Hongdae","n":371,"only":false},{"place":"Namdaemun Market","n":235,"only":false},{"place":"Mangwon Market","n":138,"only":true},{"place":"Yeonnam-dong","n":104,"only":true},{"place":"Ikseon-dong","n":95,"only":true},{"place":"Bukchon Hanok Village","n":73,"only":false}],"differ":5,"capped":false,"evidence":{"rho_intent":0.22,"rho_mention":0.36,"p10_intent":0.8,"p10_mention":0.6,"post2":296},"friction":[{"place":"Gwangjang Market","pct":48.6,"n":1276},{"place":"Noryangjin Fish Market","pct":20.0,"n":25},{"place":"Myeongdong","pct":11.0,"n":1405},{"place":"Namdaemun Market","pct":10.6,"n":235},{"place":"Hangang Park","pct":8.7,"n":23},{"place":"Dongdaemun","pct":8.0,"n":564}],"frictionTop":"Gwangjang Market","frictionConc":0.54,"examples":[{"text":"10月第一次去韓國，廣藏市場中間走道吃什麼綠豆餅，難吃死了又貴，一個服務員大陸人口氣差，根本擺明就是坑人，真的夠爛死了， 我覺得首爾觀光區地方很多貴又普通吃，算好，一堆又貴又難吃 不是觀光區，可能較行可吃，消費合理😊","en":"First trip to Korea in October. Had the mung bean pancake in the middle aisle at Gwangjang, awful and expensive, and one server was rude. Plainly a rip-off. Seoul's tourist areas are mostly expensive and ordinary."},{"text":"我有一次去網路推薦的맛집,雖然不是在廣藏，是在清涼里，一樣被坑錢，但是當時只被坑2000想說老闆算錯，算了，事後才發現他們故意坑殺外國人，即使我會韓文也被坑","en":"I once went to a place recommended online, not Gwangjang but Cheongnyangni, and got overcharged too. Only by 2,000 so I let it go, then realised they do it to foreigners deliberately. I speak Korean and was still cheated."},{"text":"有些東西去傳統市場，有些東西會去賣場。 前一陣子去韓國，有到明洞附近想吃一間拌飯結果沒注意到沒開，於是轉去廣藏市場晃晃 最後只吃了一盤辣炒年糕，價格並不是說非常貴，但的確是跟市區的店面價格幾乎一樣， 然後整條路上幾乎都賣一樣的東西，那這樣我不是倒不如去更乾淨更方便還可以逛街的地方吃就好了?","en":"I went to Gwangjang after a bibimbap place near Myeongdong turned out to be closed. I only had one plate of tteokbokki. Not outrageously priced, but about the same as a city-centre restaurant, and the whole street sells the same things."},{"text":"我去過一次，之後沒再去過。 因為我看所有攤販都賣一樣的東西，生章魚的缸也十分髒。 攤販A缺貨就拿攤販B的。所以根本沒有特色可言。 找到一家店食一下，我就坐在炒年糕的鐵盤附近（鐵盤位置比我頭高）。我一邊食，年糕醬就一直被炒到我頭上。 阿姨看到但沒道歉。 所以以後都不再去了。","en":"I went once and never again. Every stall sells the same thing and the live octopus tanks are filthy. When one stall runs out they take from another. I sat near the tteokbokki griddle, which was above my head, and sauce kept splashing onto me."}],"summary":{"line":"Being charged differently as a foreigner, and treated differently too. Many say they will not return.","themes":["Deliberate overcharging of foreigners","Rude or dismissive vendors","Dirty tanks, reused food"],"n":620},"exVideos":3}],"pairs":{"en-ja":{"n":2,"places":["Dongdaemun","Starfield Library"]},"en-ko":{"n":6,"places":["Bukhansan","Changdeokgung","Dongdaemun","Myeongdong","National Museum of Korea","Starfield Library"]},"en-vi":{"n":4,"places":["Bukhansan","Dongdaemun","Myeongdong","Starfield Library"]},"en-zh":{"n":4,"places":["Dongdaemun","Hangang Park","Myeongdong","Starfield Library"]},"ja-en":{"n":2,"places":["Dongdaemun","Starfield Library"]},"ja-ko":{"n":2,"places":["Dongdaemun","Starfield Library"]},"ja-vi":{"n":7,"places":["Dongdaemun","Gwangjang Market","Gyeongbokgung","Hongdae","Mangwon Market","Namdaemun Market","Starfield Library"]},"ja-zh":{"n":4,"places":["Dongdaemun","Hongdae","Namdaemun Market","Starfield Library"]},"ko-en":{"n":6,"places":["Bukhansan","Changdeokgung","Dongdaemun","Myeongdong","National Museum of Korea","Starfield Library"]},"ko-ja":{"n":2,"places":["Dongdaemun","Starfield Library"]},"ko-vi":{"n":5,"places":["Bukhansan","Dongdaemun","Lotte World","Myeongdong","Starfield Library"]},"ko-zh":{"n":5,"places":["Dongdaemun","Lotte World","Myeongdong","Seongsu-dong","Starfield Library"]},"vi-en":{"n":4,"places":["Bukhansan","Dongdaemun","Myeongdong","Starfield Library"]},"vi-ja":{"n":7,"places":["Dongdaemun","Gwangjang Market","Gyeongbokgung","Hongdae","Mangwon Market","Namdaemun Market","Starfield Library"]},"vi-ko":{"n":5,"places":["Bukhansan","Dongdaemun","Lotte World","Myeongdong","Starfield Library"]},"vi-zh":{"n":6,"places":["Dongdaemun","Hongdae","Lotte World","Myeongdong","Namdaemun Market","Starfield Library"]},"zh-en":{"n":4,"places":["Dongdaemun","Hangang Park","Myeongdong","Starfield Library"]},"zh-ja":{"n":4,"places":["Dongdaemun","Hongdae","Namdaemun Market","Starfield Library"]},"zh-ko":{"n":5,"places":["Dongdaemun","Lotte World","Myeongdong","Seongsu-dong","Starfield Library"]},"zh-vi":{"n":6,"places":["Dongdaemun","Hongdae","Lotte World","Myeongdong","Namdaemun Market","Starfield Library"]}},"meta":{"totalComments":45539,"totalPlaces":34,"cells":97,"kappaLow":0.935,"kappaHigh":0.978,"macroF1":0.684,"poissonCoef":3.53,"poissonP":0.014,"jaccardMean":0.3,"period1":"Nov 2024 – Dec 2025","period2":"Jan – Oct 2026","poissonPClustered":0.05,"poissonVerdict":"borderline"}};
+const $ = s => document.querySelector(s);
+const byCode = Object.fromEntries(DATA.languages.map(l => [l.code, l]));
+const ORDER = DATA.languages.map(l => l.code);
+const esc = s => String(s).replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let current = null;
+
+/* ---------- chooser ---------- */
+$('#langs').innerHTML = DATA.languages.map(l => `
+  <button class="lang" data-code="${l.code}">
+    <div class="tag">${l.tag}</div>
+    <div class="nm">${l.name}</div>
+    <div class="sub">${l.places} places · ${l.comments.toLocaleString()} comments</div>
+  </button>`).join('');
+
+$('#switch').innerHTML = ORDER.map(c => `
+  <button class="chip" data-code="${c}" aria-pressed="false">${byCode[c].name}</button>`).join('');
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-code]');
+  if (b) { show(b.dataset.code); return; }
+  if (e.target.closest('#back')) home();
+});
+
+function home() {
+  $('#view').style.display = 'none';
+  $('#chooser').style.display = 'flex';
+  history.replaceState(null, '', location.pathname);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- bars ---------- */
+function bars(items, field, fmt) {
+  const max = Math.max(...items.map(i => i[field]));
+  return items.map((it, n) => `
+    <div class="row${it.only ? ' only' : ''}">
+      <div class="rank num">${n + 1}</div>
+      <div class="barwrap">
+        <div class="nm2" title="${esc(it.place)}">${esc(it.place)}</div>
+        <div class="track"><div class="fill" style="width:${(it[field] / max * 100).toFixed(1)}%"></div></div>
+      </div>
+      <div class="val num">${fmt(it)}</div>
+    </div>`).join('');
+}
+
+/* ---------- render ---------- */
+function show(code) {
+  const d = byCode[code];
+  if (!d) return;
+  current = code;
+  $('#chooser').style.display = 'none';
+  $('#view').style.display = 'block';
+
+  document.querySelectorAll('.chip').forEach(c =>
+    c.setAttribute('aria-pressed', c.dataset.code === code));
+
+  $('#title').textContent = `The ${d.name} guide`;
+  $('#sub').textContent =
+    `Two ways to rank the same ${d.places} places, from ${d.comments.toLocaleString()} ${d.name} comments.`;
+
+  const tiles = [
+    ['Places ranked', d.places, false],
+    ['Comments', d.comments.toLocaleString(), false],
+    [d.capped ? 'Order changes' : 'Swapped in or out',
+     d.capped ? 'all ' + d.places : d.differ + ' of 10', true],
+  ];
+  if (d.evidence) tiles.push(['Visits to check against', d.evidence.post2, false]);
+  $('#tiles').innerHTML = tiles.map(([k, v, hl]) =>
+    `<div class="tile${hl ? ' hl' : ''}"><b class="num">${v}</b><span>${k}</span></div>`).join('');
+
+  $('#listIntent').innerHTML = bars(d.byIntent, 'pct',
+    i => `${i.pct}% <span style="color:var(--faint)">of ${i.n.toLocaleString()}</span>`);
+  $('#listMention').innerHTML = bars(d.byMention, 'n',
+    i => i.n.toLocaleString());
+
+  const onlyI = d.byIntent.filter(i => i.only).map(i => i.place);
+  const onlyM = d.byMention.filter(i => i.only).map(i => i.place);
+  let v;
+  if (d.capped) {
+    v = `<b>Only ${d.places} places qualify in ${d.name}</b>, so both lists hold
+         the same places and only the order differs. The guide would lead with
+         <b>${esc(d.byIntent[0].place)}</b> by intention, but
+         <b>${esc(d.byMention[0].place)}</b> by mention count.`;
+  } else if (onlyI.length) {
+    v = `<b>${onlyI.length} ${onlyI.length === 1 ? 'place' : 'places'} would be
+         promoted only if you rank by intention:</b> ${esc(onlyI.join(', '))}.
+         Counting mentions would send readers to ${esc(onlyM.join(', '))} instead.`;
+  } else {
+    v = `Both methods pick the same ten places for ${d.name}.`;
+  }
+  if (d.evidence) {
+    const e = d.evidence;
+    v += `<div class="grid2" style="margin-top:14px">
+      <div><div class="ev"><span class="k">Predicts later visits (by intention)</span><span class="v">${e.rho_intent}</span></div>
+           <div class="ev"><span class="k">Predicts later visits (by mentions)</span><span class="v">${e.rho_mention}</span></div></div>
+      <div><div class="ev"><span class="k">Top 10 hit rate (intention)</span><span class="v">${e.p10_intent}</span></div>
+           <div class="ev"><span class="k">Top 10 hit rate (mentions)</span><span class="v">${e.p10_mention}</span></div></div>
+    </div>`;
+  } else {
+    v += `<div style="margin-top:12px;color:var(--mute);font-size:.86rem">
+      Too few ${d.name} comments from people who had already visited to test the
+      ranking here, so we show it without a score.</div>`;
+  }
+  $('#verdict').innerHTML = v;
+
+  $('#listFriction').innerHTML = bars(d.friction, 'pct',
+    i => `${i.pct}% <span style="color:var(--faint)">of ${i.n.toLocaleString()}</span>`);
+
+  $('#concWarn').innerHTML = d.frictionConc >= 0.4
+    ? `<div class="warn"><b>Read ${esc(d.frictionTop)} with care.</b>
+       ${Math.round(d.frictionConc * 100)}% of those comments come from a single
+       video, so this reflects one upload as much as the place.</div>` : '';
+
+  $('#exTitle').textContent = `What ${d.name} visitors complain about`;
+  $('#exNote').textContent = `Real comments about ${d.frictionTop}, unedited`;
+
+  const s = d.summary;
+  $('#gist').innerHTML = s ? `
+    <p class="gistline">${esc(s.line)}</p>
+    <div class="themes">${s.themes.map(t =>
+      `<span class="theme">${esc(t)}</span>`).join('')}</div>
+    <p class="gistn">Read across all ${s.n} friction comments about ${esc(d.frictionTop)}.${
+      s.note ? ' ' + esc(s.note) : ''}</p>` : '';
+  $('#examples').innerHTML = d.examples.map(x => `
+    <div class="quote"><p>${esc(x.text)}</p>${
+      x.en ? `<p class="gloss">${esc(x.en)}</p>` : ''}</div>`).join('')
+    || '<p class="note">No examples available for this language.</p>';
+
+  $('#pairs').innerHTML = ORDER.filter(c => c !== code).map(c => {
+    const p = DATA.pairs[`${code}-${c}`];
+    const n = p ? p.n : 0;
+    return `<div class="pair" title="${p && p.places.length ? esc(p.places.join(', ')) : 'nothing in common'}">
+      ${byCode[c].name} <b>${n}/10</b></div>`;
+  }).join('');
+
+  history.replaceState(null, '', '#' + code);
+  window.scrollTo(0, 0);
+}
+
+const start = location.hash.slice(1);
+if (byCode[start]) show(start);
+</script>
+</body>
+</html>

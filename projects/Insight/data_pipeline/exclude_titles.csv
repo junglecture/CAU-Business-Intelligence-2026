@@ -1,0 +1,8 @@
+place,pattern,reason
+Dongdaemun,squid\s*game|round\s*6|roblox|오징어\s*게임|鱿鱼游戏|魷魚遊戲|イカゲーム,Squid Game 3 song/game named Dongdaemun
+Itaewon,itaewon\s*class|梨泰院\s*class|梨泰院クラス|이태원\s*클라쓰|ノンセロイ,Itaewon Class TV drama
+Itaewon,stampede|crowd\s*crush|踩踏|雑踏事故|참사|trag[ée]d[iy]a?|estampida|thảm\s*(kịch|họa|án)|悲劇|悲剧|halloween\s*disaster,2022 Itaewon crowd crush coverage
+Hongdae,hongdae\s*(guy|boy),Hongdae guy comedy meme
+*,street\s*interview|길거리\s*인터뷰|街头采访|街頭訪問|街頭インタビュー,street interviews about Korea in general
+*,워크돌|스트레이키즈|stray\s*kids,idol variety show filmed at the place
+*,minecraft|roblox|bluearchive|ブルアカ,video game content
