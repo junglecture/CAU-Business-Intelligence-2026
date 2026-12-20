@@ -1,0 +1,22 @@
+# data files are too large for GitHub (shared on the team Notion page)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# secrets and OS files
+.env
+.DS_Store
+
+# lecture materials: local only, not allowed in the public repo
+course_materials/
+
+# Model outputs, local notes and IDE settings
+outputs/
+.idea/
