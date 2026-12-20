@@ -86,5 +86,6 @@ Models and results are written to `outputs/`, which is not on GitHub.
 - Proposal slides: `docs/proposal_slides.pdf`
 - Final slides (open in a browser, arrow keys to move): `docs/final_slides.html`,
   with the progress page: `docs/final_slides_with_progress.html`
+- Final presentation slides in Korean (Dec 20): `docs/final_slides_ko.html`
 - Final report: `docs/final_report.docx`, PDF: `docs/final_report.pdf`
 - Demo video: to be added
