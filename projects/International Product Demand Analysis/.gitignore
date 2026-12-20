@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+data/raw/
+data/processed/
+results/private/
+results/cache/
+*.log
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml
+*credentials*.json
+*.zip

@@ -1,0 +1,36 @@
+{
+  "dataset_id": "uci",
+  "generated_at": "2026-12-07T12:18:16.834031+00:00",
+  "source_manifest_sha256": "77c1a198eb94244707e91caf44f82c4a6e0017014a95d4c60c5aaba5cfd763a4",
+  "insights": {
+    "country_origin_pairs": 84,
+    "observed_markets": 43,
+    "origin_count": 3,
+    "global_country_origin_mean": 0.4546316741624147,
+    "positive_local_pairs": 21,
+    "negative_local_pairs": 4,
+    "defined_local_pairs": 84,
+    "policy_frequencies": {
+      "global": 124,
+      "hybrid": 2,
+      "local": 2
+    },
+    "largest_local_gain": {
+      "country": "Belgium",
+      "origin_id": "UCI-2",
+      "gain_pp": 31.25
+    },
+    "smallest_local_gain": {
+      "country": "Portugal",
+      "origin_id": "UCI-3",
+      "gain_pp": -11.764705882352944
+    },
+    "community_selected_fits": 3,
+    "community_silhouette_min": 0.04893061894832454,
+    "community_silhouette_max": 0.05109740837732235,
+    "community_mean_ari_min": 0.42261249899977466
+  },
+  "notebooks_executed": true,
+  "actual_video_recorded": true,
+  "source_python": "3.12.10"
+}

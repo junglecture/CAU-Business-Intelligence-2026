@@ -1,0 +1,14 @@
+{
+  "dataset_id": "thelook",
+  "completed_at": "2026-12-07T08:31:07.394611+00:00",
+  "added_contexts": [
+    {
+      "origin_id": "THELOOK-1",
+      "country": "Colombia",
+      "target_orders": 0,
+      "reason": "Market appears in permitted validation history but has no test orders."
+    }
+  ],
+  "nonempty_target_denominators_changed": false,
+  "definition": "Real historical global rankings for validation-only markets; zero future targets remain undefined, not zero performance."
+}

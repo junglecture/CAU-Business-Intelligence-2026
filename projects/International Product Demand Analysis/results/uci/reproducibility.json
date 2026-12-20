@@ -1,0 +1,416 @@
+{
+  "dataset_id": "uci",
+  "generated_at": "2026-12-07T12:16:49.518643+00:00",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "tests": {
+    "tests": 180,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 64.854
+  },
+  "test_report_sha256": "13b5f7f70d146dcca0b38694e5e8308af339f4fd76bac6b62f43f7ba45ef469e",
+  "quality_checks": [
+    {
+      "check": "tests",
+      "command": "python -m pytest -q --junitxml=results/private/final-tests.xml --basetemp=results/private/final-pytest",
+      "exit_code": 0,
+      "runtime_seconds": 66.06906369997887,
+      "completed_at": "2026-12-07T12:16:43.599766+00:00",
+      "warning_count": 14,
+      "warning_categories": [
+        "PyparsingDeprecationWarning"
+      ]
+    },
+    {
+      "check": "lint",
+      "command": "python -m ruff check src scripts dashboard tests",
+      "exit_code": 0,
+      "runtime_seconds": 0.14529399998718873,
+      "completed_at": "2026-12-07T12:16:43.745304+00:00"
+    },
+    {
+      "check": "compile",
+      "command": "python -m compileall -q src scripts dashboard",
+      "exit_code": 0,
+      "runtime_seconds": 0.14658880000934005,
+      "completed_at": "2026-12-07T12:16:43.891264+00:00"
+    },
+    {
+      "check": "dependencies",
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "runtime_seconds": 0.8964642999926582,
+      "completed_at": "2026-12-07T12:16:44.788225+00:00"
+    }
+  ],
+  "real_data_phases": {
+    "prepare": {
+      "command": "python -m scripts.prepare_data --dataset uci",
+      "started_at_utc": "2026-12-07T05:41:41.561551+00:00",
+      "dataset_id": "uci",
+      "exit_code": 0,
+      "outcome": "prepared",
+      "runtime_seconds": 57.79269249999197,
+      "finished_at_utc": "2026-12-07T05:42:39.354946+00:00"
+    },
+    "analysis": {
+      "command": "python -m scripts.run_analysis --dataset uci",
+      "started_at_utc": "2026-12-07T05:45:57.980560+00:00",
+      "dataset_id": "uci",
+      "exit_code": 0,
+      "outcome": "generated",
+      "runtime_seconds": 14.499071399972308,
+      "finished_at_utc": "2026-12-07T05:46:12.479349+00:00"
+    },
+    "validate": {
+      "command": "python -m scripts.run_evaluation --dataset uci --phase validate",
+      "exit_code": 0,
+      "runtime_seconds": 47.08468069997616,
+      "completed_at": "2026-12-07T05:47:02.559514+00:00",
+      "origins": [
+        {
+          "origin_id": "UCI-1",
+          "start": "2009-12-01",
+          "validation_start": "2010-12-01",
+          "test_start": "2011-02-01",
+          "end": "2011-04-01"
+        },
+        {
+          "origin_id": "UCI-2",
+          "start": "2009-12-01",
+          "validation_start": "2011-04-01",
+          "test_start": "2011-06-01",
+          "end": "2011-08-01"
+        },
+        {
+          "origin_id": "UCI-3",
+          "start": "2009-12-01",
+          "validation_start": "2011-08-01",
+          "test_start": "2011-10-01",
+          "end": "2011-12-01"
+        }
+      ]
+    },
+    "freeze": {
+      "command": "python -m scripts.run_evaluation --dataset uci --phase freeze",
+      "exit_code": 0,
+      "runtime_seconds": 0.0758285999763757,
+      "completed_at": "2026-12-07T05:56:58.436011+00:00",
+      "origins": [
+        {
+          "origin_id": "UCI-1",
+          "start": "2009-12-01",
+          "validation_start": "2010-12-01",
+          "test_start": "2011-02-01",
+          "end": "2011-04-01"
+        },
+        {
+          "origin_id": "UCI-2",
+          "start": "2009-12-01",
+          "validation_start": "2011-04-01",
+          "test_start": "2011-06-01",
+          "end": "2011-08-01"
+        },
+        {
+          "origin_id": "UCI-3",
+          "start": "2009-12-01",
+          "validation_start": "2011-08-01",
+          "test_start": "2011-10-01",
+          "end": "2011-12-01"
+        }
+      ]
+    },
+    "test": {
+      "command": "python -m scripts.run_evaluation --dataset uci --phase test",
+      "exit_code": 0,
+      "runtime_seconds": 785.0326853999868,
+      "completed_at": "2026-12-07T06:10:08.298826+00:00",
+      "origins": [
+        {
+          "origin_id": "UCI-1",
+          "start": "2009-12-01",
+          "validation_start": "2010-12-01",
+          "test_start": "2011-02-01",
+          "end": "2011-04-01"
+        },
+        {
+          "origin_id": "UCI-2",
+          "start": "2009-12-01",
+          "validation_start": "2011-04-01",
+          "test_start": "2011-06-01",
+          "end": "2011-08-01"
+        },
+        {
+          "origin_id": "UCI-3",
+          "start": "2009-12-01",
+          "validation_start": "2011-08-01",
+          "test_start": "2011-10-01",
+          "end": "2011-12-01"
+        }
+      ]
+    },
+    "revision": {
+      "dataset_id": "uci",
+      "command": "python -m scripts.run_revision --dataset uci",
+      "started_at": "2026-12-07T08:07:31.524746+00:00",
+      "implementation_sha256": "48d62ab896eb89f88d0f348c38e5deacb7f75ea79205eb5cf4b7034ac261f94a",
+      "exit_code": 0,
+      "completed_at": "2026-12-07T08:24:38.254527+00:00",
+      "runtime_seconds": 1026.7305142999976
+    },
+    "robustness": {
+      "command": "python -m scripts.run_evaluation --dataset uci --phase robustness",
+      "dataset_id": "uci",
+      "started_at": "2026-12-07T06:17:17.229217+00:00",
+      "origins": [
+        {
+          "origin_id": "UCI-1",
+          "start": "2009-12-01",
+          "validation_start": "2010-12-01",
+          "test_start": "2011-02-01",
+          "end": "2011-04-01"
+        },
+        {
+          "origin_id": "UCI-2",
+          "start": "2009-12-01",
+          "validation_start": "2011-04-01",
+          "test_start": "2011-06-01",
+          "end": "2011-08-01"
+        },
+        {
+          "origin_id": "UCI-3",
+          "start": "2009-12-01",
+          "validation_start": "2011-08-01",
+          "test_start": "2011-10-01",
+          "end": "2011-12-01"
+        }
+      ],
+      "exit_code": 0,
+      "runtime_seconds": 1942.8182760000345,
+      "completed_at": "2026-12-07T06:49:40.001815+00:00"
+    },
+    "local-history": {
+      "command": "python -m scripts.run_evaluation --dataset uci --phase local-history --workers 2",
+      "dataset_id": "uci",
+      "started_at": "2026-12-07T06:51:29.765945+00:00",
+      "origins": [
+        {
+          "origin_id": "UCI-1",
+          "start": "2009-12-01",
+          "validation_start": "2010-12-01",
+          "test_start": "2011-02-01",
+          "end": "2011-04-01"
+        },
+        {
+          "origin_id": "UCI-2",
+          "start": "2009-12-01",
+          "validation_start": "2011-04-01",
+          "test_start": "2011-06-01",
+          "end": "2011-08-01"
+        },
+        {
+          "origin_id": "UCI-3",
+          "start": "2009-12-01",
+          "validation_start": "2011-08-01",
+          "test_start": "2011-10-01",
+          "end": "2011-12-01"
+        }
+      ],
+      "exit_code": 0,
+      "runtime_seconds": 6196.582564899989,
+      "completed_at": "2026-12-07T08:34:46.318559+00:00"
+    },
+    "uncertainty": {
+      "dataset_id": "uci",
+      "command": "python -m scripts.run_revision --dataset uci --uncertainty-only",
+      "started_at": "2026-12-07T09:56:21.795556+00:00",
+      "implementation_sha256": "48d62ab896eb89f88d0f348c38e5deacb7f75ea79205eb5cf4b7034ac261f94a",
+      "upstream_records_sha256": "c7d3192cce0a83f6429baf348d80bb6819d85ca5ab108b675e3cace302118bb1",
+      "exit_code": 0,
+      "completed_at": "2026-12-07T09:59:23.423541+00:00",
+      "runtime_seconds": 181.62851199996658
+    },
+    "association-operational": {
+      "dataset_id": "uci",
+      "exit_code": 0,
+      "command": "python -m scripts.association_fallbacks --dataset uci",
+      "runtime_seconds": 67.54523609997705,
+      "completed_at": "2026-12-07T07:53:24.817679+00:00",
+      "rules_source_sha256": "f2f6fe6b771ac017cc5512e03aa8c8daea18a97db9e8b881803dacad48c87316",
+      "exact_top5_preserved": true,
+      "definition": "All target markets; baskets need two distinct items and at least one historical anchor. Unseen hidden targets retained. Anchor metrics averaged within basket."
+    },
+    "benchmark": {
+      "dataset_id": "uci",
+      "exit_code": 0,
+      "command": "python -m scripts.benchmark_methods --dataset uci",
+      "runtime_seconds": 241.46903320000274,
+      "completed_at": "2026-12-07T08:29:40.950258+00:00",
+      "exact_product_order_replays": 3840,
+      "score_tolerance": 1e-12,
+      "source_recommendations_sha256": "ec98cbc1b3d487cea5188e40a5c39bff7879246b995307879b85a3e82e3e902b",
+      "implementation_sha256": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392"
+    }
+  },
+  "source_checksum": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa",
+  "primary_origins": [
+    "UCI-1",
+    "UCI-2",
+    "UCI-3"
+  ],
+  "evaluated_budgets": [
+    5,
+    10,
+    20
+  ],
+  "robustness_configurations": 39,
+  "local_history_completed_cells": 640,
+  "local_history_infeasible_cells": 5610,
+  "configured_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "full_grid_verified_against_canonical_history": true,
+  "manual_verification": {
+    "verified_at": "2026-12-07T12:14:52.093434+00:00",
+    "dataset_id": "uci",
+    "origin_id": "UCI-1",
+    "country": "France",
+    "manual_hit_numerator": 19,
+    "manual_order_denominator": 46,
+    "manual_hit_rate": 0.41304347826086957,
+    "stored_hit_rate": 0.41304347826086957,
+    "manual_check": "Direct set intersections over every target basket; no evaluation helper used",
+    "export_rows": 10,
+    "export_sha256": "cab711815200579effe414c4ab05256c2a93454d257e929851d88ab17a8d949d",
+    "export_matches_source": true,
+    "hybrid_refit_reproduced": true,
+    "future_mutation_preserves_fit_input": true,
+    "source_checksum": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa"
+  },
+  "revision_verification": {
+    "dataset_id": "uci",
+    "verified_at": "2026-12-07T10:40:32.466722+00:00",
+    "status": "passed",
+    "manual_market_method_checks": 18,
+    "direct_applicability_uses_requested_budget": true,
+    "availability_implementation_sha256": "796513cdc357c71cb86fcf136e8b5be2e7ba2952bb3988e02dc604ddd436ab2f",
+    "all_operational_denominators_match_canonical_orders": true,
+    "micro_and_macro_recomputed": true,
+    "evaluation_sha256": "a00713dd41350a95c6227ea30f564353ddc42551bd7026773948363fb83e50bf",
+    "recommendations_sha256": "ae072001cbfb3c130444fa7e85f30b54d84b07704ae91bc53503da8644fafa78"
+  },
+  "final_evaluation_audit": {
+    "dataset_id": "uci",
+    "completed_at": "2026-12-07T11:57:28.072179+00:00",
+    "status": "passed",
+    "command": "python -m scripts.audit_evaluation --dataset uci",
+    "runtime_seconds": 87.0350167999859,
+    "metric_rows_checked": 23040,
+    "assortment_coverage_rows_checked": 351,
+    "association_rules_checked": 150,
+    "all_metric_values_match": true,
+    "catalogs_and_denominators_match": true,
+    "oracle_and_regret_match": true,
+    "budget_availability_matches": true,
+    "bootstrap_sensitivity_executed": true,
+    "canonical_sha256": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa",
+    "implementation_sha256": "de2e7a4d0983d788838f26279a3b3ef5249ef62a6206a5302508c3f45a553628",
+    "input_sha256": {
+      "protocol.json": "f33dbba437b00f682bb6ebdbca352663b9b33bbd62d587dff49567823aa4d2d1",
+      "recommendations.parquet": "ec98cbc1b3d487cea5188e40a5c39bff7879246b995307879b85a3e82e3e902b",
+      "revision_recommendations.parquet": "ae072001cbfb3c130444fa7e85f30b54d84b07704ae91bc53503da8644fafa78",
+      "revision_evaluation.parquet": "a00713dd41350a95c6227ea30f564353ddc42551bd7026773948363fb83e50bf",
+      "revision_summary.parquet": "b8eec8655151e8f66e8856d6ee55af6030cb7da92c8ec4cca2693e7ceb757c3e",
+      "revision_uncertainty.parquet": "0da31c41e2576a9fa393ab9373f871452fdc8d699d215a354abe136f4c59890b",
+      "budget_availability.parquet": "f3c1ee6adbf9e43e87d63f5e27eb4c5b4cbdff9975d0730dc5a100676f13f31e",
+      "policy_decisions.parquet": "a863baa3bbe4f8ce691f43d95ad9402a1ab7eab44ff1d982bc22bcc92ae1b35b",
+      "policy_regret.parquet": "72e880c29c6dbaf3c2d5851335951258b5f7a2dae183508600ffed560dd04d11"
+    },
+    "private_records_sha256": "c7d3192cce0a83f6429baf348d80bb6819d85ca5ab108b675e3cace302118bb1",
+    "ranking_changes": false,
+    "test_tuning": false
+  },
+  "secondary_task_audit": {
+    "dataset_id": "uci",
+    "command": "python -m scripts.audit_secondary_tasks --dataset uci",
+    "completed_at": "2026-12-07T12:06:27.246806+00:00",
+    "runtime_seconds": 89.05765499995323,
+    "status": "passed",
+    "personalized_aggregate_rows_checked": 108,
+    "separate_task_denominators_verified": true,
+    "implementation_sha256": "556455c84127df287e749dd2adaf112643cee76ff3398d3677905b9895ee45f0",
+    "canonical_sha256": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa",
+    "personalized_evaluation_sha256": "001baae855e61aab8000a6c67fd81a3b39327ca7902b2c9b8d8186bf5b5ecedf",
+    "fitted_model_sources": {
+      "src/recommendations/models.py": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392",
+      "src/analytics/demand.py": "14f4e9ca30282ad5f851ab008eda782d419678c770809bae88305de974c3048c",
+      "src/common.py": "4864dcbaa3f5f20c76ff8a07d17d031c3cb1c194286f4f38665592ce22743c9b"
+    }
+  },
+  "frozen_base_commit": "5bdbe245ed5cac2aa52a784b21f919bf0375f744",
+  "code_updates": [
+    {
+      "recorded_at": "2026-12-07T06:14:26.184030+00:00",
+      "kind": "Output-equivalent bootstrap summation optimization",
+      "reason": "Replace integer-count vector dot products with elementwise sums to avoid threaded BLAS overhead in large customer-cluster samples.",
+      "predictions_parameters_targets_changed": false,
+      "resampling_weights_or_seeds_changed": false,
+      "verification": "Identical complete bootstrap receipts on 20,000 rows / 15,000 possible customer clusters, both micro and macro; 50 regression tests passed.",
+      "affected_output": "Uncertainty calculation runtime only; original primary metrics retained. TheLook extended summary rerun with identical weights."
+    },
+    {
+      "recorded_at": "2026-12-07T06:20:44.257674+00:00",
+      "kind": "Reporting metadata correction",
+      "reason": "Unseen-market validation evidence is unavailable rather than copied from another market; duplicate-retention metadata distinguishes detected from removed lines.",
+      "predictions_parameters_metrics_changed": false,
+      "canonical_data_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T06:30:54.625372+00:00",
+      "kind": "Statistical reporting correction and output-equivalent ranking optimization",
+      "reason": "Macro bootstrap replicates must retain the fixed market universe; a replicate missing a market is undefined rather than averaging a different set. Low-support interval bounds are withheld. Ranking output reuses fixed hybrid/local evidence vectors instead of recomputing them for each product.",
+      "predictions_policies_point_estimates_changed": false,
+      "interval_availability_changed": true,
+      "validation_or_policy_parameters_changed": false,
+      "verification": "All ten ranking methods matched exactly on both real historical datasets; 80 regression tests passed. Regenerate uncertainty only from saved complete paired records."
+    },
+    {
+      "recorded_at": "2026-12-07T06:34:03.117590+00:00",
+      "kind": "Privacy presentation correction",
+      "reason": "Personalized examples now omit individual historical product lists at generation, as well as at publication.",
+      "predictions_metrics_or_policy_parameters_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T06:36:36.634674+00:00",
+      "kind": "Checkpoint dependency refinement",
+      "reason": "Separate-task uncertainty/personalized/reporting modules no longer invalidate local-history fits; resolved config, source/preprocessing fingerprints, relevant analytical code, seeds, dates and validation evidence remain dependencies.",
+      "predictions_metrics_or_policy_parameters_changed": false
+    },
+    {
+      "recorded_at": "2026-12-07T07:49:31.189069+00:00",
+      "kind": "Terminology clarification",
+      "reason": "The fixed support-based mean shrinkage is described as a mean-only sensitivity, not a fitted Bayesian posterior. Numerical settings and decisions are unchanged.",
+      "predictions_metrics_or_policy_parameters_changed": false,
+      "local_history_affected": false
+    },
+    {
+      "recorded_at": "2026-12-07T08:38:38.790106+00:00",
+      "kind": "Dataset-specific worker memory reservation",
+      "reason": "Observed TheLook workers peak at 407 MiB; reserve 1 GiB each, retaining 2 GiB for the larger UCI models. Scheduler only; raw/configuration, dates, numerical fits, predictions, seeds and target cells unchanged.",
+      "predictions_metrics_or_policy_parameters_changed": false,
+      "checkpoint_identity_preserved": true,
+      "verification": "Normalized complete-module AST equality; exact effective-source compatibility mapping rejects subsequent unapproved hashes."
+    }
+  ]
+}

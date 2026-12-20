@@ -1,0 +1,10 @@
+{
+  "dataset_id": "uci",
+  "command": "python -m scripts.run_revision --dataset uci --uncertainty-only",
+  "started_at": "2026-12-07T09:56:21.795556+00:00",
+  "implementation_sha256": "48d62ab896eb89f88d0f348c38e5deacb7f75ea79205eb5cf4b7034ac261f94a",
+  "upstream_records_sha256": "c7d3192cce0a83f6429baf348d80bb6819d85ca5ab108b675e3cace302118bb1",
+  "exit_code": 0,
+  "completed_at": "2026-12-07T09:59:23.423541+00:00",
+  "runtime_seconds": 181.62851199996658
+}

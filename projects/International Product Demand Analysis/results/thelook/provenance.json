@@ -1,0 +1,57 @@
+{
+  "dataset_id": "thelook",
+  "status": "available",
+  "acquisition": "local_csv_or_zip",
+  "source_description": "User-supplied Kaggle Looker Ecommerce BigQuery Dataset export; publisher mustafakeser4. Archive snapshot/version not independently recorded.",
+  "source_url": "https://www.kaggle.com/datasets/mustafakeser4/looker-ecommerce-bigquery-dataset",
+  "snapshot_date": "Not recorded in archive; observed timestamps are not an extraction date.",
+  "synthetic_behavior": true,
+  "is_fixture": false,
+  "prepared_at": "2026-12-07T05:38:57.898554+00:00",
+  "archive_sha256": "bbaa65297f205192ef6623afd6258aaaab64ae1973c5d30f70de2284c5c65888",
+  "archive_bytes": 170242852,
+  "file_checksums": {
+    "distribution_centers": "1e3eeb56d5ea9ca1f350899b58017f34e5f63152198d5669d57aa478dcf30ca7",
+    "events": "8ac24f7be54edeefe0f212dab1d33c1e94ee6b0a315e310e2973aa8e4e837547",
+    "inventory_items": "4a6b48f147e069714096bb8fe14b5b233270c42f9da4b466e57e26aa195cef9b",
+    "order_items": "fe86c46cb0b947cbcedc8abc066c4458b0b577de8d72e116d965476d3b143355",
+    "orders": "6b710889a08cfad310e7b5939618715fb238280659c4e210fc23d925ca86175b",
+    "products": "66b85a3483bc2c90e1a0229817a700164a83b80b9525c76b330fadfcb1c800e6",
+    "users": "7f03c981482f8ebabc88a47f9151d4591d0068325e5207d35e37aebb1d4e471f"
+  },
+  "canonical_sha256": "bc6bae13cb35ba41099a66b3df04221f518d87a490f4d7c9cae11d98bac9beaa",
+  "canonical_rows": 63841,
+  "origins": [
+    {
+      "origin_id": "THELOOK-1",
+      "start": "2022-01-01",
+      "validation_start": "2023-01-01",
+      "test_start": "2023-03-01",
+      "end": "2023-05-01"
+    },
+    {
+      "origin_id": "THELOOK-2",
+      "start": "2022-01-01",
+      "validation_start": "2023-05-01",
+      "test_start": "2023-07-01",
+      "end": "2023-09-01"
+    },
+    {
+      "origin_id": "THELOOK-3",
+      "start": "2022-01-01",
+      "validation_start": "2023-09-01",
+      "test_start": "2023-11-01",
+      "end": "2024-01-01"
+    }
+  ],
+  "coverage": {
+    "status": "comparable",
+    "complete_month_count": 59,
+    "reference_market": "China",
+    "initial_training_months": 12,
+    "missing_months": []
+  },
+  "preprocessing_id": "353b2efafafb06a02d36c85df1187cb875c9d2cefd061bea01b28ff94fd529db",
+  "queries_executed": 0,
+  "credentials_required": false
+}

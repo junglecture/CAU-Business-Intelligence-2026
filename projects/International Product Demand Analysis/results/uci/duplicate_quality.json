@@ -1,0 +1,499 @@
+{
+  "dataset_id": "uci",
+  "raw_lines": 1067371,
+  "source_columns": [
+    "Invoice",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "Price",
+    "Customer ID",
+    "Country"
+  ],
+  "exact_duplicate_lines_detected": 34335,
+  "exact_duplicate_lines_removed": 0,
+  "duplicate_policy": "Retain identical original lines as a sensitivity; their commercial origin is not identifiable.",
+  "duplicates_by_sheet": {
+    "Year 2010-2011": 27470,
+    "Year 2009-2010": 6865
+  },
+  "within_sheet_duplicate_lines_removed": 0,
+  "cross_sheet_duplicate_lines_removed": 0,
+  "exclusion_counts_overlapping": {
+    "malformed_required_field": 0,
+    "cancellation_invoice": 19494,
+    "nonpositive_quantity": 22950,
+    "nonpositive_price": 6207,
+    "non_merchandise_code": 5913
+  },
+  "return_related": {
+    "cancellation_or_negative_quantity_lines": 22951,
+    "recorded_value": -1526667.8599999999,
+    "interpretation": "Returns and cancellation records are reported separately and excluded from positive paid purchases; fulfillment is not observed."
+  },
+  "excluded_non_merchandise_codes": [
+    {
+      "StockCode": "ADJUST",
+      "lines": 67,
+      "quantity": 5,
+      "recorded_value": 6835.24,
+      "descriptions": [
+        "Adjustment by Peter on 24/05/2010 1",
+        "Adjustment by john on 26/01/2010 16",
+        "Adjustment by john on 26/01/2010 17"
+      ]
+    },
+    {
+      "StockCode": "ADJUST2",
+      "lines": 3,
+      "quantity": 3,
+      "recorded_value": 731.0500000000001,
+      "descriptions": [
+        "Adjustment by Peter on Jun 25 2010"
+      ]
+    },
+    {
+      "StockCode": "AMAZONFEE",
+      "lines": 43,
+      "quantity": -35,
+      "recorded_value": -260763.58,
+      "descriptions": [
+        "AMAZON FEE"
+      ]
+    },
+    {
+      "StockCode": "B",
+      "lines": 6,
+      "quantity": 6,
+      "recorded_value": -147614.08000000002,
+      "descriptions": [
+        "Adjust bad debt"
+      ]
+    },
+    {
+      "StockCode": "BANK CHARGES",
+      "lines": 102,
+      "quantity": -42,
+      "recorded_value": -35562.629,
+      "descriptions": [
+        "Bank Charges"
+      ]
+    },
+    {
+      "StockCode": "C2",
+      "lines": 282,
+      "quantity": 716,
+      "recorded_value": 13386.0,
+      "descriptions": [
+        "CARRIAGE"
+      ]
+    },
+    {
+      "StockCode": "C3",
+      "lines": 1,
+      "quantity": -4999,
+      "recorded_value": 0.0,
+      "descriptions": []
+    },
+    {
+      "StockCode": "CRUK",
+      "lines": 16,
+      "quantity": -16,
+      "recorded_value": -7933.43,
+      "descriptions": [
+        "CRUK Commission"
+      ]
+    },
+    {
+      "StockCode": "D",
+      "lines": 177,
+      "quantity": -2872,
+      "recorded_value": -13484.539999999999,
+      "descriptions": [
+        "Discount"
+      ]
+    },
+    {
+      "StockCode": "DOT",
+      "lines": 1446,
+      "quantity": 2938,
+      "recorded_value": 322647.47,
+      "descriptions": [
+        "DOTCOM POSTAGE"
+      ]
+    },
+    {
+      "StockCode": "GIFT",
+      "lines": 1,
+      "quantity": -9,
+      "recorded_value": 0.0,
+      "descriptions": []
+    },
+    {
+      "StockCode": "GIFT_0001_10",
+      "lines": 16,
+      "quantity": 55,
+      "recorded_value": 126.21,
+      "descriptions": [
+        "Dotcomgiftshop Gift Voucher £10.00"
+      ]
+    },
+    {
+      "StockCode": "GIFT_0001_20",
+      "lines": 29,
+      "quantity": 53,
+      "recorded_value": 471.06,
+      "descriptions": [
+        "Dotcomgiftshop Gift Voucher £20.00",
+        "to push order througha s stock was"
+      ]
+    },
+    {
+      "StockCode": "GIFT_0001_30",
+      "lines": 29,
+      "quantity": 77,
+      "recorded_value": 610.09,
+      "descriptions": [
+        "Dotcomgiftshop Gift Voucher £30.00"
+      ]
+    },
+    {
+      "StockCode": "GIFT_0001_40",
+      "lines": 7,
+      "quantity": 18,
+      "recorded_value": 166.09,
+      "descriptions": [
+        "Dotcomgiftshop Gift Voucher £40.00"
+      ]
+    },
+    {
+      "StockCode": "GIFT_0001_50",
+      "lines": 8,
+      "quantity": 19,
+      "recorded_value": 253.59,
+      "descriptions": [
+        "Dotcomgiftshop Gift Voucher £50.00"
+      ]
+    },
+    {
+      "StockCode": "GIFT_0001_60",
+      "lines": 2,
+      "quantity": 13,
+      "recorded_value": 0.0,
+      "descriptions": []
+    },
+    {
+      "StockCode": "GIFT_0001_70",
+      "lines": 3,
+      "quantity": 13,
+      "recorded_value": 59.57,
+      "descriptions": [
+        "Dotcomgiftshop Gift Voucher £70.00"
+      ]
+    },
+    {
+      "StockCode": "GIFT_0001_80",
+      "lines": 4,
+      "quantity": 12,
+      "recorded_value": 0.0,
+      "descriptions": [
+        "Dotcomgiftshop Gift Voucher £80.00"
+      ]
+    },
+    {
+      "StockCode": "GIFT_0001_90",
+      "lines": 2,
+      "quantity": 12,
+      "recorded_value": 0.0,
+      "descriptions": []
+    },
+    {
+      "StockCode": "M",
+      "lines": 1426,
+      "quantity": 4612,
+      "recorded_value": -82781.27,
+      "descriptions": [
+        "Manual"
+      ]
+    },
+    {
+      "StockCode": "POST",
+      "lines": 2122,
+      "quantity": 10108,
+      "recorded_value": 112341.0,
+      "descriptions": [
+        "POSTAGE"
+      ]
+    },
+    {
+      "StockCode": "S",
+      "lines": 104,
+      "quantity": -98,
+      "recorded_value": -6065.8,
+      "descriptions": [
+        "SAMPLES"
+      ]
+    },
+    {
+      "StockCode": "TEST001",
+      "lines": 15,
+      "quantity": 55,
+      "recorded_value": 202.5,
+      "descriptions": [
+        "This is a test product."
+      ]
+    },
+    {
+      "StockCode": "TEST002",
+      "lines": 2,
+      "quantity": 2,
+      "recorded_value": 1.0,
+      "descriptions": [
+        "This is a test product."
+      ]
+    }
+  ],
+  "merchandise_policy": "Exclude explicitly identified administrative, postage, discount, fee, gift-voucher, sample and test codes. Retain positive paid nonstandard merchandise, including DCGS products, PADS cushion inserts and SP1002 chalkboard/easel; code format alone does not establish administrative status.",
+  "cleaning_operations_sequential": [
+    {
+      "operation": "malformed_required_field",
+      "removed_lines": 0,
+      "remaining_lines": 1067371
+    },
+    {
+      "operation": "cancellation_invoice",
+      "removed_lines": 19494,
+      "remaining_lines": 1047877
+    },
+    {
+      "operation": "nonpositive_quantity",
+      "removed_lines": 3457,
+      "remaining_lines": 1044420
+    },
+    {
+      "operation": "nonpositive_price",
+      "removed_lines": 2750,
+      "remaining_lines": 1041670
+    },
+    {
+      "operation": "non_merchandise_code",
+      "removed_lines": 4649,
+      "remaining_lines": 1037021
+    }
+  ],
+  "missing_customer_lines_raw": 243007,
+  "valid_anonymous_lines_retained": 234370,
+  "description_missing_lines": 0,
+  "retained_nonstandard_merchandise": [
+    {
+      "StockCode": "DCGS0003",
+      "valid_lines": 13,
+      "quantity": 13,
+      "recorded_value": 32.589999999999996,
+      "descriptions": [
+        "BOXED GLASS ASHTRAY"
+      ]
+    },
+    {
+      "StockCode": "DCGS0004",
+      "valid_lines": 4,
+      "quantity": 4,
+      "recorded_value": 67.94,
+      "descriptions": [
+        "HAYNES CAMPER SHOULDER BAG"
+      ]
+    },
+    {
+      "StockCode": "DCGS0037",
+      "valid_lines": 1,
+      "quantity": 1,
+      "recorded_value": 12.72,
+      "descriptions": [
+        "KEY-RING CORKSCREW"
+      ]
+    },
+    {
+      "StockCode": "DCGS0041",
+      "valid_lines": 1,
+      "quantity": 1,
+      "recorded_value": 5.06,
+      "descriptions": [
+        "HAYNES MINI-COOPER PLAYING CARDS"
+      ]
+    },
+    {
+      "StockCode": "DCGS0044",
+      "valid_lines": 1,
+      "quantity": 1,
+      "recorded_value": 2.57,
+      "descriptions": [
+        "HANDZ-OFF CAR FRESHENER"
+      ]
+    },
+    {
+      "StockCode": "DCGS0058",
+      "valid_lines": 30,
+      "quantity": 42,
+      "recorded_value": 34.82,
+      "descriptions": [
+        "MISO PRETTY GUM"
+      ]
+    },
+    {
+      "StockCode": "DCGS0062",
+      "valid_lines": 1,
+      "quantity": 1,
+      "recorded_value": 2.51,
+      "descriptions": [
+        "ROAD-RAGE CAR FRESHENER"
+      ]
+    },
+    {
+      "StockCode": "DCGS0066N",
+      "valid_lines": 2,
+      "quantity": 2,
+      "recorded_value": 17.3,
+      "descriptions": [
+        "NAVY CUDDLES DOG HOODIE"
+      ]
+    },
+    {
+      "StockCode": "DCGS0068",
+      "valid_lines": 2,
+      "quantity": 2,
+      "recorded_value": 17.12,
+      "descriptions": [
+        "DOGS NIGHT COLLAR"
+      ]
+    },
+    {
+      "StockCode": "DCGS0069",
+      "valid_lines": 5,
+      "quantity": 5,
+      "recorded_value": 80.31,
+      "descriptions": [
+        "OOH LA LA DOGS COLLAR"
+      ]
+    },
+    {
+      "StockCode": "DCGS0070",
+      "valid_lines": 2,
+      "quantity": 2,
+      "recorded_value": 25.44,
+      "descriptions": [
+        "CAMOUFLAGE DOG COLLAR"
+      ]
+    },
+    {
+      "StockCode": "DCGS0072",
+      "valid_lines": 3,
+      "quantity": 4,
+      "recorded_value": 20.68,
+      "descriptions": [
+        "CAT CAMOUFLAGUE COLLAR"
+      ]
+    },
+    {
+      "StockCode": "DCGS0075",
+      "valid_lines": 1,
+      "quantity": 1,
+      "recorded_value": 12.72,
+      "descriptions": [
+        "CAMOUFLAGUE DOG LEAD"
+      ]
+    },
+    {
+      "StockCode": "DCGS0076",
+      "valid_lines": 15,
+      "quantity": 18,
+      "recorded_value": 292.09,
+      "descriptions": [
+        "SUNJAR LED NIGHT NIGHT LIGHT"
+      ]
+    },
+    {
+      "StockCode": "DCGSSBOY",
+      "valid_lines": 21,
+      "quantity": 77,
+      "recorded_value": 251.35,
+      "descriptions": [
+        "BOYS PARTY BAG"
+      ]
+    },
+    {
+      "StockCode": "DCGSSGIRL",
+      "valid_lines": 23,
+      "quantity": 92,
+      "recorded_value": 295.63,
+      "descriptions": [
+        "GIRLS PARTY BAG"
+      ]
+    },
+    {
+      "StockCode": "PADS",
+      "valid_lines": 17,
+      "quantity": 17,
+      "recorded_value": 0.017,
+      "descriptions": [
+        "PADS TO MATCH ALL CUSHIONS"
+      ]
+    },
+    {
+      "StockCode": "SP1002",
+      "valid_lines": 2,
+      "quantity": 5,
+      "recorded_value": 14.75,
+      "descriptions": [
+        "KID'S CHALKBOARD/EASEL"
+      ]
+    }
+  ],
+  "products_with_multiple_descriptions": 595,
+  "source_invoice_conflicts": {
+    "countries": 0,
+    "customers": 0,
+    "timestamps": 82
+  },
+  "lines_timestamp_canonicalized": 3353,
+  "orders_with_multiple_source_timestamps": 82,
+  "order_key_policy": "Length-prefixed invoice and country plus recorded customer ID or anonymous marker; earliest timestamp within each complete key. No customer identity is imputed.",
+  "canonical_lines": 1037021,
+  "orders": 39516,
+  "identified_orders": 36594,
+  "anonymous_orders": 2922,
+  "customers": 5852,
+  "products": 4725,
+  "countries": 43,
+  "recorded_purchase_value": 20110181.017000012,
+  "quantity": 11402671.0,
+  "first_purchase": "2009-12-01 07:45:00",
+  "last_purchase": "2011-12-09 12:50:00",
+  "quantity_quantiles": {
+    "0.5": 3.0,
+    "0.9": 24.0,
+    "0.99": 100.0,
+    "0.999": 489.88000000058673,
+    "1.0": 80995.0
+  },
+  "unit_price_quantiles": {
+    "0.0": 0.001,
+    "0.5": 2.1,
+    "0.9": 7.62,
+    "0.99": 16.95,
+    "0.999": 34.95,
+    "1.0": 1157.15
+  },
+  "order_quantity_quantiles": {
+    "0.5": 152.0,
+    "0.9": 532.0,
+    "0.99": 2312.5499999999956,
+    "0.999": 8751.090000003096,
+    "1.0": 87167.0
+  },
+  "repeated_order_product_lines": 44968,
+  "repeated_pair_policy": "Retain non-identical paid lines for value and quantity; binary baskets and popularity deduplicate order/product pairs.",
+  "is_fixture": false,
+  "within_sheet_duplicate_lines_detected": 12133,
+  "cross_sheet_duplicate_lines_detected": 22202
+}

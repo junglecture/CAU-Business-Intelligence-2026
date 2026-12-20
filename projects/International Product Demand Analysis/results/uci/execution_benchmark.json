@@ -1,0 +1,11 @@
+{
+  "dataset_id": "uci",
+  "exit_code": 0,
+  "command": "python -m scripts.benchmark_methods --dataset uci",
+  "runtime_seconds": 241.46903320000274,
+  "completed_at": "2026-12-07T08:29:40.950258+00:00",
+  "exact_product_order_replays": 3840,
+  "score_tolerance": 1e-12,
+  "source_recommendations_sha256": "ec98cbc1b3d487cea5188e40a5c39bff7879246b995307879b85a3e82e3e902b",
+  "implementation_sha256": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392"
+}

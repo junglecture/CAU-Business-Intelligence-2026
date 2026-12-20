@@ -1,0 +1,12 @@
+{
+  "full_rows": 0,
+  "published_rows": 0,
+  "anchor_contexts": 0,
+  "rules_per_anchor_limit": 30,
+  "full_sha256": "b51660efd1a8a1d8b72b91064c6758a4332ea2a78fb2cf162b28e9fb68cd38fc",
+  "published_sha256": "b51660efd1a8a1d8b72b91064c6758a4332ea2a78fb2cf162b28e9fb68cd38fc",
+  "full_table": "results/private/thelook/associations_full.parquet",
+  "evaluation_changed": false,
+  "top5_predictions_preserved": true,
+  "publication_rule": "Exact confidence/lift/count/product-id top-30 per historical origin, market and anchor; all eligible anchors retained."
+}

@@ -1,0 +1,9 @@
+{
+  "dataset_id": "thelook",
+  "command": "python -m scripts.run_revision --dataset thelook",
+  "started_at": "2026-12-07T08:29:47.405604+00:00",
+  "implementation_sha256": "48d62ab896eb89f88d0f348c38e5deacb7f75ea79205eb5cf4b7034ac261f94a",
+  "exit_code": 0,
+  "completed_at": "2026-12-07T08:41:27.836297+00:00",
+  "runtime_seconds": 700.4304863999714
+}

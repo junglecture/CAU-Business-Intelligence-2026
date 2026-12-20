@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-12-07T12:14:25.268827+00:00",
+  "status": "passed",
+  "method": "policy_shrinkage",
+  "dataset_id": "uci",
+  "origin_id": "UCI-3",
+  "country": "France",
+  "k": 10,
+  "rows": 10,
+  "download_sha256": "f0d4961242da32fa026c5e83adcf2f5b77d6dd3fcb734648eef565070a6fc52f",
+  "source_sha256": "ae072001cbfb3c130444fa7e85f30b54d84b07704ae91bc53503da8644fafa78",
+  "product_ids": [
+    "20725",
+    "85099B",
+    "85123A",
+    "21212",
+    "22423",
+    "21731",
+    "22352",
+    "21080",
+    "22326",
+    "20724"
+  ],
+  "score_comparison": "Absolute and relative tolerance 1e-12",
+  "verification": "Actual browser download button CSV checked against the saved historical recommendation artifact."
+}

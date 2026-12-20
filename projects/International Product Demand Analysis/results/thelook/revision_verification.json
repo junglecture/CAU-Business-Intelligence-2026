@@ -1,0 +1,12 @@
+{
+  "dataset_id": "thelook",
+  "verified_at": "2026-12-07T10:41:01.967637+00:00",
+  "status": "passed",
+  "manual_market_method_checks": 18,
+  "direct_applicability_uses_requested_budget": true,
+  "availability_implementation_sha256": "796513cdc357c71cb86fcf136e8b5be2e7ba2952bb3988e02dc604ddd436ab2f",
+  "all_operational_denominators_match_canonical_orders": true,
+  "micro_and_macro_recomputed": true,
+  "evaluation_sha256": "4f22e955010566cb294050f741cd34cae152516a44bbeb6af8f63a54e31b03ec",
+  "recommendations_sha256": "ea7ccb1a67db5409aef949aefb6e4f843fa36f5e581f445c2bdb60473ee8410d"
+}

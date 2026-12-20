@@ -1,0 +1,11 @@
+{
+  "dataset_id": "thelook",
+  "exit_code": 0,
+  "command": "python -m scripts.benchmark_methods --dataset thelook",
+  "runtime_seconds": 245.01393179997103,
+  "completed_at": "2026-12-07T08:46:44.689348+00:00",
+  "exact_product_order_replays": 1170,
+  "score_tolerance": 1e-12,
+  "source_recommendations_sha256": "a2c356c8fdfcc9ef710351d911d0f7e997a1b1ababa2cdd0cddc9945aea99eaa",
+  "implementation_sha256": "7190f753442ca63ddec6737e45a7886df8b15070237db8988aa80e7455c13392"
+}

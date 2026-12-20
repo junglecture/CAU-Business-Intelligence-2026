@@ -1,0 +1,23 @@
+{
+  "dataset_id": "thelook",
+  "currency": "USD",
+  "orders": 43884,
+  "lines": 63841,
+  "customers": 36955,
+  "products": 25732,
+  "markets": 14,
+  "transaction_value": 3813090.484328784,
+  "quantity": 63841.0,
+  "identified_orders": 43884,
+  "anonymous_orders": 0,
+  "customer_coverage": 1.0,
+  "first_purchase": "2019-01-18 04:47:00",
+  "last_purchase": "2024-01-24 22:14:42.220676",
+  "average_basket_size": 1.4547671132986966,
+  "average_order_value": 86.89022159166858,
+  "market_order_hhi": 0.20084724279647068,
+  "customer_value_hhi": 5.799510469909462e-05,
+  "descriptive_scope": "Full observed history, including incomplete final month. These statistics do not select historical models.",
+  "high_volume_definition": "Strictly above full descriptive-history 99th percentile, pandas linear quantile. Model sensitivities learn their own pre-cutoff thresholds.",
+  "is_fixture": false
+}

@@ -1,0 +1,23 @@
+{
+  "dataset_id": "uci",
+  "currency": "GBP",
+  "orders": 39516,
+  "lines": 1003357,
+  "customers": 5852,
+  "products": 4725,
+  "markets": 43,
+  "transaction_value": 19643861.637,
+  "quantity": 11188061.0,
+  "identified_orders": 36594,
+  "anonymous_orders": 2922,
+  "customer_coverage": 0.9260552687518979,
+  "first_purchase": "2009-12-01 07:45:00",
+  "last_purchase": "2011-12-09 12:50:00",
+  "average_basket_size": 25.10509666970341,
+  "average_order_value": 497.11159117825684,
+  "market_order_hhi": 0.8393667998635295,
+  "customer_value_hhi": 0.004281661283979286,
+  "descriptive_scope": "Full observed history, including incomplete final month. These statistics do not select historical models.",
+  "high_volume_definition": "Strictly above full descriptive-history 99th percentile, pandas linear quantile. Model sensitivities learn their own pre-cutoff thresholds.",
+  "is_fixture": false
+}

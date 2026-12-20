@@ -1,0 +1,8 @@
+{
+  "dataset_id": "thelook",
+  "exit_code": 0,
+  "command": "python -m scripts.semantic_sensitivity",
+  "runtime_seconds": 61.940350499993656,
+  "completed_at": "2026-12-07T06:04:53.448747+00:00",
+  "interpretation": "All positive priced item units at the last observed creation time; includes subsequently cancelled orders. Placed intent is not fulfilled or net demand. No final status filters."
+}

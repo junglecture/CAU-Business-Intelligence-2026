@@ -1,0 +1,31 @@
+{
+  "dataset_id": "uci",
+  "completed_at": "2026-12-07T11:57:28.072179+00:00",
+  "status": "passed",
+  "command": "python -m scripts.audit_evaluation --dataset uci",
+  "runtime_seconds": 87.0350167999859,
+  "metric_rows_checked": 23040,
+  "assortment_coverage_rows_checked": 351,
+  "association_rules_checked": 150,
+  "all_metric_values_match": true,
+  "catalogs_and_denominators_match": true,
+  "oracle_and_regret_match": true,
+  "budget_availability_matches": true,
+  "bootstrap_sensitivity_executed": true,
+  "canonical_sha256": "4a26e5a2ce3a680aaaabb292ad5f81313e69a43a938b3cc47ca51306191beafa",
+  "implementation_sha256": "de2e7a4d0983d788838f26279a3b3ef5249ef62a6206a5302508c3f45a553628",
+  "input_sha256": {
+    "protocol.json": "f33dbba437b00f682bb6ebdbca352663b9b33bbd62d587dff49567823aa4d2d1",
+    "recommendations.parquet": "ec98cbc1b3d487cea5188e40a5c39bff7879246b995307879b85a3e82e3e902b",
+    "revision_recommendations.parquet": "ae072001cbfb3c130444fa7e85f30b54d84b07704ae91bc53503da8644fafa78",
+    "revision_evaluation.parquet": "a00713dd41350a95c6227ea30f564353ddc42551bd7026773948363fb83e50bf",
+    "revision_summary.parquet": "b8eec8655151e8f66e8856d6ee55af6030cb7da92c8ec4cca2693e7ceb757c3e",
+    "revision_uncertainty.parquet": "0da31c41e2576a9fa393ab9373f871452fdc8d699d215a354abe136f4c59890b",
+    "budget_availability.parquet": "f3c1ee6adbf9e43e87d63f5e27eb4c5b4cbdff9975d0730dc5a100676f13f31e",
+    "policy_decisions.parquet": "a863baa3bbe4f8ce691f43d95ad9402a1ab7eab44ff1d982bc22bcc92ae1b35b",
+    "policy_regret.parquet": "72e880c29c6dbaf3c2d5851335951258b5f7a2dae183508600ffed560dd04d11"
+  },
+  "private_records_sha256": "c7d3192cce0a83f6429baf348d80bb6819d85ca5ab108b675e3cace302118bb1",
+  "ranking_changes": false,
+  "test_tuning": false
+}
