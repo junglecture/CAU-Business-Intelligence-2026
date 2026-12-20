@@ -1,0 +1,57 @@
+Country_A,Country_B,Shared_Titles,Taste_Similarity_Pct
+Brazil,Denmark,484,33.9
+Brazil,France,556,40.1
+Brazil,Germany,522,38.0
+Brazil,Japan,256,16.4
+Brazil,South Korea,282,19.1
+Brazil,United Kingdom,428,27.9
+Brazil,United States,413,26.7
+Denmark,Brazil,484,33.9
+Denmark,France,495,36.1
+Denmark,Germany,531,41.2
+Denmark,Japan,207,13.5
+Denmark,South Korea,233,16.1
+Denmark,United Kingdom,557,41.9
+Denmark,United States,493,35.5
+France,Brazil,556,40.1
+France,Denmark,495,36.1
+France,Germany,583,45.9
+France,Japan,242,15.8
+France,South Korea,261,18.0
+France,United Kingdom,449,30.5
+France,United States,420,28.1
+Germany,Brazil,522,38.0
+Germany,Denmark,531,41.2
+Germany,France,583,45.9
+Germany,Japan,240,16.2
+Germany,South Korea,246,17.3
+Germany,United Kingdom,500,36.4
+Germany,United States,440,30.8
+Japan,Brazil,256,16.4
+Japan,Denmark,207,13.5
+Japan,France,242,15.8
+Japan,Germany,240,16.2
+Japan,South Korea,303,23.6
+Japan,United Kingdom,214,13.6
+Japan,United States,181,11.3
+South Korea,Brazil,282,19.1
+South Korea,Denmark,233,16.1
+South Korea,France,261,18.0
+South Korea,Germany,246,17.3
+South Korea,Japan,303,23.6
+South Korea,United Kingdom,204,13.4
+South Korea,United States,211,13.9
+United Kingdom,Brazil,428,27.9
+United Kingdom,Denmark,557,41.9
+United Kingdom,France,449,30.5
+United Kingdom,Germany,500,36.4
+United Kingdom,Japan,214,13.6
+United Kingdom,South Korea,204,13.4
+United Kingdom,United States,484,33.4
+United States,Brazil,413,26.7
+United States,Denmark,493,35.5
+United States,France,420,28.1
+United States,Germany,440,30.8
+United States,Japan,181,11.3
+United States,South Korea,211,13.9
+United States,United Kingdom,484,33.4
